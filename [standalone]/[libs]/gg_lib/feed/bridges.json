@@ -1,0 +1,208 @@
+{
+    "library": "gg_lib",
+    "source": "bridge/manifest.lua",
+    "total": 121,
+    "categories": [
+        {
+            "id": "framework",
+            "label": "Frameworks",
+            "required": true,
+            "count": 3,
+            "resources": [
+                "es_extended",
+                "qb-core",
+                "qbx_core"
+            ]
+        },
+        {
+            "id": "inventory",
+            "label": "Inventories",
+            "required": true,
+            "count": 17,
+            "resources": [
+                "ak47_inventory",
+                "ak47_qb_inventory",
+                "codem-inventory",
+                "codem-inventoryv2",
+                "core_inventory",
+                "hex_4_inventory",
+                "jaksam_inventory",
+                "jpr-inventory",
+                "lj-inventory",
+                "one_inventory",
+                "origen_inventory",
+                "ox_inventory",
+                "ps-inventory",
+                "qb-inventory",
+                "qs-inventory",
+                "tgiann-inventory",
+                "wasabi_inventory"
+            ]
+        },
+        {
+            "id": "target",
+            "label": "Target systems",
+            "required": false,
+            "count": 4,
+            "resources": [
+                "lation_interact",
+                "ox_target",
+                "qb-target",
+                "sleepless_interact"
+            ]
+        },
+        {
+            "id": "dispatch",
+            "label": "Dispatch",
+            "required": false,
+            "count": 18,
+            "resources": [
+                "bub-mdt",
+                "cd_dispatch",
+                "codem-dispatchv2",
+                "dusa_dispatch",
+                "emergencydispatch",
+                "fd_dispatch",
+                "kartik-mdt",
+                "l2s-dispatch",
+                "lb-tablet",
+                "linden_outlawalert",
+                "origen_police",
+                "piotreq_gpt",
+                "ps-dispatch",
+                "qs-dispatch",
+                "rcore_dispatch",
+                "redutzu-mdt",
+                "tk_dispatch",
+                "wasabi_mdt"
+            ]
+        },
+        {
+            "id": "fuel",
+            "label": "Fuel",
+            "required": false,
+            "count": 16,
+            "resources": [
+                "bigDaddy-Fuel",
+                "cdn-fuel",
+                "esx-sna-fuel",
+                "frkn-fuelstationv4",
+                "lc_fuel",
+                "LegacyFuel",
+                "okokGasStation",
+                "ox_fuel",
+                "ps-fuel",
+                "qb-fuel",
+                "qb-sna-fuel",
+                "qs-fuelstations",
+                "rcore_fuel",
+                "Renewed-Fuel",
+                "ti_fuel",
+                "x-fuel"
+            ]
+        },
+        {
+            "id": "keys",
+            "label": "Vehicle keys",
+            "required": false,
+            "count": 19,
+            "resources": [
+                "0r-vehiclekeys",
+                "bhd_garage",
+                "brutal_keys",
+                "cd_garage",
+                "F_RealCarKeysSystem",
+                "jg-vehiclekeys",
+                "mk_vehiclekeys",
+                "mono_carkeys",
+                "MrNewbVehicleKeys",
+                "okokGarage",
+                "p_carkeys",
+                "p_vehiclekeys",
+                "qb-vehiclekeys",
+                "qbx_vehiclekeys",
+                "qs-vehiclekeys",
+                "Renewed-Vehiclekeys",
+                "tgiann-hotwire",
+                "vehicles_keys",
+                "wasabi_carlock"
+            ]
+        },
+        {
+            "id": "phone",
+            "label": "Phones",
+            "required": false,
+            "count": 14,
+            "resources": [
+                "17mov_Phone",
+                "apex_phone",
+                "codem-phone",
+                "gksphone",
+                "jpr-phonesystem",
+                "lb-phone",
+                "qs-smartphone",
+                "qs-smartphone-pro",
+                "roadphone",
+                "sd-phone",
+                "sky_phone",
+                "yflip-phone",
+                "yphone",
+                "yseries"
+            ]
+        },
+        {
+            "id": "tablet",
+            "label": "Tablets",
+            "required": false,
+            "count": 2,
+            "resources": [
+                "lb-tablet",
+                "sd-tablet"
+            ]
+        },
+        {
+            "id": "doorlock",
+            "label": "Door locks",
+            "required": false,
+            "count": 1,
+            "resources": [
+                "ox_doorlock"
+            ]
+        },
+        {
+            "id": "hud",
+            "label": "HUDs",
+            "required": false,
+            "count": 27,
+            "resources": [
+                "0r-hud-v3",
+                "17mov_Hud",
+                "17mov_Interface",
+                "ak47_hud",
+                "Codem-BlackHUDV2",
+                "codem-supreme-hud",
+                "cx-hud",
+                "dusa_hud",
+                "envi-hud",
+                "esx_hud",
+                "gfx-hud_aty",
+                "izzy-hudv5",
+                "izzy-hudv6",
+                "izzy-hudv8",
+                "jg-hud",
+                "mHud",
+                "mhud",
+                "qbx_hud",
+                "qs-interface",
+                "rhud",
+                "tgiann-hud",
+                "tgiann-lumihud",
+                "vms_hud",
+                "wais-hudv5",
+                "wais-hudv6",
+                "ZSX_UI",
+                "ZSX_UIV2"
+            ]
+        }
+    ]
+}

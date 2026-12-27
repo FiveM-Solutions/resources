@@ -1,0 +1,13 @@
+{
+  "name": "kael_radio_ui",
+  "version": "3.0.0",
+  "description": "Kael Radio UI Localhost Development Environment",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": ["fivem", "radio", "nui"],
+  "author": "Kael Radio",
+  "license": "MIT"
+}

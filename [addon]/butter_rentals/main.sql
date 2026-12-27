@@ -1,0 +1,15 @@
+ALTER TABLE `player_vehicles` ADD COLUMN IF NOT EXISTS `rental_price` INT DEFAULT 0;
+ALTER TABLE `player_vehicles` ADD COLUMN IF NOT EXISTS `rental_days` INT DEFAULT NULL;
+ALTER TABLE `player_vehicles` ADD COLUMN IF NOT EXISTS `rental_hours` INT DEFAULT NULL;
+ALTER TABLE `player_vehicles` MODIFY COLUMN `rental_start_date` DATETIME DEFAULT NULL;
+ALTER TABLE `player_vehicles` ADD COLUMN IF NOT EXISTS `rental_start_date` DATETIME DEFAULT NULL;
+ALTER TABLE `player_vehicles` ADD COLUMN IF NOT EXISTS `rental` BOOLEAN DEFAULT FALSE;
+
+-- for esx
+
+ALTER TABLE `owned_vehicles` ADD COLUMN IF NOT EXISTS `rental_price` INT DEFAULT 0;
+ALTER TABLE `owned_vehicles` ADD COLUMN IF NOT EXISTS `rental_days` INT DEFAULT NULL;
+ALTER TABLE `owned_vehicles` ADD COLUMN IF NOT EXISTS `rental_hours` INT DEFAULT NULL;
+ALTER TABLE `owned_vehicles` MODIFY COLUMN `rental_start_date` DATETIME DEFAULT NULL;
+ALTER TABLE `owned_vehicles` ADD COLUMN IF NOT EXISTS `rental_start_date` DATETIME DEFAULT NULL;
+ALTER TABLE `owned_vehicles` ADD COLUMN IF NOT EXISTS `rental` BOOLEAN DEFAULT FALSE;

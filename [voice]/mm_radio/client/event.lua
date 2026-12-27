@@ -1,0 +1,261 @@
+AddEventHandler('onResourceStart', function(resource)
+    if GetCurrentResourceName() == resource then
+        if LocalPlayer.state.isLoggedIn then
+            Radio:Init()
+            Radio.playerLoaded = true
+            Radio:LoadJammer()
+        end
+    end
+end)
+
+AddEventHandler('onResourceStop', function(resource)
+    if GetCurrentResourceName() == resource then
+        if Radio.usingRadio then Radio:toggleRadioAnimation(false) end
+        Radio:RemoveJammerZone()
+        if Radio.onRadio then
+            Radio:leaveradio()
+        end
+    end
+end)
+
+RegisterNetEvent('mm_radio:client:use', function(slot)
+    if Radio.PlayerDead or IsPedFatallyInjured(cache.ped) then return end
+    Radio.usingRadio = true
+    SetNuiFocus(true, true)
+    Radio:toggleRadioAnimation(true)
+    local battery, radioId = lib.callback.await('mm_radio:server:getradiodata', false, slot)
+    local userdata = Radio.userData[Radio.identifier]
+    Radio:SendSvelteMessage("setRadioVisible", {
+        radioId = radioId,
+        onRadio = Radio.onRadio,
+        channel = Radio.RadioChannel,
+        volume = Radio.Volume,
+        favourite = Radio.favourite,
+        recomended = Radio.recomended,
+        userData = userdata,
+        time = Radio:CalculateTimeToDisplay(),
+        street = Radio:getCrossroads(),
+        maxChannel = Shared.MaxFrequency,
+        locale = Radio.locale,
+        channelName = Shared.RadioNames,
+        insideJammerZone = Radio.signalJammed,
+        battery = battery,
+        overlay = Shared.Overlay
+    })
+    UpdateTime()
+    if userdata.allowMovement then
+        SetNuiFocusKeepInput(true)
+        DisableControls()
+    end
+end)
+
+RegisterNetEvent('mm_radio:client:usejammer', function()
+    if not Shared.Jammer.permission or not (lib.table.contains(Shared.Jammer.permission, Radio.PlayerJob) or lib.table.contains(Shared.Jammer.permission, Radio.PlayerGang)) then
+        return lib.notify({
+            title = 'You dont have permission to use this item',
+            type = 'error'
+        })
+    end
+    local plyCoords = GetEntityCoords(cache.ped)
+    local forward = GetEntityForwardVector(cache.ped)
+    local x, y, z = table.unpack(plyCoords + forward * 1.0)
+    local id = math.random(1000, 9999)
+    TriggerServerEvent('mm_radio:server:spawnobject', {
+        coords = vec4(x, y, z - 1.0, GetEntityHeading(cache.ped)),
+        id = id,
+        range = Shared.Jammer.range.default,
+        allowedChannels = {},
+        canRemove = true,
+        canDamage = true
+    })
+end)
+
+RegisterNetEvent('mm_radio:client:syncobject', function(data)
+    for i=1, #Radio.jammer do
+        local entity = Radio.jammer[i]
+        if entity.id == data.id and entity.object == data.object then return end
+    end
+    SetEntityCanBeDamaged(NetworkGetEntityFromNetworkId(data.object), data.canDamage)
+    local jammer = {
+        id = data.id,
+        object = data.object,
+        coords = data.coords,
+        allowedChannels = data.allowedChannels,
+        range = data.range,
+        enable = data.enable,
+        canRemove = data.canRemove,
+        zoneJammer = lib.zones.sphere({
+            coords = data.coords,
+            radius = 2.5,
+            debug = Shared.Debug,
+            onEnter = OnEnterJammer
+        })
+    }
+    Radio.jammer[#Radio.jammer+1] = jammer
+    ToggleJammerZone(jammer, data.enable ~= false)
+end)
+
+RegisterNetEvent('mm_radio:client:changeJammerRange', function(id, range)
+    for i=1, #Radio.jammer do
+        local entity = Radio.jammer[i]
+        if entity.id == id then
+            entity.range = range
+            if entity.zone then ToggleJammerZone(entity, true) end
+            break
+        end
+    end
+end)
+
+RegisterNetEvent('mm_radio:client:removeallowedchannel', function(id, allowedChannels)
+    for i=1, #Radio.jammer do
+        local entity = Radio.jammer[i]
+        if entity.id == id then
+            entity.allowedChannels = allowedChannels
+            Radio:UpdateJammer()
+            break
+        end
+    end
+end)
+
+RegisterNetEvent('mm_radio:client:addallowedchannel', function(id, allowedChannels)
+    for i=1, #Radio.jammer do
+        local entity = Radio.jammer[i]
+        if entity.id == id then
+            entity.allowedChannels = allowedChannels
+            Radio:UpdateJammer()
+            break
+        end
+    end
+end)
+
+RegisterNetEvent('mm_radio:client:togglejammer', function(id, state)
+    for i=1, #Radio.jammer do
+        local entity = Radio.jammer[i]
+        if entity.id == id then
+            entity.enable = state
+            ToggleJammerZone(entity, state)
+            break
+        end
+    end
+end)
+
+RegisterNetEvent('mm_radio:client:removejammer', function(id)
+    for i=1, #Radio.jammer do
+        local entity = Radio.jammer[i]
+        if entity.id == id then
+            ToggleJammerZone(entity, false)
+            entity.zoneJammer:remove()
+            table.remove(Radio.jammer, i)
+            break
+        end
+    end
+end)
+
+RegisterNetEvent('mm_radio:client:remove', function()
+    SetNuiFocus(false, false)
+    if Radio.userData[Radio.identifier].allowMovement then
+        SetNuiFocusKeepInput(false)
+    end
+    Radio:toggleRadioAnimation(false)
+    Radio:SendSvelteMessage("setRadioHide", nil)
+    SetTimeout(100, function()
+        Radio.usingRadio = false
+    end)
+end)
+
+RegisterNetEvent('mm_radio:client:radioListUpdate', function(players, channel)
+    if Radio.RadioChannel == channel then
+        Radio:SendSvelteMessage("updateRadioList", players)
+    end
+end)
+
+RegisterNetEvent('mm_radio:client:nocharge', function()
+    Radio:leaveradio()
+end)
+
+RegisterNetEvent("mm_radio:client:recharge", function()
+    TriggerServerEvent('mm_radio:server:rechargeBattery')
+end)
+
+RegisterNetEvent("pma-voice:radioActive", function(talkingState)
+    Radio:SendSvelteMessage("updateRadioTalking", {
+        radioId = tostring(Radio.playerServerID),
+        radioTalking = talkingState
+    })
+end)
+
+RegisterNetEvent("pma-voice:setTalkingOnRadio", function(source, talkingState)
+    Radio:SendSvelteMessage("updateRadioTalking", {
+        radioId = tostring(source),
+        radioTalking = talkingState
+    })
+end)
+
+RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
+    Radio.playerLoaded = true
+    Radio:Init()
+    Radio:LoadJammer()
+end)
+
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
+    Radio.hasRadio = false
+    Radio:leaveradio()
+    Radio.playerLoaded = false
+end)
+
+RegisterNetEvent('QBCore:Client:OnJobUpdate', function(job)
+    Radio:Init({
+        cid = QBX.PlayerData.cid,
+        job = job,
+        gang = QBX.PlayerData.gang,
+        charinfo = QBX.PlayerData.charinfo
+    })
+end)
+
+RegisterNetEvent('QBCore:Player:SetPlayerData', function(val)
+    if Radio.playerLoaded then
+        Wait(1000)
+        Radio:doRadioCheck(val.items)
+        Radio.PlayerDead = val.metadata.isdead or val.metadata.inlaststand
+        if Radio.PlayerDead then
+            Radio:LeaveOnDeath()
+        end
+    end
+end)
+
+RegisterNetEvent('QBCore:Client:OnGangUpdate', function(gang)
+    Radio:Init({
+        cid = QBX.PlayerData.cid,
+        job = QBX.PlayerData.job,
+        gang = gang,
+        charinfo = QBX.PlayerData.charinfo
+    })
+end)
+
+RegisterNetEvent("QBCore:Client:SetDuty", function(newDuty)
+    Radio.PlayerDuty = newDuty
+end)
+
+AddEventHandler('ox_inventory:updateInventory', function()
+    Radio:doRadioCheck()
+end)
+
+AddEventHandler('gameEventTriggered', function(event, data)
+    if event == "CEventNetworkEntityDamage" then
+        if not IsEntityAPed(data[1]) then return end
+        if data[4] and NetworkGetPlayerIndexFromPed(data[1]) == cache.playerId and IsEntityDead(cache.ped) then
+            if Radio.usingRadio then
+                TriggerEvent('mm_radio:client:remove')
+            end
+        end
+    end
+end)
+
+-- Checking this statebag instead of "isDead" so we can also catch the "last stand" state
+AddStateBagChangeHandler('qbx_medical:deathState', ('player:%s'):format(cache.serverId), function(_, _, value)
+    local isDead = value ~= 1 and true or false
+    Radio.PlayerDead = isDead
+    if value then
+        Radio:LeaveOnDeath()
+    end
+end)

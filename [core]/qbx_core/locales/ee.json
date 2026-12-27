@@ -1,0 +1,184 @@
+{
+    "error": {
+        "not_online": "Mängija pole serveris!",
+        "wrong_format": "Vale formaat.",
+        "missing_args": "Kõiki argumente pole sisestatud (x, y, z)",
+        "missing_args2": "Kõik argumendid tuleb täita!",
+        "no_access": "Sellele käsule pole juurdepääsu!",
+        "company_too_poor": "Teie tööandja on pankrotis.",
+        "item_not_exist": "Sellist asja ei eksisteeri",
+        "too_heavy": "Inventuur on liiga täis",
+        "location_not_exist": "Asukoht ei eksisteeri",
+        "duplicate_license": "Leiti Rockstari litsentsi duplikaat",
+        "no_valid_license":  "Kehtivat Rockstari litsentsi ei leitud",
+        "not_whitelisted": "Te'pole serveri Allowlistis!",
+        "server_already_open": "Server on juba avatud",
+        "server_already_closed": "Server on juba suletud",
+        "no_permission": "Teil pole selleks õigusi..",
+        "no_waypoint": "Ühtegi punkti ei ole märgitud.",
+        "tp_error": "Teleportimise viga.",
+        "connecting_database_timeout": "Andmebaasiga ühenduse loomine aegus. (Kas SQL-server töötab?)",
+        "connecting_error": "Serveriga ühenduse loomisel tekkis viga. (Kontrollige serveri konsooli)",
+        "no_match_character_registration": "Väljadel on lubatud ainult tähed, lõpus ei tohi olla tühikuid ja sõnad peavad algama suure tähega. Sõnade vahel võib siiski tühikuid kasutada.",
+        "already_in_queue": "Olete juba järjekorras.",
+        "no_subqueue": "Teid ei lubatud ühtegi alamjärjekorda.",
+        "character_delete_failed": "Tegelase kustutamine ebaõnnestus. Palun proovi uuesti.",
+        "character_create_failed": "Tegelase loomine ebaõnnestus. Palun proovi uuesti.",
+        "not_optin": "Te pole administraatori teenistuses. (/optin lülitamiseks)"
+    },
+    "success": {
+        "server_opened": "Server on avatud",
+        "server_closed": "Server on suletud",
+        "teleported_waypoint": "Teleporteerusite märgitud punkti.",
+        "character_deleted": "Tegelane kustutatud!",
+        "character_deleted_citizenid": "Kustutasite edukalt tegelase, kelle Citizen ID on %s.",
+        "optin_set": "Teie administraatori teenistuse olek on nüüd: opt-%s."
+    },
+    "info": {
+        "received_paycheck": "Saite oma töötasu kätte $%s",
+        "job_info": "Töökoht: %s | Auaste: %s | Tööl: %s",
+        "gang_info": "Gang: %s | Auaste: %s",
+        "on_duty": "Alustasite enda tööpäeva!",
+        "off_duty": "Lõpetasite enda tööpäeva!",
+        "checking_ban": "Tere %s. Me kontrollime, kas olete keelustatud.",
+        "join_server": "Tere tulemast %s serverisse %s.",
+        "checking_whitelisted": "Tere %s. Kontrollime teie Allowlisti olemasolu.",
+        "exploit_banned": "Olete saanud petmise eest mängukeelu. Lisateabe saamiseks vaadake meie Discordi: %s",
+        "exploit_dropped": "Teid visati serverist välja petmise tõttu",
+        "multichar_title": "Qbox Multichar",
+        "multichar_new_character": "Uus tegelane #%s",
+        "char_male": "Mees",
+        "char_female": "Naine",
+        "play": "Mängi",
+        "play_description": "Mängi tegelasena %s",
+        "delete_character": "Kustuta tegelane",
+        "delete_character_description": "Kustuta %s",
+        "logout_command_help": "Logib teid praegusest tegelasest välja",
+        "check_id": "Vaadake oma ID-d serveris",
+        "deletechar_command_help": "Mängija tegelase kustutamine",
+        "deletechar_command_arg_player_id": "Mängija ID",
+        "character_registration_title": "Tegelase registreerimine",
+        "first_name": "Eesnimi",
+        "last_name": "Perekonnanimi",
+        "nationality": "Kodakondsus",
+        "gender": "Sugu",
+        "birth_date": "Sünnikuupäev",
+        "select_gender": "Valige oma sugu...",
+        "confirm_delete": "Kas olete kindel, et soovite selle tegelase kustutada?",
+        "in_queue": "🐌 Olete järjekorras %s/%s. (%s) %s",
+        "fetching_user": "Kasutaja laadimine...",
+        "creating_user": "Kasutaja loomine..."
+    },
+    "command": {
+        "tp": {
+            "help": "TP mängijale või koordinaatidele (ainult administraator)",
+            "params": {
+                "x": { "name": "id/x", "help": "Mängija ID või X positsioon"},
+                "y": { "name": "y", "help": "Y positsioon"},
+                "z": { "name": "z", "help": "Z positsioon"}
+            }
+        },
+        "tpm": { "help": "TP markerile (ainult administraator)" },
+        "togglepvp": { "help": "PVP sisse- ja väljalülitamine serveris (ainult administraator)" },
+        "addpermission": {
+            "help": "Andke mängijale õigused (ainult jumal)",
+            "params": {
+                "id": { "name": "id", "help": "Mängija ID" },
+                "permission": { "name": "permission", "help": "Õiguste tase" }
+            }
+        },
+        "removepermission": {
+            "help": "Eemaldage mängija õigused (ainult jumal)",
+            "params": {
+                "id": { "name": "id", "help": "Mängija ID" },
+                "permission": { "name": "permission", "help": "Õiguste tase" }
+            }
+        },
+        "openserver": { "help": "Avage server kõigile (ainult administraator)" },
+        "closeserver": {
+            "help": "Sulgege server ilma õigusteta inimeste jaoks (ainult administraator)",
+            "params": {
+                "reason": { "name": "reason", "help": "Sulgemise põhjus (valikuline)" }
+            }
+        },
+        "car": {
+            "help": "Sõiduki loomine (ainult administraator)",
+            "params": {
+                "model": { "name": "model", "help": "Sõiduki mudeli nimi" },
+                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Säilitage praegune sõiduk (selle kustutamiseks jätke tühjaks)" }
+            }
+        },
+        "dv": {
+            "help": "Sõiduki kustutamine (ainult administraator)",
+            "params": {
+                "radius": { "name": "radius", "help": "Raadius, milles sõidukid kustutatakse (meetrites)" }
+            }
+        },
+        "givemoney": {
+            "help": "Mängijale raha andmine (ainult administraator)",
+            "params": {
+                "id": { "name": "id", "help": "Mängija ID" },
+                "moneytype": { "name": "moneytype", "help": "Raha liik (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Rahasumma" }
+            }
+        },
+        "setmoney": {
+            "help": "Mängija rahasumma määramine (ainult administraator)",
+            "params": {
+                "id": { "name": "id", "help": "Mängija ID" },
+                "moneytype": { "name": "moneytype", "help": "Raha liik (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Rahasumma" }
+            }
+        },
+        "job": { "help": "Kontrollige oma töökohta" },
+        "setjob": {
+            "help": "Mängijale töökoha määramine (ainult administraator)",
+            "params": {
+                "id": { "name": "id", "help": "Mängija ID" },
+                "job": { "name": "job", "help": "Töökoha nimi" },
+                "grade": { "name": "grade", "help": "Töökoha tase" }
+            }
+        },
+        "changejob": {
+            "help": "Mängija aktiivse töökoha muutmine (ainult administraator)",
+            "params": {
+                "id": { "name": "id", "help": "Mängija ID" },
+                "job": { "name": "job", "help": "Töökoha nimi" }
+            }
+        },
+        "addjob": {
+            "help": "Mängijale töökoha lisamine (ainult administraator)",
+            "params": {
+                "id": { "name": "id", "help": "Mängija ID" },
+                "job": { "name": "job", "help": "Töökoha nimi" },
+                "grade": { "name": "grade", "help": "Töökoha tase" }
+            }
+        },
+        "removejob": {
+            "help": "Mängijalt töökoha eemaldamine (ainult administraator)",
+            "params": {
+                "id": { "name": "id", "help": "Mängija ID" },
+                "job": { "name": "job", "help": "Töökoha nimi" }
+            }
+        },
+        "gang": { "help": "Kontrollige oma grupeeringut" },
+        "setgang": {
+            "help": "Mängijale grupeeringu määramine (ainult administraator)",
+            "params": {
+                "id": { "name": "id", "help": "Mängija ID" },
+                "gang": { "name": "gang", "help": "Grupeeringu nimi" },
+                "grade": { "name": "grade", "help": "Grupeeringu tase" }
+            }
+        },
+        "ooc": { "help": "OOC vestlussõnum" },
+        "me": {
+            "help": "Kuvage oma tegevus lähedalolevatele mängijatele",
+            "params": {
+                "message": { "name": "message", "help": "Saadetav sõnum" }
+            }
+        },
+        "optin": {
+            "help": "Administraatori teenistuse sisse- ja väljalülitamine (ainult administraator)"
+        }
+    }
+}

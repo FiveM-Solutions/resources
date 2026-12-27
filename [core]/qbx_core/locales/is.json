@@ -1,0 +1,182 @@
+{
+    "error": {
+        "not_online": "ekki á netinu",
+        "wrong_format": "rangt snið",
+        "missing_args": "Ekki er búið að færa inn öll rök (x, y, z)",
+        "missing_args2": "Öll rök verður að fylla út!",
+        "no_access": "Enginn aðgangur að þessari skipun",
+        "company_too_poor": "Vinnuveitandi þinn er blankur",
+        "item_not_exist": "Varan er ekki til",
+        "too_heavy": "Birgðir of fullar",
+        "location_not_exist": "Staðsetning er ekki til",
+        "duplicate_license": "Afrit Rockstar leyfi fannst",
+        "no_valid_license":  "Ekkert gilt Rockstar leyfi fannst",
+        "not_whitelisted": "Þú  ert ekki á hvítlista fyrir þennan netþjón",
+        "server_already_open": "Miðlarinn er þegar opinn",
+        "server_already_closed": "Miðlarinn er þegar lokaður",
+        "no_permission": "Þú hefur ekki heimildir fyrir þessu..",
+        "no_waypoint": "Engin leiðarpunktur settur.",
+        "tp_error": "Villa við fjarflutning.",
+        "connecting_database_timeout": "Tenging við gagnagrunninn rann út á tíma. (Er kveikt á SQL-miðlaranum?)",
+        "connecting_error": "Villa kom upp við tengingu við miðlarann. (Athugaðu stjórnborð miðlarans)",
+        "no_match_character_registration": "Aðeins bókstafir eru leyfðir. Bil í lokin eru ekki leyfð og orð verða að byrja á hástaf. Þú mátt þó skrifa fleiri en eitt orð með bili á milli.",
+        "already_in_queue": "Þú ert nú þegar í röðinni.",
+        "no_subqueue": "Þér var ekki hleypt í neina undirröð.",
+        "character_delete_failed": "Ekki tókst að eyða persónu. Vinsamlegast reyndu aftur.",
+        "character_create_failed": "Ekki tókst að búa til persónu. Vinsamlegast reyndu aftur.",
+        "not_optin": "Þú ert ekki á stjórnendavakt. (/optin til að skipta)"
+    },
+    "success": {
+        "server_opened": "Miðlarinn hefur verið opnaður",
+        "server_closed": "Miðlarinn hefur verið lokaður",
+        "teleported_waypoint": "Fluttur á leiðarpunkt.",
+        "character_deleted": "Persónu eytt!",
+        "character_deleted_citizenid": "Þú eyddir persónunni með borgaranúmerið %s.",
+        "optin_set": "Stjórnendavakt: opt-%s tókst."
+    },
+    "info": {
+        "received_paycheck": "Þú fékkst launaseðilinn þinn af $%s",
+        "job_info": "Starf: %s | Einkunn: %s | Skylda: %s",
+        "gang_info": "Gang: %s | Einkunn: %s",
+        "on_duty": "Þú ert nú á vakt!",
+        "off_duty": "Þú ert nú á vakt!",
+        "checking_ban": "Halló %s. Við erum að athuga hvort þú sért bannaður.",
+        "join_server": "Velkominn %s til %s.",
+        "checking_whitelisted": "Halló %s. Við erum að athuga vasapeningana þína.",
+        "exploit_banned": "Þú hefur verið bannaður fyrir svindl. Athugaðu Discord okkar til að fá frekari upplýsingar: %s",
+        "exploit_dropped": "Þér hefur verið sparkað fyrir arðrán",
+        "multichar_title": "Qbox Multichar",
+        "multichar_new_character": "Ný persóna #%s",
+        "char_male": "Karl",
+        "char_female": "Kona",
+        "play": "Spila",
+        "play_description": "Spila sem %s",
+        "delete_character": "Eyða persónu",
+        "delete_character_description": "Eyða %s",
+        "logout_command_help": "Skráir þig út af núverandi persónu",
+        "check_id": "Athugaðu ID-númerið þitt á miðlaranum",
+        "deletechar_command_help": "Eyða persónu leikmanns",
+        "deletechar_command_arg_player_id": "ID leikmanns",
+        "character_registration_title": "Skráning persónu",
+        "first_name": "Fornafn",
+        "last_name": "Eftirnafn",
+        "nationality": "Þjóðerni",
+        "gender": "Kyn",
+        "birth_date": "Fæðingardagur",
+        "select_gender": "Veldu kyn...",
+        "confirm_delete": "Ertu viss um að þú viljir eyða þessari persónu?",
+        "in_queue": "🐌 Þú ert númer %s/%s í röðinni. (%s) %s",
+        "fetching_user": "Sæki notanda...",
+        "creating_user": "Bý til notanda..."
+    },
+    "command": {
+        "tp": {
+            "help": "Flytja til leikmanns eða hnita (Aðeins stjórnandi)",
+            "params": {
+                "x": { "name": "id/x", "help": "ID af leikmanni eða X staða"},
+                "y": { "name": "y", "help": "Y staða"},
+                "z": { "name": "z", "help": "Z staða"}
+            }
+        },
+        "tpm": { "help": "Flytja að merki (Aðeins stjórnandi)" },
+        "togglepvp": { "help": "Kveikja/slökkva á PVP á miðlaranum (Aðeins stjórnandi)" },
+        "addpermission": {
+            "help": "Gefa leikmanni heimildir (Aðeins God)",
+            "params": {
+                "id": { "name": "id", "help": "ID leikmanns" },
+                "permission": { "name": "permission", "help": "Heimildastig" }
+            }
+        },
+        "removepermission": {
+            "help": "Fjarlægja heimildir leikmanns (Aðeins God)",
+            "params": {
+                "id": { "name": "id", "help": "ID leikmanns" },
+                "permission": { "name": "permission", "help": "Heimildastig" }
+            }
+        },
+        "openserver": { "help": "Opna miðlarann fyrir alla (Aðeins stjórnandi)" },
+        "closeserver": {
+            "help": "Loka miðlaranum fyrir fólki án heimilda (Aðeins stjórnandi)",
+            "params": {
+                "reason": { "name": "reason", "help": "Ástæða lokunar (valfrjálst)" }
+            }
+        },
+        "car": {
+            "help": "Búa til ökutæki (Aðeins stjórnandi)",
+            "params": {
+                "model": { "name": "model", "help": "Módelnafn ökutækisins" },
+                "keepCurrentVehicle": {
+                    "name": "keepCurrentVehicle",
+                    "help": "Halda ökutækinu sem þú ert í núna (skildu eftir autt til að eyða því)"
+                }
+            }
+        },
+        "dv": { "help": "Eyða ökutæki (Aðeins stjórnandi)", "params": { "radius": { "name": "radius", "help": "Eyðir ökutækjum innan þessa radíuss (í metrum)" } } },
+        "givemoney": {
+            "help": "Gefðu spilara peninga (Aðeins stjórnandi)",
+            "params": {
+                "id": { "name": "id", "help": "Leikmaður ID" },
+                "moneytype": { "name": "moneytype", "help": "Tegund peninga (reiðufé, banki, dulritun)" },
+                "amount": { "name": "amount", "help": "Magn peninga" }
+            }
+        },
+        "setmoney": {
+            "help": "Stilltu peningaupphæð leikmanna (Aðeins stjórnandi)",
+            "params": {
+                "id": { "name": "id", "help": "Leikmaður ID" },
+                "moneytype": { "name": "moneytype", "help": "Tegund peninga (reiðufé, banki, dulritun)" },
+                "amount": { "name": "amount", "help": "Magn peninga" }
+            }
+        },
+        "job": { "help": "Athugaðu starf þitt" },
+        "setjob": {
+            "help": "Settu leikmannastarf (Aðeins stjórnandi)",
+            "params": {
+                "id": { "name": "id", "help": "Leikmaður ID" },
+                "job": { "name": "job", "help": "Nafn starfs" },
+                "grade": { "name": "grade", "help": "Starfseinkunn" }
+            }
+        },
+        "changejob": {
+            "help": "Skipta um virkt starf leikmanns (Aðeins stjórnandi)",
+            "params": {
+                "id": { "name": "id", "help": "ID leikmanns" },
+                "job": { "name": "job", "help": "Nafn starfs" }
+            }
+        },
+        "addjob": {
+            "help": "Bæta starfi við leikmann (Aðeins stjórnandi)",
+            "params": {
+                "id": { "name": "id", "help": "ID leikmanns" },
+                "job": { "name": "job", "help": "Nafn starfs" },
+                "grade": { "name": "grade", "help": "Starfsstig" }
+            }
+        },
+        "removejob": {
+            "help": "Fjarlægja starf af leikmanni (Aðeins stjórnandi)",
+            "params": {
+                "id": { "name": "id", "help": "ID leikmanns" },
+                "job": { "name": "job", "help": "Nafn starfs" }
+            }
+        },
+        "gang": { "help": "Athugaðu þinn Gang" },
+        "setgang": {
+            "help": "Stilltu leikmann Gang (Aðeins stjórnandi)",
+            "params": {
+                "id": { "name": "id", "help": "Leikmaður ID" },
+                "gang": { "name": "gang", "help": " klíku nafn" },
+                "grade": { "name": "grade", "help": " klíkustig" }
+            }
+        },
+        "ooc": { "help": "OOC spjallskilaboð" },
+        "me": {
+            "help": "Sýna staðbundin skilaboð",
+            "params": {
+                "message": { "name": "message", "help": "Skilaboð til að senda" }
+            }
+        },
+        "optin": {
+            "help": "Kveikja/slökkva á stjórnendavakt (Aðeins stjórnandi)"
+        }
+    }
+}

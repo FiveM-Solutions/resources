@@ -1,0 +1,39 @@
+{
+    "header": {
+        "title": "Havoc City",
+        "subtitle": "Scoreboard"
+    },
+
+    "layout": {
+        "position": "right",
+        "width": "medium",
+        "font": "Barlow Condensed"
+    },
+
+    "colors": {
+        "accent": "#5b8def",
+        "background": "#0a0d14f0"
+    },
+
+    "show": {
+        "players_menu": true,
+        "jobs_menu": false,
+        "nearby": false
+    },
+
+    "text": {
+        "your_id": "Your ID",
+        "players_menu": "Players",
+        "jobs_menu": "Jobs",
+        "online_tab": "Online",
+        "recent_tab": "Recent",
+        "nearby": "Nearby",
+        "total_players": "Players",
+        "on_duty": "On duty",
+        "search": "Search by name or ID",
+        "copy_hint": "Click a player to copy their info",
+        "no_players_online": "No players are online.",
+        "no_players_recent": "No players have left recently.",
+        "no_jobs": "No jobs available"
+    }
+}

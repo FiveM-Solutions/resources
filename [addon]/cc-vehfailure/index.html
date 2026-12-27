@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <script>
+        console.log("[cc-vehfailure] NUI page loaded and listening.");
+
+        window.addEventListener("message", (event) => {
+            const data = event.data;
+            if (data.action === "playSound") {
+                console.log("[cc-vehfailure] playSound message received:", data.file);
+
+                // Use a fresh Audio object each time instead of reusing one
+                // <audio> element -- reusing one can silently fail to
+                // reload/replay the same src in some CEF builds.
+                const sound = new Audio(data.file);
+                sound.volume = typeof data.volume === "number" ? data.volume : 1.0;
+
+                sound.addEventListener("error", (e) => {
+                    console.error("[cc-vehfailure] audio failed to load:", data.file, sound.error);
+                });
+
+                const playPromise = sound.play();
+                if (playPromise && typeof playPromise.then === "function") {
+                    playPromise.catch((err) => {
+                        console.error("[cc-vehfailure] play() rejected:", err);
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

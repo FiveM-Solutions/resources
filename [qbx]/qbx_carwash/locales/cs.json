@@ -1,0 +1,11 @@
+{
+    "wash_prompt": "Umýt auto za $%s",
+    "wash_prompt_dt": "~g~E~w~ - Umýt auto za $%s",
+    "washing": "Vozidlo se myje...",
+    "canceled": "Zrušeno...",
+    "not_dirty": "Vozidlo není špinavé",
+    "not_available": "Myčka aut není k dispozici...",
+    "no_money": "Nemáte dost peněz...",
+    "reason": "Auto vyčištěno",
+    "label": "Myčka aut"
+}

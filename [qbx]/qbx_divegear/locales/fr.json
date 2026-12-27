@@ -1,0 +1,16 @@
+{
+    "error": {
+        "not_standing_up": "Vous devez être sur la terre ferme pour mettre cet équipement...",
+        "need_otube": "Vous n'avez plus assez d'oxygène ! Procurez-vous une nouvelle réserve d'air !",
+        "underwater": "Vous ne pouvez pas faire cela sous l'eau..."
+    },
+    "success": {
+        "took_out": "Vous avez retiré votre équipement !",
+        "tube_filled": "Vous avez rempli votre bouteille d'air !"
+    },
+    "info": {
+        "put_suit": "Vous enfilez votre combinaison de plongée...",
+        "pullout_suit": "Vous retirez votre combinaison de plongée...",
+        "filling_air": "Remplissage d'air..."
+    }
+}

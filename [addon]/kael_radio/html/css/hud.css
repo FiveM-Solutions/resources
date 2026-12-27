@@ -1,0 +1,61 @@
+/* Kael Radio - channel roster HUD (visible while connected, even with the radio closed) */
+
+.hud {
+    --scale: 1;
+    position: fixed;
+    top: 40px;
+    right: 15px;
+    z-index: 40;
+    min-width: 170px;
+    max-width: 280px;
+    overflow: hidden;
+    font-size: 10px;
+    background: rgba(6, 9, 12, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    transform: scale(var(--scale));
+    transform-origin: top right;
+    pointer-events: none;
+    animation: hud-in 160ms var(--ease);
+}
+.hud.is-interactive { pointer-events: auto; cursor: grab; }
+.hud.is-dragging { cursor: grabbing; }
+@keyframes hud-in { from { opacity: 0; } }
+
+.hud__head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    background: rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hud__head .icon { font-size: 11px; color: var(--primary); }
+.hud__title { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; }
+.hud__freq { margin-left: auto; font-family: var(--font-display); font-size: 9px; font-weight: 700; color: var(--tx-2); }
+.hud__count { min-width: 12px; text-align: right; font-size: 9.5px; font-weight: 800; color: var(--primary); }
+
+.hud-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background 80ms ease;
+}
+.hud-row:last-child { border-bottom: 0; }
+.hud-row::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: transparent; transition: background 80ms ease; }
+.hud-row__id { min-width: 22px; font-size: 8.5px; font-weight: 700; color: rgba(255, 255, 255, 0.3); font-variant-numeric: tabular-nums; }
+.hud-row__name { flex: 1; min-width: 0; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 80ms ease, text-shadow 80ms ease; }
+.hud-row__tx { display: none; font-size: 7.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--primary); }
+.hud-row .wave { height: 12px; color: var(--primary); }
+
+.hud-row.is-tx { background: rgba(var(--primary-rgb), 0.12); }
+.hud-row.is-tx::before { background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+.hud-row.is-tx .hud-row__name { color: var(--primary); text-shadow: 0 0 6px rgba(var(--primary-rgb), 0.8); }
+.hud-row.is-tx .hud-row__tx { display: inline; }
+.hud-row.is-tx .led { display: none; }
+.hud-row.is-self .hud-row__id { color: rgba(var(--primary-rgb), 0.65); }
+.hud-row.is-self.is-tx { --primary: var(--danger); --primary-rgb: var(--danger-rgb); }

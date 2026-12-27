@@ -1,0 +1,182 @@
+{
+    "error": {
+        "not_online": "Spiller ikke online",
+        "wrong_format": "Ugyldig format",
+        "missing_args": "Ikke alle argumenter er lagt inn (x, y, z)",
+        "missing_args2": "Alle argumenter må fylles ut!",
+        "no_access": "Ingen tilgang til denne kommandoen",
+        "company_too_poor": "Arbeidsgiveren din er blakk",
+        "item_not_exist": "Gjenstand finnes ikke",
+        "too_heavy": "Lommene er fulle",
+        "location_not_exist": "Plassering finnes ikke",
+        "duplicate_license": "Duplikat Rockstar-lisens funnet",
+        "no_valid_license":  "Ingen gyldig Rockstar-lisens funnet",
+        "not_whitelisted": "Du har ikke tilgang til serveren",
+        "server_already_open": "Serveren er allerede åpen",
+        "server_already_closed": "Serveren er allerede stengt",
+        "no_permission": "Du har ikke tillatelser for dette..",
+        "no_waypoint": "Ingen veipunkt satt.",
+        "tp_error": "Feil under teleportering.",
+        "connecting_database_timeout": "Tidsavbrudd ved tilkobling til databasen. (Er SQL-serveren på?)",
+        "connecting_error": "Det oppstod en feil under tilkobling til serveren. (Sjekk serverkonsollen din)",
+        "no_match_character_registration": "Bare bokstaver er tillatt. Mellomrom på slutten er ikke tillatt, og ord må begynne med stor bokstav. Du kan likevel skrive flere ord med mellomrom mellom dem.",
+        "already_in_queue": "Du står allerede i kø.",
+        "no_subqueue": "Du slapp ikke inn i noen underkø.",
+        "character_delete_failed": "Sletting av karakter mislyktes. Prøv igjen.",
+        "character_create_failed": "Oppretting av karakter mislyktes. Prøv igjen.",
+        "not_optin": "Du er ikke påmeldt admintjeneste. (/optin for å bytte)"
+    },
+    "success": {
+        "server_opened": "Serveren er åpnet",
+        "server_closed": "Serveren er stengt",
+        "teleported_waypoint": "Teleporter til veipunkt.",
+        "character_deleted": "Karakter slettet!",
+        "character_deleted_citizenid": "Du slettet karakteren med borger-ID %s.",
+        "optin_set": "Admintjeneste: opt-%s fullført."
+    },
+    "info": {
+        "received_paycheck": "Du mottok lønnsslippen din på kr %s",
+        "job_info": "Jobb: %s | Grad: %s | vakt: %s",
+        "gang_info": "Gjeng: %s | Grad: %s",
+        "on_duty": "Du er nå på vakt!",
+        "off_duty": "Du er nå av vakt!",
+        "checking_ban": "Hei %s. Vi sjekker om du er utestengt.",
+        "join_server": "Velkommen %s til %s.",
+        "checking_whitelisted": "Hei %s. Vi sjekker tilganger.",
+        "exploit_banned": "Du har blitt utestengt for juks. Sjekk vår Discord for mer informasjon: %s",
+        "exploit_dropped": "Du har blitt sparket for utnyttelse",
+        "multichar_title": "Qbox Multichar",
+        "multichar_new_character": "Ny karakter #%s",
+        "char_male": "Mann",
+        "char_female": "Kvinne",
+        "play": "Spill",
+        "play_description": "Spill som %s",
+        "delete_character": "Slett karakter",
+        "delete_character_description": "Slett %s",
+        "logout_command_help": "Logger deg ut av den nåværende karakteren din",
+        "check_id": "Sjekk din server-ID",
+        "deletechar_command_help": "Slett karakteren til en spiller",
+        "deletechar_command_arg_player_id": "ID på spiller",
+        "character_registration_title": "Karakterregistrering",
+        "first_name": "Fornavn",
+        "last_name": "Etternavn",
+        "nationality": "Nasjonalitet",
+        "gender": "Kjønn",
+        "birth_date": "Fødselsdato",
+        "select_gender": "Velg kjønn...",
+        "confirm_delete": "Er du sikker på at du vil slette denne karakteren?",
+        "in_queue": "🐌 Du er nummer %s/%s i køen. (%s) %s",
+        "fetching_user": "Henter bruker...",
+        "creating_user": "Oppretter bruker..."
+    },
+    "command": {
+        "tp": {
+            "help": "TP til spiller eller koordinater (kun admin)",
+            "params": {
+                "x": { "name": "id/x", "help": "ID for spiller eller X-posisjon"},
+                "y": { "name": "y", "help": "Y posisjon"},
+                "z": { "name": "z", "help": "Z posisjon"}
+            }
+        },
+        "tpm": { "help": "TP Til Marker (kun admin)" },
+        "togglepvp": { "help": "Slå PVP på serveren (kun admin)" },
+        "addpermission": {
+            "help": "Gi spillertillatelser (Kun gud)",
+            "params": {
+                "id": { "name": "id", "help": "ID på spiller" },
+                "permission": { "name": "permission", "help": "Tillatelsesnivå "}
+            }
+        },
+        "removepermission": {
+            "help": "Fjern spillertillatelser (kun gud)",
+            "params": {
+                "id": { "name": "id", "help": "ID på spiller" },
+                "permission": { "name": "permission", "help": "Tillatelsesnivå" }
+            }
+        },
+        "openserver": { "help": "Åpne serveren for alle (kun admin)" },
+        "closeserver": {
+            "help": "Lukk serveren for personer uten tillatelser (kun admin)",
+            "params": {
+                "reason": { "name": "reason", "help": "Årsak til stenging (valgfritt)" }
+            }
+        },
+        "car": {
+            "help": "Hent frem kjøretøy (kun admin)",
+            "params": {
+                "model": { "name": "model", "help": "Modellnavn på kjøretøyet" },
+                "keepCurrentVehicle": {
+                    "name": "keepCurrentVehicle",
+                    "help": "Behold kjøretøyet du sitter i nå (la stå tomt for å slette det)"
+                }
+            }
+        },
+        "dv": { "help": "Slett kjøretøy (kun admin)", "params": { "radius": { "name": "radius", "help": "Radius for sletting av kjøretøy (meter)" } } },
+        "givemoney": {
+            "help": "Gi en spiller penger (kun admin)",
+            "params": {
+                "id": { "name": "id", "help": "ID på spiller" },
+                "moneytype": { "name": "moneytype", "help": "Penge type (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Penge beløp" }
+            }
+        },
+        "setmoney": {
+            "help": "Angi spillerens pengebeløp (kun admin)",
+            "params": {
+                "id": { "name": "id", "help": "ID på spiller" },
+                "moneytype": { "name": "moneytype", "help": "Penge type (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Penge beløp" }
+            }
+        },
+        "job": { "help": "Sjekk din jobb" },
+        "setjob": {
+            "help": "Sett en spillerjobb (kun admin)",
+            "params": {
+                "id": { "name": "id", "help": "ID på spiller" },
+                "job": { "name": "job", "help": "Jobb navn" },
+                "grade": { "name": "grade", "help": "Jobb grad" }
+            }
+        },
+        "changejob": {
+            "help": "Endre den aktive jobben til en spiller (kun admin)",
+            "params": {
+                "id": { "name": "id", "help": "ID på spiller" },
+                "job": { "name": "job", "help": "Jobbnavn" }
+            }
+        },
+        "addjob": {
+            "help": "Legg til en jobb for en spiller (kun admin)",
+            "params": {
+                "id": { "name": "id", "help": "ID på spiller" },
+                "job": { "name": "job", "help": "Jobbnavn" },
+                "grade": { "name": "grade", "help": "Jobbgrad" }
+            }
+        },
+        "removejob": {
+            "help": "Fjern en jobb fra en spiller (kun admin)",
+            "params": {
+                "id": { "name": "id", "help": "ID på spiller" },
+                "job": { "name": "job", "help": "Jobbnavn" }
+            }
+        },
+        "gang": { "help": "Sjekk din gjeng" },
+        "setgang": {
+            "help": "Sett en spillergjeng (kun admin)",
+            "params": {
+                "id": { "name": "id", "help": "ID på spiller" },
+                "gang": { "name": "gang", "help": "Gjeng navn" },
+                "grade": { "name": "grade", "help": "Gjeng grad" }
+            }
+        },
+        "ooc": { "help": "UAK Chat Melding" },
+        "me": {
+            "help": "Vis lokal melding",
+            "params": {
+                "message": { "name": "message", "help": "Melding å sende" }
+            }
+        },
+        "optin": {
+            "help": "Slå admintjeneste (opt-in) av/på (kun admin)"
+        }
+    }
+}
