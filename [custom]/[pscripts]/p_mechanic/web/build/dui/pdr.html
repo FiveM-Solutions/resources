@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<!-- The striped line board of the dent pulling job (prop_pdr_board, texture image_0), drawn through
+     a DUI. The stripes are the panel's reflection: they bend round the dent (x, y: where on the
+     panel, 0-1; depth 0-1, below the panel) and kink over high spots ({ x, y, h }), straightening
+     as the job goes. The job sends { x, y, depth, r, highs } -->
+<style>
+    html, body { margin: 0; width: 512px; height: 384px; overflow: hidden; background: #f4f4f1; }
+    canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="512" height="384"></canvas>
+<script>
+    var ctx = document.getElementById('c').getContext('2d');
+    var state = { x: 0.5, y: 0.5, depth: 0, r: 0.22, highs: [] };
+
+    // how far the stripe at height y is pushed at x: a dent pulls the lines in round it, a high spot
+    // pushes them out in a short sharp kink
+    function shift(px, py) {
+        var dx = px - state.x * 512, dy = py - state.y * 384;
+        var r = state.r * 512;
+        var d2 = (dx * dx + dy * dy) / (r * r);
+        var s = state.depth * 46 * Math.exp(-d2 * 1.6) * (dy >= 0 ? -1 : 1) * Math.min(1, Math.abs(dy) / (r * 0.35) + 0.15);
+        for (var i = 0; i < state.highs.length; i++) {
+            var h = state.highs[i];
+            var hx = px - h.x * 512, hy = py - h.y * 384;
+            var hd = (hx * hx + hy * hy) / (36 * 36);
+            s += (h.h || 0) * 18 * Math.exp(-hd * 2.2) * (hy >= 0 ? 1 : -1);
+        }
+        return s;
+    }
+
+    function draw() {
+        ctx.fillStyle = '#f4f4f1';
+        ctx.fillRect(0, 0, 512, 384);
+        ctx.fillStyle = '#16181c';
+        var stripe = 24;
+        for (var y0 = -stripe; y0 < 384 + stripe; y0 += stripe * 2) {
+            ctx.beginPath();
+            for (var x = 0; x <= 512; x += 6) ctx.lineTo(x, y0 + shift(x, y0));
+            for (var x2 = 512; x2 >= 0; x2 -= 6) ctx.lineTo(x2, y0 + stripe + shift(x2, y0 + stripe));
+            ctx.closePath();
+            ctx.fill();
+        }
+        // a soft frame, like the board's own edge reflected
+        ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(3, 3, 506, 378);
+    }
+
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+        if (!d || typeof d !== 'object') return;
+        state.x = d.x !== undefined ? d.x : state.x;
+        state.y = d.y !== undefined ? d.y : state.y;
+        state.depth = d.depth !== undefined ? d.depth : state.depth;
+        state.r = d.r || state.r;
+        state.highs = d.highs || [];
+        draw();
+    });
+    draw();
+</script>
+</body>
+</html>

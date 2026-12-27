@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<!-- A reading card floating by a tool in the world (modules/minigames/games/stance.lua: the camber
+     gauge and the ride height gauge), drawn through a DUI on a quad that faces the camera. The job
+     sends { title, value, target, good, pos (0-1: the reading on the scale), lo, hi (0-1: the
+     green window) } -->
+<style>
+    html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
+    body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #fff; }
+    #card {
+        position: absolute; inset: 2vh 1.5vw; box-sizing: border-box; padding: 6vh 6vw 8vh;
+        background: rgba(12, 14, 19, 0.9); border: 0.8vh solid rgba(255, 255, 255, 0.1); border-radius: 8vh;
+        display: flex; flex-direction: column;
+    }
+    #title { font-size: 11vh; font-weight: 800; letter-spacing: 1vh; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); white-space: nowrap; }
+    #value { font-size: 32vh; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; transition: color 0.15s; }
+    #value.good { color: #69db7c; }
+    #target { font-size: 12vh; font-weight: 700; color: #ffa94d; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #scale { position: relative; height: 5vh; margin-top: auto; border-radius: 3vh; background: rgba(255, 255, 255, 0.12); }
+    #window { position: absolute; top: 0; bottom: 0; border-radius: 3vh; background: rgba(105, 219, 124, 0.5); }
+    #mark { position: absolute; top: -3vh; bottom: -3vh; width: 1.8vh; margin-left: -0.9vh; border-radius: 1vh; background: #fff; transition: left 0.08s linear; }
+    #mark.good { background: #69db7c; }
+</style>
+</head>
+<body>
+    <div id="card">
+        <div id="title"></div>
+        <div id="value"></div>
+        <div id="target"></div>
+        <div id="scale"><div id="window"></div><div id="mark"></div></div>
+    </div>
+<script>
+    var el = function (id) { return document.getElementById(id); };
+    var clamp = function (v) { return Math.max(0, Math.min(1, Number(v) || 0)); };
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+        if (!d || typeof d !== 'object') return;
+        el('title').textContent = d.title || '';
+        el('value').textContent = d.value || '';
+        el('target').textContent = d.target || '';
+        el('value').className = d.good ? 'good' : '';
+        el('mark').className = d.good ? 'good' : '';
+        el('mark').style.left = clamp(d.pos) * 100 + '%';
+        el('window').style.left = clamp(d.lo) * 100 + '%';
+        el('window').style.width = Math.max(0, clamp(d.hi) - clamp(d.lo)) * 100 + '%';
+    });
+</script>
+</body>
+</html>

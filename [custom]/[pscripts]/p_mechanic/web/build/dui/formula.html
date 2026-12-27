@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<!-- The paper of the formula sheet on the mixing bench (prop_formula_sheet, texture image_1),
+     drawn by the colour matching job (modules/minigames/games/paintmatch.lua) through a DUI:
+     768 x 1024, the top of the page at the clip -->
+<style>
+    html, body { margin: 0; width: 768px; height: 1024px; overflow: hidden; background: #f3f1ea; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #1f2430; box-sizing: border-box; padding: 92px 58px 48px; }
+    .brand { text-align: center; font-weight: 900; font-size: 50px; letter-spacing: 1px; color: #1d3f8f; }
+    .kind { text-align: center; font-weight: 700; font-size: 22px; letter-spacing: 3px; margin-top: 2px; }
+    .rule { height: 4px; background: #d8a23a; margin: 18px 0 18px; }
+    .meta { font-size: 20px; line-height: 1.55; }
+    .meta b { display: inline-block; width: 150px; letter-spacing: 1px; }
+    .swatch { display: inline-block; width: 46px; height: 22px; vertical-align: -4px; border: 2px solid #1f2430; margin-right: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 21px; }
+    th { background: #1d3f8f; color: #fff; text-align: left; padding: 9px 10px; font-size: 17px; letter-spacing: 1px; }
+    td { padding: 9px 10px; border-bottom: 1px solid #c9c5b9; }
+    td.n { text-align: right; font-variant-numeric: tabular-nums; }
+    th.n { text-align: right; }
+    .dot { display: inline-block; width: 18px; height: 18px; border: 2px solid #1f2430; vertical-align: -3px; margin-right: 10px; }
+    tr.need td:first-child { font-weight: 700; }
+    tr.ok td { color: #2b7a3d; }
+    .tick { color: #2b7a3d; font-weight: 900; }
+    .blank { margin-top: 40px; padding: 26px; border: 3px dashed #b4ae9f; text-align: center; font-size: 24px; line-height: 1.5; color: #6b6658; }
+    .foot { position: absolute; left: 58px; right: 58px; bottom: 54px; font-size: 18px; line-height: 1.6; border-top: 2px solid #c9c5b9; padding-top: 14px; }
+    .small { position: absolute; left: 58px; bottom: 24px; font-size: 14px; color: #8a8576; }
+</style>
+</head>
+<body>
+    <div class="brand">VELACOAT</div>
+    <div class="kind">MIXING FORMULA</div>
+    <div class="rule"></div>
+    <div class="meta" id="meta"></div>
+    <div id="body"></div>
+    <div class="foot" id="foot"></div>
+    <div class="small" id="small"></div>
+<script>
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+    function render(d) {
+        var t = d.texts || {};
+        document.getElementById('meta').innerHTML =
+            '<div><b>' + esc(t.colour) + '</b><span class="swatch" style="background:' + esc(d.hex) + '"></span>' + esc(String(d.hex || '').toUpperCase()) + '</div>' +
+            '<div><b>' + esc(t.order) + '</b>' + esc(d.order) + '</div>' +
+            '<div><b>' + esc(t.batch) + '</b>' + esc(d.batch) + ' g</div>';
+
+        var html = '';
+        if (d.rows && d.rows.length) {
+            html += '<table><tr><th>' + esc(t.toner) + '</th><th>' + esc(t.code) + '</th>' +
+                (d.grams ? '<th class="n">' + esc(t.grams) + '</th>' : '') + '<th class="n">' + esc(t.poured) + '</th></tr>';
+            d.rows.forEach(function (r) {
+                var cls = (r.need ? 'need' : '') + (r.ok ? ' ok' : '');
+                html += '<tr class="' + cls + '"><td><span class="dot" style="background:' + esc(r.color) + '"></span>' + esc(r.name) + '</td>' +
+                    '<td>' + esc(r.code) + '</td>' +
+                    (d.grams ? '<td class="n">' + (r.grams != null ? esc(r.grams.toFixed(1)) : '-') + '</td>' : '') +
+                    '<td class="n">' + esc(r.poured.toFixed(1)) + (r.ok ? ' <span class="tick">&#10003;</span>' : '') + '</td></tr>';
+            });
+            html += '</table>';
+        }
+        if (d.note) html += '<div class="blank">' + esc(d.note) + '</div>';
+        document.getElementById('body').innerHTML = html;
+        document.getElementById('foot').innerHTML = esc(t.then);
+        document.getElementById('small').innerHTML = esc(t.small);
+    }
+
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+        if (d && d.rows !== undefined) render(d);
+    });
+</script>
+</body>
+</html>

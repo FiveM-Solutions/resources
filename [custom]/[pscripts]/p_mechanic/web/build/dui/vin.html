@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<!-- The VIN plate on the car's pillar (modules/minigames/games/chopshop.lua, vingrind), drawn on the
+     bodywork as a flat plate. The job sends
+     { chars: [{ c, w (ground off 0-1), h (heat 0-1), b (burnt through), d (gone) }], disc: { a, b, on } | false }
+     a / b = where the disc is on the plate, -1..1 across / up -->
+<style>
+    html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1024" height="320"></canvas>
+<script>
+    var cv = document.getElementById('c');
+    var g = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    var data = { chars: [], disc: false };
+
+    // brushed steel, made once
+    var steel = document.createElement('canvas');
+    steel.width = W; steel.height = H;
+    (function () {
+        var s = steel.getContext('2d');
+        s.fillStyle = '#9ea4ab';
+        s.fillRect(0, 0, W, H);
+        for (var y = 0; y < H; y += 2) {
+            var v = 150 + Math.floor(Math.random() * 30);
+            s.fillStyle = 'rgba(' + v + ',' + (v + 4) + ',' + (v + 8) + ',0.35)';
+            s.fillRect(0, y, W, 1);
+        }
+    })();
+
+    function mix(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
+    function rgba(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a + ')'; }
+    // tempering colours of hot steel: straw, then brown, then blue
+    var STRAW = [214, 178, 96], BROWN = [150, 90, 48], BLUE = [58, 84, 170];
+    function heatColour(h) { return h < 0.5 ? mix(STRAW, BROWN, h / 0.5) : mix(BROWN, BLUE, (h - 0.5) / 0.5); }
+
+    function draw() {
+        g.clearRect(0, 0, W, H);
+        // the plate: rounded steel with a rivet at each end
+        var r = 26;
+        g.save();
+        g.beginPath();
+        g.moveTo(r, 0); g.lineTo(W - r, 0); g.quadraticCurveTo(W, 0, W, r); g.lineTo(W, H - r); g.quadraticCurveTo(W, H, W - r, H);
+        g.lineTo(r, H); g.quadraticCurveTo(0, H, 0, H - r); g.lineTo(0, r); g.quadraticCurveTo(0, 0, r, 0); g.closePath();
+        g.clip();
+        g.drawImage(steel, 0, 0);
+        g.strokeStyle = 'rgba(40,44,50,0.55)'; g.lineWidth = 8; g.stroke();
+
+        g.fillStyle = 'rgba(35,38,44,0.75)';
+        g.font = 'bold 30px Arial, sans-serif';
+        g.fillText('VEH. IDENT. NO.', 120, 52);
+
+        var chars = data.chars || [];
+        for (var i = 0; i < chars.length; i++) {
+            var ch = chars[i];
+            var x = W / 2 + ch.a * (W / 2);
+            var cy = H / 2 + 34;
+            // ground off: bright scuffed metal under the character
+            if (ch.w > 0.02 || ch.d) {
+                var k = ch.d ? 1 : ch.w;
+                g.fillStyle = 'rgba(225,229,234,' + (0.15 + 0.75 * k) + ')';
+                g.fillRect(x - 22, cy - 62, 44, 88);
+                g.strokeStyle = 'rgba(255,255,255,' + 0.35 * k + ')';
+                g.lineWidth = 1;
+                for (var s = 0; s < 6; s++) { g.beginPath(); g.moveTo(x - 21, cy - 58 + s * 14); g.lineTo(x + 21, cy - 53 + s * 14); g.stroke(); }
+            }
+            // heat tint: straw to blue as it gets hotter
+            if (ch.h > 0.05 && !ch.d) {
+                g.fillStyle = rgba(heatColour(ch.h), 0.25 + 0.55 * ch.h);
+                g.fillRect(x - 22, cy - 62, 44, 88);
+            }
+            // the stamped character: fades as it is ground off; burnt through = scorched but readable
+            if (ch.b) {
+                g.fillStyle = 'rgba(20,16,14,0.85)';
+                g.beginPath(); g.ellipse(x, cy - 20, 24, 42, 0, 0, Math.PI * 2); g.fill();
+                g.fillStyle = 'rgba(205,90,60,0.95)';
+            } else {
+                g.fillStyle = 'rgba(30,33,38,' + (ch.d ? 0 : Math.max(0, 1 - ch.w)) + ')';
+            }
+            g.font = 'bold 74px "Courier New", monospace';
+            g.textAlign = 'center';
+            g.fillText(ch.c, x, cy);
+            g.textAlign = 'left';
+        }
+
+        // where the disc touches
+        if (data.disc) {
+            var dx = W / 2 + data.disc.a * (W / 2), dy = H / 2 - data.disc.b * (H / 2);
+            g.strokeStyle = data.disc.on ? 'rgba(255,200,120,0.9)' : 'rgba(40,44,50,0.6)';
+            g.lineWidth = 4;
+            g.beginPath(); g.arc(dx, dy, 34, 0, Math.PI * 2); g.stroke();
+        }
+        g.restore();
+    }
+
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+        if (!d || typeof d !== 'object') return;
+        data = d;
+        draw();
+    });
+    draw();
+</script>
+</body>
+</html>

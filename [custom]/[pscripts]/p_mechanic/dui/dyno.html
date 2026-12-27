@@ -1,0 +1,219 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: #0e1014; }
+  /* laid out at 1280x720 and scaled up to whatever the screen is rendered at, so text is
+     drawn at full resolution instead of being blown up afterwards */
+  #stage {
+    position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
+    transform-origin: 0 0;
+    color: #f1f3f5; font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .top {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 108px; padding: 0 48px; border-bottom: 3px solid #1f232b;
+  }
+  .business { font-size: 20px; font-weight: 700; color: #8b919c; letter-spacing: 0.1em; text-transform: uppercase; }
+  .car { font-size: 40px; font-weight: 700; margin-top: 2px; white-space: nowrap; }
+  .plate { font-size: 24px; font-weight: 600; color: #8b919c; margin-left: 16px; }
+  .phase {
+    font-size: 22px; font-weight: 700; padding: 10px 22px;
+    border: 3px solid #2c313a; border-radius: 6px; color: #c1c6cf; white-space: nowrap;
+  }
+  .phase.live { border-color: #e5484d; color: #e5484d; }
+  .phase.done { border-color: #30a46c; color: #30a46c; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 3px solid #1f232b; }
+  .stat { padding: 18px 44px 20px; border-right: 3px solid #1f232b; }
+  .stat:last-child { border-right: 0; }
+  .label { font-size: 20px; font-weight: 600; color: #8b919c; text-transform: uppercase; letter-spacing: 0.08em; }
+  .value { font-size: 64px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .unit { font-size: 24px; font-weight: 600; color: #8b919c; margin-left: 8px; }
+  .red { color: #f0565b; }
+  .blue { color: #4b97ff; }
+  .bar { height: 10px; background: #1a1d24; }
+  .fill { height: 100%; width: 0; background: #e5484d; }
+  .chart { position: relative; width: 1280px; height: 460px; }
+  canvas { display: block; width: 1280px; height: 460px; }
+  .note {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 600; color: #565c67;
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div class="top">
+      <div>
+        <div class="business" id="business"></div>
+        <div class="car"><span id="car">-</span><span class="plate" id="plate"></span></div>
+      </div>
+      <div class="phase" id="phase"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="label" id="l-rpm"></div><div class="value" id="v-rpm">-</div></div>
+      <div class="stat"><div class="label" id="l-power"></div><div class="value red"><span id="v-power">-</span><span class="unit" id="u-hp"></span></div></div>
+      <div class="stat"><div class="label" id="l-torque"></div><div class="value blue"><span id="v-torque">-</span><span class="unit">Nm</span></div></div>
+      <div class="stat"><div class="label" id="l-speed"></div><div class="value"><span id="v-speed">-</span><span class="unit" id="u-speed">km/h</span></div></div>
+    </div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="chart">
+      <canvas id="canvas"></canvas>
+      <div class="note" id="note"></div>
+    </div>
+  </div>
+
+<script>
+  const IDLE = 0.18;
+  const BASE_W = 1280, BASE_H = 720;
+  const CHART_W = 1280, CHART_H = 460;
+  let strings = {};
+  let state = { phase: 'idle' };
+  let scale = 1;
+
+  const $ = (id) => document.getElementById(id);
+  const tr = (key, fallback) => strings[key] || fallback;
+
+  // fit the 1280x720 layout to the real page size; the chart canvas gets a backing store at
+  // that size too so its lines are not upscaled
+  const fit = () => {
+    scale = Math.min(window.innerWidth / BASE_W, window.innerHeight / BASE_H) || 1;
+    $('stage').style.transform = `scale(${scale})`;
+    const canvas = $('canvas');
+    canvas.width = Math.round(CHART_W * scale);
+    canvas.height = Math.round(CHART_H * scale);
+  };
+
+  // same curve shape the tablet draws, so both show the same graph
+  const curveFactor = (x, kind) => {
+    if (kind === 'power') {
+      let f = 3 * x * x - 2 * x * x * x;
+      if (x > 0.88) f -= (x - 0.88) * 1.4;
+      return Math.max(0, f);
+    }
+    return Math.max(0.35, 1 - Math.pow(x - 0.45, 2) * 1.9);
+  };
+
+  const drawChart = (run, upTo, dim) => {
+    const canvas = $('canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    const W = CHART_W, H = CHART_H;
+    const L = 100, R = 48, T = 36, B = 56;
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.strokeStyle = '#232730';
+    ctx.lineWidth = 3;
+    for (let i = 0; i <= 4; i++) {
+      const y = T + (H - T - B) * (i / 4);
+      ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - R, y); ctx.stroke();
+    }
+    ctx.fillStyle = '#6b717c';
+    ctx.font = '700 22px Segoe UI, Roboto, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    for (let k = 1; k <= 8; k++) {
+      const x = L + (W - L - R) * ((k - 1) / 7);
+      ctx.fillText(k + 'k', x, H - 16);
+    }
+    if (!run || !run.power) return;
+
+    const max = Math.max(run.power, run.torque) * 1.15;
+    ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i++) {
+      const y = T + (H - T - B) * (i / 4);
+      ctx.fillText(String(Math.round(max * (1 - i / 4))), L - 18, y + 8);
+    }
+
+    const line = (peak, kind, color) => {
+      const steps = Math.round(upTo * 120);
+      if (steps < 1) return;
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = dim ? 0.35 : 1;
+      ctx.lineWidth = 7;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const x = i / 120;
+        const px = L + (W - L - R) * x;
+        const py = T + (H - T - B) * (1 - (peak * curveFactor(x, kind)) / max);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    };
+    line(run.torque, 'torque', '#4b97ff');
+    line(run.power, 'power', '#f0565b');
+  };
+
+  const setText = (id, text) => { $(id).textContent = text; };
+
+  const render = () => {
+    setText('l-rpm', tr('rpm', 'RPM'));
+    setText('l-power', tr('power', 'Power'));
+    setText('l-torque', tr('torque', 'Torque'));
+    setText('u-hp', tr('hp', 'HP'));
+
+    const phase = state.phase || 'idle';
+    const live = phase === 'strap' || phase === 'pull' || phase === 'cooldown';
+    const shown = phase === 'idle' ? state.last : state;
+
+    setText('business', state.business || (shown && shown.business) || '');
+    setText('car', shown && shown.label ? shown.label : '-');
+    setText('plate', shown && shown.plate ? shown.plate : '');
+
+    const pill = $('phase');
+    pill.className = 'phase' + (live ? ' live' : phase === 'done' ? ' done' : '');
+    pill.textContent = phase === 'idle' && state.last ? tr('last_run', 'Last run') : tr(phase, phase);
+
+    // the last box is wheel speed while running and the 0-100 time for a finished run
+    const finished = phase === 'done' || (phase === 'idle' && state.last);
+    setText('l-speed', finished ? tr('accel', '0-100') : tr('speed', 'Speed'));
+    setText('u-speed', finished ? 's' : 'km/h');
+
+    if (live) {
+      const pulling = phase === 'pull';
+      const x = pulling ? state.progress : 0;
+      setText('v-rpm', (Math.round((state.rpm * 8000) / 50) * 50).toLocaleString('en-US'));
+      setText('v-power', pulling ? Math.round(state.power * curveFactor(x, 'power')) : 0);
+      setText('v-torque', pulling ? Math.round(state.torque * curveFactor(x, 'torque')) : 0);
+      setText('v-speed', Math.round(state.topSpeed * Math.max(0, (state.rpm - IDLE) / (1 - IDLE))));
+      $('fill').style.width = (state.rpm * 100).toFixed(1) + '%';
+      setText('note', '');
+      drawChart(state, phase === 'strap' ? 0 : state.progress, false);
+    } else if (finished) {
+      setText('v-rpm', '8,000');
+      setText('v-power', shown.power);
+      setText('v-torque', shown.torque);
+      setText('v-speed', shown.accel != null ? Number(shown.accel).toFixed(1) : '-');
+      $('fill').style.width = '0%';
+      setText('note', '');
+      drawChart(shown, 1, phase === 'idle');
+    } else {
+      ['v-rpm', 'v-power', 'v-torque', 'v-speed'].forEach((id) => setText(id, '-'));
+      $('fill').style.width = '0%';
+      setText('note', tr('waiting', 'Drive a vehicle onto the dyno'));
+      drawChart(null, 0, false);
+    }
+  };
+
+  window.addEventListener('message', (event) => {
+    let data = event.data;
+    if (typeof data === 'string') {
+      try { data = JSON.parse(data); } catch (e) { return; }
+    }
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'init') strings = data.strings || {};
+    if (data.type === 'state') state = data.state || { phase: 'idle' };
+    render();
+  });
+
+  window.addEventListener('resize', () => { fit(); render(); });
+  fit();
+  render();
+</script>
+</body>
+</html>

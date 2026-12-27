@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<!-- The colour area of the order card on the mixing bench (prop_colour_card, texture image_1),
+     drawn by the colour matching job (modules/minigames/games/paintmatch.lua) through a DUI -->
+<style>
+    html, body { margin: 0; width: 512px; height: 512px; overflow: hidden; background: #d9d9d9; }
+    #fill { position: absolute; inset: 0; }
+    #code { position: absolute; right: 22px; bottom: 16px; font: 700 34px Arial, Helvetica, sans-serif; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+    <div id="fill"></div>
+    <div id="code"></div>
+<script>
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+        if (!d || !d.hex) return;
+        document.getElementById('fill').style.background = d.hex;
+        var code = document.getElementById('code');
+        code.textContent = d.hex.toUpperCase();
+        // light text on a dark colour, dark on a light one
+        code.style.color = d.light ? 'rgba(0,0,0,0.55)' : 'rgba(255,255,255,0.75)';
+    });
+</script>
+</body>
+</html>

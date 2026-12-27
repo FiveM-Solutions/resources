@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<!-- The display of the scale on the mixing bench (prop_mixing_bench, texture image_3), drawn by the
+     colour matching job (modules/minigames/games/paintmatch.lua) through a DUI: 512 x 256, on a
+     display about 3.2 times as wide as it is tall, so the content is squeezed to look right on it -->
+<style>
+    html, body { margin: 0; width: 512px; height: 256px; overflow: hidden; background: #c3cbb2; }
+    #lcd { position: absolute; left: 0; top: 0; width: 813px; height: 256px; transform: scaleX(0.63); transform-origin: 0 0;
+           font-family: Arial, Helvetica, sans-serif; color: #1c2219; }
+    #label { position: absolute; left: 40px; top: 22px; font-size: 34px; font-weight: 700; letter-spacing: 2px; }
+    #value { position: absolute; right: 120px; top: 50px; font-size: 150px; font-weight: 700; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+    #unit { position: absolute; right: 50px; top: 104px; font-size: 64px; font-weight: 700; }
+    #net { position: absolute; right: 54px; top: 26px; font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+    #stable { position: absolute; left: 40px; bottom: 18px; font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+    #flow { position: absolute; left: 40px; bottom: 18px; font-size: 26px; font-weight: 700; letter-spacing: 1px; display: none; }
+    .dot { display: inline-block; width: 22px; height: 22px; border: 3px solid #1c2219; vertical-align: -3px; margin-right: 10px; }
+</style>
+</head>
+<body>
+    <div id="lcd">
+        <div id="label"></div>
+        <div id="net">NET</div>
+        <div id="value">0.0</div>
+        <div id="unit">g</div>
+        <div id="stable">STABLE</div>
+        <div id="flow">&#9660; POURING</div>
+    </div>
+<script>
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+        if (!d || d.grams === undefined) return;
+        document.getElementById('value').textContent = Number(d.grams).toFixed(1);
+        var label = document.getElementById('label');
+        label.innerHTML = d.color ? '<span class="dot" style="background:' + d.color + '"></span>' + d.label : (d.label || '');
+        document.getElementById('net').style.visibility = d.color ? 'hidden' : 'visible';
+        document.getElementById('stable').style.display = d.pouring ? 'none' : 'block';
+        document.getElementById('flow').style.display = d.pouring ? 'block' : 'none';
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<!-- The little screens of the roadside and bodywork tools (modules/minigames/games/roadside.lua,
+     bodywork.lua): the tyre inflator, the jump pack, the tint meter and the welder. Drawn through a
+     DUI the size of the screen's texture; the job sends
+     { theme, top, big, unit, bottom, bar (0-1, optional), right (second value, optional), blink } -->
+<style>
+    html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
+    body { background: var(--bg); color: var(--fg); transition: background 0.2s; }
+    body.green { --bg: #b9c7a4; --fg: #18210f; --dim: rgba(24, 33, 15, 0.22); }
+    body.amber { --bg: #1a1206; --fg: #ffb02e; --dim: rgba(255, 176, 46, 0.18); }
+    body.blue { --bg: #0d1a2c; --fg: #9fd4ff; --dim: rgba(159, 212, 255, 0.18); }
+    body.red { --bg: #1d0707; --fg: #ff5a4a; --dim: rgba(255, 90, 74, 0.18); }
+    body.off { --bg: #0b0d0c; --fg: #0b0d0c; --dim: transparent; }
+    #wrap { position: absolute; inset: 4vh 5vw; display: flex; flex-direction: column; }
+    #top { font-size: 13vh; font-weight: 700; letter-spacing: 0.4vh; height: 16vh; white-space: nowrap; overflow: hidden; }
+    #mid { flex: 1; display: flex; align-items: center; gap: 4vw; }
+    #big { font-size: 46vh; font-weight: 700; line-height: 1; letter-spacing: -0.5vh; font-variant-numeric: tabular-nums; }
+    #unit { font-size: 16vh; font-weight: 700; align-self: flex-end; margin-bottom: 9vh; }
+    #right { margin-left: auto; text-align: right; font-size: 13vh; font-weight: 700; line-height: 1.15; white-space: pre; }
+    #bar { height: 7vh; border: 0.8vh solid var(--fg); margin: 1vh 0 2vh; display: none; }
+    #fill { height: 100%; background: var(--fg); width: 0; }
+    #bottom { font-size: 12vh; font-weight: 700; letter-spacing: 0.4vh; height: 14vh; white-space: nowrap; overflow: hidden; }
+    .blink { animation: blink 0.8s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+</style>
+</head>
+<body class="off">
+    <div id="wrap">
+        <div id="top"></div>
+        <div id="mid"><div id="big"></div><div id="unit"></div><div id="right"></div></div>
+        <div id="bar"><div id="fill"></div></div>
+        <div id="bottom"></div>
+    </div>
+<script>
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+        if (!d || typeof d !== 'object') return;
+        document.body.className = d.theme || 'green';
+        document.getElementById('top').textContent = d.top || '';
+        document.getElementById('big').textContent = d.big || '';
+        document.getElementById('unit').textContent = d.unit || '';
+        document.getElementById('right').textContent = d.right || '';
+        var bottom = document.getElementById('bottom');
+        bottom.textContent = d.bottom || '';
+        bottom.className = d.blink ? 'blink' : '';
+        var bar = document.getElementById('bar');
+        bar.style.display = d.bar === undefined || d.bar === null ? 'none' : 'block';
+        document.getElementById('fill').style.width = Math.max(0, Math.min(1, d.bar || 0)) * 100 + '%';
+    });
+</script>
+</body>
+</html>

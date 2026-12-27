@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<!-- The blank plate the fake registration is punched into (modules/minigames/games/chopshop.lua,
+     platestamp), on the car's own plate (it replaces the game's plate texture while the job runs) and
+     drawn like the game's plates. The job sends
+     { chars: [{ a (-1..1 across), c, done, off (how far off the mark), tilt (degrees) }], slot,
+       punch: a | false, style (the car's plate style, GetVehicleNumberPlateTextIndex) } -->
+<style>
+    html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1024" height="512"></canvas>
+<script>
+    var cv = document.getElementById('c');
+    var g = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    var data = { chars: [], slot: 1, punch: false, style: 0 };
+
+    // the game's plate styles: ground, its shading, the state's name, the characters, the sticker
+    var STYLES = {
+        0: { bg: '#fbfbf8', shade: '#d9dcdf', head: 'San Andreas', headColor: '#c8202b', ink: '#1b2a6b', sticker: true },  // blue on white 1
+        1: { bg: '#141414', shade: '#050505', head: 'San Andreas', headColor: '#e9c21b', ink: '#f0c419', sticker: false }, // yellow on black
+        2: { bg: '#1d3f93', shade: '#132c6c', head: 'San Andreas', headColor: '#f0c419', ink: '#f2c819', sticker: false }, // yellow on blue
+        3: { bg: '#f4f5f2', shade: '#d9dcdf', head: 'San Andreas', headColor: '#1b2a6b', ink: '#1b2a6b', sticker: true },  // blue on white 2
+        4: { bg: '#f4f5f2', shade: '#d9dcdf', head: 'San Andreas', headColor: '#c8202b', ink: '#1b2a6b', sticker: false, foot: 'S A   E X E M P T' }, // blue on white 3
+        5: { bg: '#f2f3f6', shade: '#d4d8e0', head: 'North Yankton', headColor: '#1b2a6b', ink: '#1b2a6b', sticker: false } // yankton
+    };
+
+    function rounded(x, y, w, h, r) {
+        g.beginPath();
+        g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h - r);
+        g.quadraticCurveTo(x + w, y + h, x + w - r, y + h); g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+        g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
+    }
+
+    // a stamped character: narrow and bold like the game's plate font, raised with a light top edge
+    function plateChar(c, x, y, ink, alpha) {
+        g.save();
+        g.translate(x, y);
+        g.scale(0.7, 1);
+        g.font = 'bold 236px Arial, Helvetica, sans-serif';
+        g.textAlign = 'center';
+        g.globalAlpha = alpha;
+        g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillText(c, 4, 5);
+        g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillText(c, -2, -3);
+        g.fillStyle = ink; g.fillText(c, 0, 0);
+        g.restore();
+    }
+
+    function draw() {
+        var st = STYLES[data.style] || STYLES[0];
+        g.clearRect(0, 0, W, H);
+
+        // the pressed aluminium blank: a soft shade to the bottom and the raised rim
+        rounded(3, 3, W - 6, H - 6, 30);
+        var grad = g.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, st.bg); grad.addColorStop(0.75, st.bg); grad.addColorStop(1, st.shade);
+        g.fillStyle = grad; g.fill();
+        g.lineWidth = 6; g.strokeStyle = 'rgba(0,0,0,0.28)'; g.stroke();
+        rounded(18, 18, W - 36, H - 36, 20);
+        g.lineWidth = 5; g.strokeStyle = 'rgba(255,255,255,0.5)'; g.stroke();
+        rounded(22, 22, W - 44, H - 44, 18);
+        g.lineWidth = 2; g.strokeStyle = 'rgba(0,0,0,0.18)'; g.stroke();
+
+        // the bolt slots
+        [[192, 60], [W - 192, 60], [192, H - 46], [W - 192, H - 46]].forEach(function (p) {
+            g.fillStyle = 'rgba(0,0,0,0.45)';
+            rounded(p[0] - 16, p[1] - 8, 32, 16, 8); g.fill();
+        });
+
+        // the state's name in script across the top, outlined like the game's
+        g.save();
+        g.font = 'italic 58px "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive';
+        g.textAlign = 'center';
+        g.lineWidth = 8; g.strokeStyle = 'rgba(255,255,255,0.85)';
+        if (st.bg !== '#f4f5f2' && st.bg !== '#f2f3f6') g.strokeStyle = 'rgba(0,0,0,0.35)';
+        g.strokeText(st.head, W / 2, 186);
+        g.fillStyle = st.headColor; g.fillText(st.head, W / 2, 186);
+        g.restore();
+
+        // the month sticker on the top left
+        if (st.sticker) {
+            g.fillStyle = '#2c5fb8'; rounded(46, 40, 104, 56, 6); g.fill();
+            g.fillStyle = '#ffffff'; g.font = 'bold 38px Arial, sans-serif'; g.textAlign = 'center';
+            g.fillText('MAY', 98, 81);
+        }
+        if (st.foot) {
+            g.fillStyle = '#c8202b'; g.font = 'bold 40px Arial, sans-serif'; g.textAlign = 'center';
+            g.fillText(st.foot, W / 2, H - 40);
+        }
+
+        var chars = data.chars || [];
+        var base = H / 2 + 136;
+        for (var i = 0; i < chars.length; i++) {
+            var ch = chars[i];
+            var x = W / 2 + ch.a * (W / 2);
+            if (ch.done) {
+                g.save();
+                g.translate(x + ch.off * (W / 2), base - 80);
+                g.rotate((ch.tilt || 0) * Math.PI / 180);
+                plateChar(ch.c, 0, 80, st.ink, 1);
+                g.restore();
+            } else if (i + 1 === data.slot) {
+                // the slot to punch next: a faint outline of the character
+                g.setLineDash([10, 8]);
+                g.lineWidth = 3; g.strokeStyle = 'rgba(80,90,110,0.45)';
+                g.strokeRect(x - 54, base - 176, 108, 190);
+                g.setLineDash([]);
+                plateChar(ch.c, x, base, st.ink, 0.14);
+            }
+        }
+        // where the punch is: a thin mark over the slot
+        if (data.punch !== false && data.punch !== undefined) {
+            var px = W / 2 + data.punch * (W / 2);
+            g.lineWidth = 4; g.strokeStyle = 'rgba(214,110,30,0.9)';
+            g.strokeRect(px - 48, base - 172, 96, 182);
+        }
+    }
+
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+        if (!d || typeof d !== 'object') return;
+        data = d;
+        draw();
+    });
+    draw();
+</script>
+</body>
+</html>

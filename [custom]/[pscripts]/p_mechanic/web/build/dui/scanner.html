@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<!-- The tracker scanner's screen (modules/salvage/client.lua, the chop shop's tracker sweep), on
+     the scanner prop's scanner_screen texture. The script sends { signal (0-1), found } -->
+<style>
+    html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: #08130c; font-family: Arial, Helvetica, sans-serif; }
+    #wrap { position: absolute; inset: 6vh 5vw; display: flex; flex-direction: column; gap: 4vh; }
+    #top { display: flex; justify-content: space-between; color: #7ee59a; font-size: 13vh; font-weight: 700; letter-spacing: 0.5vh; }
+    #bars { flex: 1; display: flex; align-items: flex-end; gap: 1.6vw; }
+    .bar { flex: 1; background: rgba(126, 229, 154, 0.14); border-radius: 0.6vh; }
+    .bar.on.g { background: #57d97a; } .bar.on.y { background: #f2c94c; } .bar.on.r { background: #ff5a4a; }
+    #bottom { color: #7ee59a; font-size: 12vh; font-weight: 700; letter-spacing: 0.4vh; height: 14vh; }
+    #bottom.found { color: #ff5a4a; }
+</style>
+</head>
+<body>
+<div id="wrap">
+    <div id="top"><span>RF SCAN</span><span id="pct">0%</span></div>
+    <div id="bars"></div>
+    <div id="bottom">SEARCHING</div>
+</div>
+<script>
+    var bars = document.getElementById('bars');
+    var N = 14, list = [];
+    for (var i = 0; i < N; i++) {
+        var b = document.createElement('div');
+        b.className = 'bar ' + (i >= 10 ? 'r' : i >= 5 ? 'y' : 'g');
+        b.style.height = (18 + i * (80 / N)) + '%';
+        bars.appendChild(b); list.push(b);
+    }
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+        if (!d || typeof d !== 'object') return;
+        var lit = Math.round((d.signal || 0) * N);
+        for (var i = 0; i < N; i++) list[i].classList.toggle('on', i < lit);
+        document.getElementById('pct').textContent = Math.round((d.signal || 0) * 100) + '%';
+        var bottom = document.getElementById('bottom');
+        bottom.textContent = d.found ? 'SOURCE LOCATED' : (d.signal > 0.08 ? 'SIGNAL' : 'SEARCHING');
+        bottom.className = d.found ? 'found' : '';
+    });
+</script>
+</body>
+</html>
