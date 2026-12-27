@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  /* Screen of the prop_pj_breathalyzer prop (44 x 33 mm, 4:3). Rendered 512 x 384 into a DUI and
+     swapped onto the prop's screen texture by modules/breathalyzer/client.lua. Hit areas for the
+     mouse (subject list rows, history rows) are mirrored in client.lua (LAYOUT) - keep in sync. */
+  html, body { margin: 0; width: 512px; height: 384px; overflow: hidden; background: #0b0e11; }
+  body { font-family: 'Segoe UI', 'Roboto', Arial, sans-serif; color: #d5dade; position: relative; }
+  .mono { font-family: Consolas, 'Roboto Mono', 'Courier New', monospace; }
+  #bar { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: flex; align-items: center; justify-content: space-between;
+         padding: 0 16px; background: #151a1f; border-bottom: 2px solid #232a31; font-size: 17px; color: #9aa3ab; }
+  #bar b { color: #d5dade; font-weight: 600; letter-spacing: 1px; }
+  .bat { display: inline-block; width: 30px; height: 14px; border: 2px solid #9aa3ab; border-radius: 3px; position: relative; vertical-align: -2px; margin-left: 8px; }
+  .bat:after { content: ''; position: absolute; right: -6px; top: 3px; width: 3px; height: 8px; background: #9aa3ab; border-radius: 1px; }
+  .bat i { position: absolute; left: 2px; top: 2px; bottom: 2px; background: #5fbf7f; }
+  #main { position: absolute; left: 0; right: 0; top: 42px; bottom: 50px; }
+  #foot { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; display: grid; grid-template-columns: 1fr 1fr 1fr;
+          background: #151a1f; border-top: 2px solid #232a31; }
+  #foot div { display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; letter-spacing: 1px; color: #aab2b9; }
+  #foot div + div { border-left: 2px solid #232a31; }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .big { font-size: 44px; font-weight: 700; letter-spacing: 2px; }
+  .sub { font-size: 20px; color: #8d969e; margin-top: 8px; }
+  .val { font-size: 92px; font-weight: 700; line-height: 1; }
+  .unit { font-size: 24px; color: #8d969e; margin-left: 8px; }
+  .tag { margin-top: 14px; padding: 6px 22px; border-radius: 6px; font-size: 24px; font-weight: 700; letter-spacing: 3px; color: #0b0e11; }
+  .meta { position: absolute; left: 16px; right: 16px; bottom: 8px; display: flex; justify-content: space-between; font-size: 16px; color: #7c858d; }
+  .title { position: absolute; left: 16px; top: 10px; font-size: 18px; font-weight: 700; letter-spacing: 2px; color: #8d969e; }
+  .row { position: absolute; left: 12px; right: 12px; height: 48px; display: flex; align-items: center; justify-content: space-between;
+         padding: 0 14px; border-radius: 6px; background: #151a1f; font-size: 21px; box-sizing: border-box; border: 2px solid transparent; }
+  .row.sel { border-color: var(--acc); background: #1b2229; }
+  .row.hov { background: #1f272f; }
+  .row small { color: #8d969e; font-size: 18px; }
+  .track { width: 380px; height: 22px; border-radius: 4px; background: #1e252c; overflow: hidden; margin-top: 18px; }
+  .fill { height: 100%; background: var(--acc); width: 0%; }
+  .spin { width: 54px; height: 54px; border-radius: 50%; border: 6px solid #232a31; border-top-color: var(--acc); animation: sp 0.9s linear infinite; margin-bottom: 16px; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  canvas { display: block; }
+  .logo { font-size: 46px; font-weight: 800; letter-spacing: 3px; }
+  .logo span { color: var(--acc); }
+</style>
+</head>
+<body>
+<div id="bar"><b id="bar-l">ALCOSCAN 7</b><span><span id="clock" class="mono">--:--</span><span class="bat"><i id="bat" style="width:80%"></i></span></span></div>
+<div id="main"></div>
+<div id="foot"><div id="f1"></div><div id="f2"></div><div id="f3"></div></div>
+<script>
+const main = document.getElementById('main');
+const $ = (id) => document.getElementById(id);
+let st = { screen: 'off' }, cfg = { thresholds: { warning: 0.05, overLimit: 0.08 }, colors: {}, unit: '%BAC', decimals: 3, locale: {} };
+let shown = 0, raf = null;
+const L = (k, d) => (cfg.locale && cfg.locale[k]) || d;
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const col = (k, d) => (cfg.colors && cfg.colors[k]) || d;
+
+function level(v) {
+  if (v >= cfg.thresholds.overLimit) return ['fail', col('overLimit', '#c0392b'), L('fail', 'FAIL')];
+  if (v >= cfg.thresholds.warning) return ['warn', col('warning', '#d39a1c'), L('warn', 'WARN')];
+  return ['pass', col('idle', '#4fbf7a'), L('pass', 'PASS')];
+}
+function fmt(v) { return (Number(v) || 0).toFixed(cfg.decimals ?? 3); }
+function foot(a, b, c) { $('f1').textContent = a || ''; $('f2').textContent = b || ''; $('f3').textContent = c || ''; }
+function tick() {
+  const d = new Date(); $('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+setInterval(tick, 1000); tick();
+
+function stopAnim() { if (raf) cancelAnimationFrame(raf); raf = null; }
+
+function render() {
+  stopAnim();
+  document.body.style.setProperty('--acc', col('testing', '#3d8bd9'));
+  document.body.style.display = st.screen === 'off' ? 'none' : 'block';
+  $('bat').style.width = (st.battery ?? 82) + '%';
+  const s = st.screen;
+  if (s === 'boot') {
+    main.innerHTML = `<div class="center"><div class="logo">ALCO<span>SCAN</span> 7</div><div class="sub">${esc(L('selftest', 'SELF TEST'))}</div><div class="track"><div class="fill" id="pb"></div></div></div>`;
+    foot('', '', '');
+    timed($('pb'), st.duration || 1500, st.ago);
+  } else if (s === 'ready') {
+    const last = st.last;
+    main.innerHTML = `<div class="center"><div class="big" style="color:${col('idle', '#4fbf7a')}">${esc(L('ready', 'READY'))}</div>
+      <div class="sub">${esc(L('press_ok', 'Press OK to start a test'))}</div></div>
+      <div class="meta"><span>${esc(L('temp', 'Temp'))} 24.6 C</span><span>${last ? esc(L('last', 'Last')) + ' ' + fmt(last.value) + ' ' + esc(cfg.unit) : ''}</span></div>`;
+    foot(L('menu', 'MENU'), L('test', 'TEST'), L('off', 'OFF'));
+  } else if (s === 'select') {
+    const list = st.subjects || [];
+    let html = `<div class="title">${esc(L('select', 'SELECT SUBJECT'))}</div>`;
+    if (!list.length) html += `<div class="center"><div class="sub">${esc(L('no_subject', 'No subject in range'))}</div></div>`;
+    const top = st.scroll || 0;
+    list.slice(top, top + 4).forEach((p, i) => {
+      const idx = top + i;
+      html += `<div class="row ${idx === st.sel ? 'sel' : ''} ${idx === st.hover ? 'hov' : ''}" style="top:${42 + i * 56}px">
+        <span>${esc(p.label)}</span><small class="mono">${esc(p.dist)} m</small></div>`;
+    });
+    main.innerHTML = html;
+    foot(L('next', 'NEXT'), L('select_btn', 'SELECT'), L('back', 'BACK'));
+  } else if (s === 'waiting') {
+    main.innerHTML = `<div class="center"><div class="spin"></div><div class="big" style="font-size:30px">${esc(L('waiting', 'WAITING FOR CONSENT'))}</div><div class="sub">${esc(st.subject || '')}</div></div>`;
+    foot('', '', L('cancel', 'CANCEL'));
+  } else if (s === 'handover') {
+    main.innerHTML = `<div class="center"><div class="big" style="font-size:34px">${esc(L('handover', 'INSERT MOUTHPIECE'))}</div><div class="sub">${esc(st.subject || '')}</div></div>`;
+    foot('', '', '');
+  } else if (s === 'blow') {
+    main.innerHTML = `<div class="center"><div class="big" style="font-size:34px;color:${col('testing', '#3d8bd9')}">${esc(L('blow', 'BLOW STEADILY'))}</div>
+      <canvas id="cv" width="420" height="90" style="margin-top:10px"></canvas>
+      <div class="track" style="margin-top:10px"><div class="fill" id="pb"></div></div>
+      <div class="sub mono" id="vol">0.00 L</div></div>`;
+    foot('', '', '');
+    blowAnim();
+  } else if (s === 'analyzing') {
+    main.innerHTML = `<div class="center"><div class="spin"></div><div class="big" style="font-size:32px">${esc(L('analyzing', 'ANALYZING'))}</div><div class="sub">${esc(st.subject || '')}</div></div>`;
+    foot('', '', '');
+  } else if (s === 'result') {
+    const [, c, tag] = level(st.value);
+    main.innerHTML = `<div class="center" style="bottom:26px"><div><span class="val mono" style="color:${c}">${fmt(st.value)}</span><span class="unit">${esc(cfg.unit)}</span></div>
+      <div class="tag" style="background:${c}">${esc(tag)}</div></div>
+      <div class="meta"><span>${esc(st.subject || '')}</span><span class="mono">${esc(st.time || '')}</span></div>`;
+    foot(L('menu', 'MENU'), L('new', 'NEW'), L('off', 'OFF'));
+  } else if (s === 'refused' || s === 'nosample' || s === 'error') {
+    const t = s === 'refused' ? L('refused', 'TEST REFUSED') : s === 'nosample' ? L('no_sample', 'NO SAMPLE') : (st.text || L('error', 'ERROR'));
+    main.innerHTML = `<div class="center"><div class="big" style="font-size:36px;color:${col('overLimit', '#c0392b')}">${esc(t)}</div><div class="sub">${esc(st.subject || '')}</div></div>`;
+    foot('', L('back', 'BACK'), L('off', 'OFF'));
+  } else if (s === 'history') {
+    const list = st.history || [];
+    let html = `<div class="title">${esc(L('history', 'LAST TESTS'))}</div>`;
+    if (!list.length) html += `<div class="center"><div class="sub">${esc(L('no_history', 'No tests yet'))}</div></div>`;
+    list.slice(0, 4).forEach((h, i) => {
+      const [, c] = level(h.value);
+      html += `<div class="row ${i === st.hover ? 'hov' : ''}" style="top:${42 + i * 56}px"><span>${esc(h.subject)}</span>
+        <span><span class="mono" style="color:${c};font-weight:700">${fmt(h.value)}</span> <small class="mono">${esc(h.time)}</small></span></div>`;
+    });
+    main.innerHTML = html;
+    foot(L('back', 'BACK'), L('test', 'TEST'), L('off', 'OFF'));
+  }
+}
+
+// progress bar that keeps its place when the screen is shown late (viewers join mid test)
+function timed(el, duration, ago) {
+  const start = performance.now() - Math.max(0, ago || 0);
+  const step = () => {
+    const p = Math.min(1, (performance.now() - start) / duration);
+    if (el) el.style.width = (p * 100).toFixed(1) + '%';
+    if (p < 1) raf = requestAnimationFrame(step);
+  };
+  step();
+}
+
+function blowAnim() {
+  const cv = $('cv'), g = cv.getContext('2d'), pb = $('pb'), vol = $('vol');
+  const dur = st.duration || 4500;
+  const start = performance.now() - Math.max(0, st.ago || 0);
+  const pts = [];
+  const acc = col('testing', '#3d8bd9');
+  const step = () => {
+    const t = (performance.now() - start) / dur;
+    const p = Math.min(1, Math.max(0, t));
+    // flow: fast rise, steady plateau with breath wobble, falls at the end
+    const flow = p <= 0 ? 0 : Math.min(1, p * 6) * (p > 0.92 ? Math.max(0, (1 - p) / 0.08) : 1) * (0.78 + 0.12 * Math.sin(p * 37) + 0.06 * Math.sin(p * 91));
+    pts.push(flow); if (pts.length > 140) pts.shift();
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.strokeStyle = '#232a31'; g.lineWidth = 1;
+    for (let y = 15; y < 90; y += 25) { g.beginPath(); g.moveTo(0, y); g.lineTo(420, y); g.stroke(); }
+    g.strokeStyle = acc; g.lineWidth = 3; g.beginPath();
+    pts.forEach((f, i) => { const x = 420 - (pts.length - 1 - i) * 3, y = 84 - f * 72; i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.stroke();
+    pb.style.width = (p * 100).toFixed(1) + '%';
+    vol.textContent = (p * 1.6).toFixed(2) + ' L';
+    if (p < 1) raf = requestAnimationFrame(step);
+  };
+  step();
+}
+
+window.addEventListener('message', (e) => {
+  const d = e.data;
+  if (!d || typeof d !== 'object') return;
+  if (d.cfg) cfg = Object.assign(cfg, d.cfg);
+  if (d.state) { st = d.state; render(); }
+});
+render();
+</script>
+</body>
+</html>

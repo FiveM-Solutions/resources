@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./home-BKaHCqNK.js","./vendor-349ia_nI.js","./shared-mfP4mHS5.js","./pages-DXpsd8Ai.js","./index-Vs7ByqHP.js","./index-C8WHeAOO.css","./pages-DTq6RAOK.css"])))=>i.map(i=>d[i]);
+import{_ as t}from"./index-Vs7ByqHP.js";import{i}from"./shared-mfP4mHS5.js";/* empty css               */import"./vendor-349ia_nI.js";i()&&t(()=>import("./home-BKaHCqNK.js"),__vite__mapDeps([0,1,2,3,4,5,6]),import.meta.url).then(r=>r.start());

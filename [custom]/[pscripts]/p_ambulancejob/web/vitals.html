@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vital Monitor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Consolas', 'Lucida Console', monospace;
+        }
+
+        html,
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: #05070a;
+            color: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .monitor {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            padding: 1.2vw;
+        }
+
+        /* ---------- header ---------- */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.6vw 1vw;
+            border: 0.15vw solid #1e293b;
+            border-radius: 0.5vw;
+            background: #0a0f16;
+            margin-bottom: 1vw;
+        }
+
+        .header .title {
+            font-size: 1.6vw;
+            font-weight: bold;
+            color: #38bdf8;
+            letter-spacing: 0.2vw;
+        }
+
+        .header .patient {
+            font-size: 1.5vw;
+            color: #e2e8f0;
+        }
+
+        .header .clock {
+            font-size: 1.5vw;
+            color: #64748b;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 0.6vw;
+            font-size: 1.2vw;
+            color: #22c55e;
+        }
+
+        .status .dot {
+            width: 0.8vw;
+            height: 0.8vw;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: blink 1.2s infinite;
+        }
+
+        .status.standby,
+        .status.standby .dot {
+            color: #f59e0b;
+            background: #f59e0b;
+        }
+
+        @keyframes blink {
+            0%, 60% { opacity: 1; }
+            80%, 100% { opacity: 0.15; }
+        }
+
+        /* ---------- main grid ---------- */
+        .main {
+            display: flex;
+            flex: 1;
+            gap: 1vw;
+            min-height: 0;
+        }
+
+        .waves {
+            flex: 2.4;
+            display: flex;
+            flex-direction: column;
+            gap: 1vw;
+            min-width: 0;
+        }
+
+        .wave-box {
+            flex: 1;
+            position: relative;
+            border: 0.15vw solid #1e293b;
+            border-radius: 0.5vw;
+            background: #070c12;
+            overflow: hidden;
+        }
+
+        .wave-box .wave-label {
+            position: absolute;
+            top: 0.5vw;
+            left: 0.8vw;
+            font-size: 1.1vw;
+            z-index: 2;
+            letter-spacing: 0.1vw;
+        }
+
+        .wave-box canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #ecgLabel { color: #22c55e; }
+        #plethLabel { color: #22d3ee; }
+
+        .vitals {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1vw;
+            min-width: 17vw;
+        }
+
+        .vital {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0.6vw 1vw;
+            border: 0.15vw solid #1e293b;
+            border-radius: 0.5vw;
+            background: #0a0f16;
+        }
+
+        .vital .label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.05vw;
+            color: #64748b;
+            letter-spacing: 0.1vw;
+        }
+
+        .vital .value {
+            font-size: 3.2vw;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        .vital .value small {
+            font-size: 1.4vw;
+            font-weight: normal;
+        }
+
+        .vital.hr .value { color: #22c55e; }
+        .vital.spo2 .value { color: #22d3ee; }
+        .vital.bp .value { color: #f87171; }
+        .vital.rr .value { color: #e2e8f0; }
+        .vital.temp .value { color: #facc15; }
+
+        .vital.alarm {
+            animation: alarmFlash 0.8s infinite;
+        }
+
+        @keyframes alarmFlash {
+            0%, 100% { border-color: #1e293b; }
+            50% { border-color: #ef4444; }
+        }
+
+        /* ---------- footer ---------- */
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1vw;
+            padding: 0.5vw 1vw;
+            border: 0.15vw solid #1e293b;
+            border-radius: 0.5vw;
+            background: #0a0f16;
+            font-size: 1.1vw;
+            color: #475569;
+            letter-spacing: 0.15vw;
+        }
+
+        #alarmMessage {
+            color: #ef4444;
+            font-weight: bold;
+            visibility: hidden;
+        }
+
+        #alarmMessage.active {
+            visibility: visible;
+            animation: blink 0.8s infinite;
+        }
+
+        /* ---------- standby overlay ---------- */
+        .standby-overlay {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1vw;
+            background: rgba(5, 7, 10, 0.88);
+            z-index: 10;
+        }
+
+        .standby-overlay.active {
+            display: flex;
+        }
+
+        .standby-overlay .big {
+            font-size: 3vw;
+            color: #f59e0b;
+            letter-spacing: 0.4vw;
+            animation: blink 2s infinite;
+        }
+
+        .standby-overlay .small {
+            font-size: 1.3vw;
+            color: #475569;
+            letter-spacing: 0.2vw;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="monitor">
+        <div class="header">
+            <span class="title">VITAL MONITOR</span>
+            <span class="patient" id="patientName">--</span>
+            <div class="status" id="statusBox">
+                <span id="statusText">MONITORING</span>
+                <div class="dot"></div>
+            </div>
+            <span class="clock" id="clock">00:00</span>
+        </div>
+
+        <div class="main">
+            <div class="waves">
+                <div class="wave-box">
+                    <span class="wave-label" id="ecgLabel">ECG II</span>
+                    <canvas id="ecgCanvas"></canvas>
+                </div>
+                <div class="wave-box">
+                    <span class="wave-label" id="plethLabel">PLETH</span>
+                    <canvas id="plethCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="vitals">
+                <div class="vital hr" id="hrCard">
+                    <div class="label"><span>HR</span><span>bpm</span></div>
+                    <div class="value" id="hrValue">--</div>
+                </div>
+                <div class="vital spo2" id="spo2Card">
+                    <div class="label"><span>SpO2</span><span>%</span></div>
+                    <div class="value" id="spo2Value">--</div>
+                </div>
+                <div class="vital bp" id="bpCard">
+                    <div class="label"><span>NIBP</span><span>mmHg</span></div>
+                    <div class="value" id="bpValue">--/--</div>
+                </div>
+                <div class="vital rr" id="rrCard">
+                    <div class="label"><span>RESP</span><span>/min</span></div>
+                    <div class="value" id="rrValue">--</div>
+                </div>
+                <div class="vital temp" id="tempCard">
+                    <div class="label"><span>TEMP</span><span>°C</span></div>
+                    <div class="value" id="tempValue">--</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span>AMBULANCE MEDICAL SYSTEM</span>
+            <span id="alarmMessage">!! CHECK PATIENT !!</span>
+            <span id="dateText">--</span>
+        </div>
+
+        <div class="standby-overlay" id="standbyOverlay">
+            <span class="big">STANDBY</span>
+            <span class="small">NO PATIENT CONNECTED</span>
+        </div>
+    </div>
+
+    <script>
+        class VitalMonitor {
+            constructor() {
+                this.data = {
+                    patientName: null,
+                    heartRate: 0,
+                    temperature: 0,
+                    critical: false,
+                    dead: false,
+                };
+                this.standby = true;
+
+                this.ecg = this.setupCanvas('ecgCanvas');
+                this.pleth = this.setupCanvas('plethCanvas');
+                this.ecgX = 0;
+                this.plethX = 0;
+                this.lastFrame = performance.now();
+
+                this.updateClock();
+                setInterval(() => this.updateClock(), 1000);
+                setInterval(() => this.refreshDerived(), 2500);
+
+                window.addEventListener('message', (event) => this.onMessage(event));
+                window.addEventListener('resize', () => {
+                    this.resizeCanvas(this.ecg);
+                    this.resizeCanvas(this.pleth);
+                });
+
+                this.render();
+                this.applyStandby();
+            }
+
+            setupCanvas(id) {
+                const canvas = document.getElementById(id);
+                const ctx = canvas.getContext('2d');
+                const entry = { canvas, ctx };
+                this.resizeCanvas(entry);
+                return entry;
+            }
+
+            resizeCanvas(entry) {
+                entry.canvas.width = entry.canvas.offsetWidth;
+                entry.canvas.height = entry.canvas.offsetHeight;
+                entry.ctx.clearRect(0, 0, entry.canvas.width, entry.canvas.height);
+            }
+
+            onMessage(event) {
+                const msg = event.data;
+                if (!msg || !msg.action) return;
+
+                if (msg.action === 'updateVitals' && msg.value) {
+                    this.standby = false;
+                    this.data.patientName = msg.value.patientName || null;
+                    this.data.heartRate = Number(msg.value.heartRate) || 0;
+                    this.data.temperature = Number(msg.value.temperature) || 0;
+                    this.data.critical = !!msg.value.critical;
+                    this.data.dead = !!msg.value.dead || this.data.heartRate <= 0;
+                    this.applyVitals();
+                    this.applyStandby();
+                } else if (msg.action === 'setStandby') {
+                    this.standby = !!msg.value;
+                    if (this.standby) {
+                        this.data = { patientName: null, heartRate: 0, temperature: 0, critical: false, dead: false };
+                    }
+                    this.applyStandby();
+                }
+            }
+
+            // SpO2 / BP / RR are not simulated by the game - derive believable
+            // values from heart rate and patient condition, with light jitter.
+            derived() {
+                const hr = this.data.heartRate;
+                if (this.data.dead || hr <= 0) {
+                    return { spo2: 0, sys: 0, dia: 0, rr: 0 };
+                }
+                const jitter = (n) => Math.round((Math.random() - 0.5) * n);
+                let spo2 = 98, sys = 118, dia = 78, rr = 14;
+
+                if (this.data.critical) {
+                    spo2 = 84 + jitter(4);
+                    sys = 85 + jitter(8);
+                    dia = 55 + jitter(6);
+                    rr = 26 + jitter(4);
+                } else if (hr > 140) {
+                    spo2 = 93 + jitter(2);
+                    sys = 135 + jitter(8);
+                    dia = 88 + jitter(6);
+                    rr = 22 + jitter(3);
+                } else if (hr > 100) {
+                    spo2 = 96 + jitter(2);
+                    sys = 126 + jitter(6);
+                    dia = 82 + jitter(4);
+                    rr = 18 + jitter(2);
+                } else {
+                    spo2 = 98 + jitter(1);
+                    sys = 118 + jitter(6);
+                    dia = 78 + jitter(4);
+                    rr = 14 + jitter(2);
+                }
+                return { spo2, sys, dia, rr };
+            }
+
+            refreshDerived() {
+                if (this.standby) return;
+                this.applyVitals();
+            }
+
+            applyVitals() {
+                const d = this.data;
+                const dv = this.derived();
+                const show = (v) => (d.dead ? '--' : String(v));
+
+                document.getElementById('patientName').textContent = d.patientName || '--';
+                document.getElementById('hrValue').textContent = d.dead ? '0' : String(Math.round(d.heartRate));
+                document.getElementById('spo2Value').textContent = show(dv.spo2);
+                document.getElementById('bpValue').textContent = d.dead ? '--/--' : dv.sys + '/' + dv.dia;
+                document.getElementById('rrValue').textContent = show(dv.rr);
+                document.getElementById('tempValue').textContent = d.temperature > 0 ? d.temperature.toFixed(1) : '--';
+
+                const alarm = d.dead || d.critical;
+                document.getElementById('alarmMessage').classList.toggle('active', alarm);
+                for (const id of ['hrCard', 'spo2Card', 'bpCard']) {
+                    document.getElementById(id).classList.toggle('alarm', alarm);
+                }
+
+                const statusBox = document.getElementById('statusBox');
+                const statusText = document.getElementById('statusText');
+                statusBox.classList.remove('standby');
+                statusText.textContent = d.dead ? 'ASYSTOLE' : (d.critical ? 'CRITICAL' : 'MONITORING');
+            }
+
+            applyStandby() {
+                document.getElementById('standbyOverlay').classList.toggle('active', this.standby);
+                if (this.standby) {
+                    const statusBox = document.getElementById('statusBox');
+                    document.getElementById('statusText').textContent = 'STANDBY';
+                    statusBox.classList.add('standby');
+                    document.getElementById('alarmMessage').classList.remove('active');
+                }
+            }
+
+            updateClock() {
+                const now = new Date();
+                const pad = (n) => String(n).padStart(2, '0');
+                document.getElementById('clock').textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
+                document.getElementById('dateText').textContent =
+                    pad(now.getDate()) + '.' + pad(now.getMonth() + 1) + '.' + now.getFullYear();
+            }
+
+            // ---------- waveforms ----------
+            ecgSample(t, hr) {
+                // t in [0,1) position within one beat - synthetic P-QRS-T
+                if (hr <= 0) return 0;
+                if (t < 0.12) return 0.08 * Math.sin((t / 0.12) * Math.PI);          // P
+                if (t < 0.18) return 0;
+                if (t < 0.21) return -0.12 * ((t - 0.18) / 0.03);                     // Q
+                if (t < 0.25) return -0.12 + 1.12 * ((t - 0.21) / 0.04);              // R up
+                if (t < 0.29) return 1.0 - 1.25 * ((t - 0.25) / 0.04);                // R down to S
+                if (t < 0.33) return -0.25 + 0.25 * ((t - 0.29) / 0.04);              // back to baseline
+                if (t < 0.45) return 0;
+                if (t < 0.62) return 0.22 * Math.sin(((t - 0.45) / 0.17) * Math.PI);  // T
+                return 0;
+            }
+
+            plethSample(t, hr) {
+                if (hr <= 0) return 0;
+                const x = t < 0.35 ? t / 0.35 : 1 - ((t - 0.35) / 0.65);
+                return Math.pow(Math.max(x, 0), 1.6);
+            }
+
+            drawWave(entry, sampler, xRef, color, dt) {
+                const { canvas, ctx } = entry;
+                const w = canvas.width, h = canvas.height;
+                if (w === 0 || h === 0) return xRef;
+
+                const hr = this.data.dead || this.standby ? 0 : this.data.heartRate;
+                const beatsPerSec = hr > 0 ? hr / 60 : 0.4;
+                const pxPerSec = w / 4; // 4 seconds across the screen
+                const step = pxPerSec * dt;
+
+                for (let i = 0; i < Math.max(1, Math.ceil(step)); i++) {
+                    const x = (xRef + i) % w;
+                    const tSec = (x / pxPerSec) * beatsPerSec;
+                    const t = hr > 0 ? tSec % 1 : 0;
+                    const value = hr > 0 ? sampler(t, hr) : 0;
+                    const y = h * 0.62 - value * h * 0.42;
+
+                    ctx.clearRect(x, 0, 12, h);
+                    ctx.fillStyle = color;
+                    ctx.fillRect(x, y - 1.5, 2.5, 3);
+                }
+                return (xRef + Math.max(1, Math.ceil(step))) % w;
+            }
+
+            render() {
+                const now = performance.now();
+                const dt = Math.min((now - this.lastFrame) / 1000, 0.1);
+                this.lastFrame = now;
+
+                this.ecgX = this.drawWave(this.ecg, this.ecgSample.bind(this), this.ecgX, '#22c55e', dt);
+                this.plethX = this.drawWave(this.pleth, this.plethSample.bind(this), this.plethX, '#22d3ee', dt);
+
+                requestAnimationFrame(() => this.render());
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => new VitalMonitor());
+    </script>
+</body>
+
+</html>

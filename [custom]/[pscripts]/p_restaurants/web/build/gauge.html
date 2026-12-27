@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>p_restaurants gauges</title>
+  <!-- the game may send before the bundle is up: keep what comes early (hooks/useScreenMessages.ts replays it) -->
+  <script>
+    window.__early = [];
+    window.__earlyListener = function (e) { window.__early.push(e.data); };
+    window.addEventListener('message', window.__earlyListener);
+  </script>
+  <script type="module" crossorigin src="./assets/gauge-BhoOR-t2.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/index-Vs7ByqHP.js">
+  <link rel="modulepreload" crossorigin href="./assets/vendor-349ia_nI.js">
+  <link rel="modulepreload" crossorigin href="./assets/shared-mfP4mHS5.js">
+  <link rel="modulepreload" crossorigin href="./assets/model-BHPG1zLl.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-C8WHeAOO.css">
+  <link rel="stylesheet" crossorigin href="./assets/screen-Cpk7bqqD.css">
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>

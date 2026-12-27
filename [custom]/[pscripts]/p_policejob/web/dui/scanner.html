@@ -1,0 +1,266 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  /* Screen of the prop_pj_fpscanner prop (52 x 39 mm, 4:3). Rendered 512 x 384 into a DUI and
+     swapped onto the prop's screen texture by modules/scanner/client.lua. Hit areas for the
+     mouse (list rows) are mirrored in client.lua (LAYOUT) - keep in sync. */
+  html, body { margin: 0; width: 512px; height: 384px; overflow: hidden; background: #0b0e11; }
+  body { font-family: 'Segoe UI', 'Roboto', Arial, sans-serif; color: #d5dade; position: relative; }
+  .mono { font-family: Consolas, 'Roboto Mono', 'Courier New', monospace; }
+  #bar { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: flex; align-items: center; justify-content: space-between;
+         padding: 0 16px; background: #151a1f; border-bottom: 2px solid #232a31; font-size: 17px; color: #9aa3ab; }
+  #bar b { color: #d5dade; font-weight: 600; letter-spacing: 1px; }
+  .bat { display: inline-block; width: 30px; height: 14px; border: 2px solid #9aa3ab; border-radius: 3px; position: relative; vertical-align: -2px; margin-left: 8px; }
+  .bat:after { content: ''; position: absolute; right: -6px; top: 3px; width: 3px; height: 8px; background: #9aa3ab; border-radius: 1px; }
+  .bat i { position: absolute; left: 2px; top: 2px; bottom: 2px; background: #5fbf7f; }
+  #main { position: absolute; left: 0; right: 0; top: 42px; bottom: 50px; }
+  #foot { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; display: grid; grid-template-columns: 1fr 1fr 1fr;
+          background: #151a1f; border-top: 2px solid #232a31; }
+  #foot div { display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; letter-spacing: 1px; color: #aab2b9; }
+  #foot div + div { border-left: 2px solid #232a31; }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .big { font-size: 40px; font-weight: 700; letter-spacing: 2px; }
+  .sub { font-size: 20px; color: #8d969e; margin-top: 8px; }
+  .meta { position: absolute; left: 16px; right: 16px; bottom: 8px; display: flex; justify-content: space-between; font-size: 16px; color: #7c858d; }
+  .title { position: absolute; left: 16px; top: 10px; font-size: 18px; font-weight: 700; letter-spacing: 2px; color: #8d969e; }
+  .row { position: absolute; left: 12px; right: 12px; height: 48px; display: flex; align-items: center; justify-content: space-between;
+         padding: 0 14px; border-radius: 6px; background: #151a1f; font-size: 21px; box-sizing: border-box; border: 2px solid transparent; }
+  .row.sel { border-color: var(--acc); background: #1b2229; }
+  .row.hov { background: #1f272f; }
+  .row small { color: #8d969e; font-size: 18px; }
+  .pill { font-size: 14px; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; border-radius: 4px; color: #0b0e11; margin-left: 8px; }
+  .track { width: 380px; height: 18px; border-radius: 4px; background: #1e252c; overflow: hidden; margin-top: 12px; }
+  .fill { height: 100%; background: var(--acc); width: 0%; }
+  .spin { width: 54px; height: 54px; border-radius: 50%; border: 6px solid #232a31; border-top-color: var(--acc); animation: sp 0.9s linear infinite; margin-bottom: 16px; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .pulse { animation: pulse 1.2s ease-in-out infinite; }
+  .logo { font-size: 46px; font-weight: 800; letter-spacing: 3px; }
+  .logo span { color: var(--acc); }
+  .fp { position: relative; width: 120px; height: 150px; }
+  .fp svg { position: absolute; inset: 0; }
+  .fp .on { clip-path: inset(100% 0 0 0); }
+  .fp .laser { position: absolute; left: -10px; right: -10px; height: 3px; background: var(--acc); box-shadow: 0 0 12px var(--acc); top: 100%; }
+  .mug { position: absolute; left: 14px; top: 12px; width: 140px; height: 186px; border-radius: 6px; background: #151a1f; border: 2px solid #232a31;
+         overflow: hidden; display: flex; align-items: center; justify-content: center; color: #5d666e; font-size: 15px; text-align: center; }
+  .mug img { width: 100%; height: 100%; object-fit: cover; }
+  .info { position: absolute; left: 168px; right: 14px; top: 10px; }
+  .nrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .name { min-width: 0; font-size: 28px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kvs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .kv { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #7c858d; text-transform: uppercase; }
+  .kv b { display: block; margin-top: 2px; font-size: 19px; letter-spacing: 0; text-transform: none; color: #d5dade; font-weight: 600; }
+  .recs { position: absolute; left: 168px; right: 14px; top: 104px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rec { height: 44px; box-sizing: border-box; padding: 0 10px; border-radius: 6px; background: #151a1f; border: 2px solid #232a31;
+         display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: #8d969e; }
+  .rec b { font-size: 22px; font-weight: 700; }
+  .rec small { font-size: 12px; margin-left: 4px; }
+  .flags { position: absolute; left: 14px; right: 14px; top: 210px; height: 34px; display: flex; gap: 8px; }
+  .flag { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; letter-spacing: 1px;
+          border-radius: 6px; background: #151a1f; border: 2px solid #232a31; }
+  .flag.solid { color: #0b0e11; border-color: transparent; }
+  .line { position: absolute; left: 16px; right: 16px; font-size: 19px; display: flex; justify-content: space-between; color: #8d969e; }
+  .line b { color: #d5dade; }
+</style>
+</head>
+<body>
+<div id="bar"><b id="bar-l">FINGER<span style="color:var(--acc)">ID</span></b><span><span id="clock" class="mono">--:--</span><span class="bat"><i id="bat" style="width:80%"></i></span></span></div>
+<div id="main"></div>
+<div id="foot"><div id="f1"></div><div id="f2"></div><div id="f3"></div></div>
+<script>
+const main = document.getElementById('main');
+const $ = (id) => document.getElementById(id);
+let st = { screen: 'off' }, cfg = { colors: {}, locale: {} };
+let raf = null;
+const L = (k, d) => (cfg.locale && cfg.locale[k]) || d;
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const col = (k, d) => (cfg.colors && cfg.colors[k]) || d;
+const ACC = () => col('accent', '#3d8bd9');
+const OK = () => col('match', '#54eb93');
+const WARN = () => col('warning', '#d39a1c');
+const BAD = () => col('danger', '#c0392b');
+
+// the page is laid out for 512 x 384; scale it to the DUI size
+function fit() {
+  const sx = window.innerWidth / 512, sy = window.innerHeight / 384;
+  if (Math.abs(sx - 1) > 0.01 || Math.abs(sy - 1) > 0.01) {
+    document.documentElement.style.transformOrigin = '0 0';
+    document.documentElement.style.transform = `scale(${sx}, ${sy})`;
+  }
+}
+window.addEventListener('resize', fit); fit();
+
+function foot(a, b, c) { $('f1').textContent = a || ''; $('f2').textContent = b || ''; $('f3').textContent = c || ''; }
+function tick() {
+  const d = new Date(); $('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+setInterval(tick, 1000); tick();
+function stopAnim() { if (raf) cancelAnimationFrame(raf); raf = null; }
+
+// fingerprint drawing: nested broken ridges
+function fpSvg(color, w) {
+  let p = '';
+  for (let i = 0; i < 9; i++) {
+    const rx = 10 + i * 6.2, ry = 14 + i * 8;
+    const gap = 0.35 + (i % 3) * 0.12; // radians of the gap at the bottom, varies per ridge
+    const a0 = Math.PI / 2 + gap, a1 = Math.PI * 2.5 - gap;
+    const cx = 60 + (i % 2 ? 1.5 : -1.5), cy = 80;
+    const x0 = cx + rx * Math.cos(a0), y0 = cy + ry * Math.sin(a0);
+    const x1 = cx + rx * Math.cos(a1), y1 = cy + ry * Math.sin(a1);
+    p += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${rx} ${ry} 0 1 1 ${x1.toFixed(1)} ${y1.toFixed(1)}"/>`;
+  }
+  return `<svg viewBox="0 0 120 150" width="120" height="150" fill="none" stroke="${color}" stroke-width="${w || 3.2}" stroke-linecap="round">${p}</svg>`;
+}
+
+const STATUS = { cuffed: ['cuffed', 'CUFFED'], handsup: ['handsup', 'HANDS UP'], down: ['down', 'DOWN'] };
+function statusPill(s) {
+  if (!s || !STATUS[s]) return '';
+  return `<span class="pill" style="background:${s === 'down' ? BAD() : WARN()}">${esc(L(STATUS[s][0], STATUS[s][1]))}</span>`;
+}
+
+function rowsHtml(items, top, renderRow) {
+  let html = '';
+  items.slice(top, top + 4).forEach((it, i) => {
+    const idx = top + i;
+    html += `<div class="row ${idx === st.sel ? 'sel' : ''} ${i === st.hover ? 'hov' : ''}" style="top:${42 + i * 56}px">${renderRow(it, idx)}</div>`;
+  });
+  return html;
+}
+
+function render() {
+  stopAnim();
+  document.body.style.setProperty('--acc', ACC());
+  document.body.style.display = st.screen === 'off' ? 'none' : 'block';
+  const bat = st.battery ?? 82;
+  $('bat').style.width = bat + '%';
+  $('bat').style.background = bat <= 15 ? BAD() : '#5fbf7f';
+  const s = st.screen;
+  if (s === 'boot') {
+    main.innerHTML = `<div class="center"><div class="logo">FINGER<span>ID</span></div><div class="sub">${esc(L('selftest', 'SELF TEST'))}</div><div class="track"><div class="fill" id="pb"></div></div></div>`;
+    foot('', '', '');
+    timed($('pb'), st.duration || 1500, st.ago);
+  } else if (s === 'home') {
+    const items = [L('scan', 'SCAN FINGERPRINT'), L('history', 'SCAN HISTORY'), L('device', 'DEVICE')];
+    let html = `<div class="title">${esc(L('title', 'BIOMETRIC ID'))}</div>`;
+    html += rowsHtml(items, 0, (t) => `<span>${esc(t)}</span><small>&rsaquo;</small>`);
+    if (st.last) html += `<div class="meta"><span></span><span class="mono">${esc(st.last)}</span></div>`;
+    main.innerHTML = html;
+    foot(L('next', 'NEXT'), L('select_btn', 'SELECT'), L('off', 'OFF'));
+  } else if (s === 'select') {
+    const list = st.subjects || [];
+    let html = `<div class="title">${esc(L('select', 'SELECT SUBJECT'))}</div>`;
+    if (!list.length) html += `<div class="center"><div class="sub">${esc(L('no_subject', 'No subject in range'))}</div></div>`;
+    html += rowsHtml(list, st.scroll || 0, (p) => `<span>${esc(p.label)}${statusPill(p.status)}</span><small class="mono">${esc(p.dist)} m</small>`);
+    main.innerHTML = html;
+    foot(L('next', 'NEXT'), L('select_btn', 'SELECT'), L('back', 'BACK'));
+  } else if (s === 'place') {
+    main.innerHTML = `<div class="center"><div class="fp pulse">${fpSvg('#3a444e')}</div>
+      <div class="big" style="font-size:26px;margin-top:10px">${esc(L('place', 'Place finger on sensor').toUpperCase())}</div><div class="sub" style="margin-top:4px">${esc(st.subject || '')}</div></div>`;
+    foot('', '', '');
+  } else if (s === 'scan') {
+    main.innerHTML = `<div class="center"><div class="fp" id="fp">${fpSvg('#2a323a')}<div class="on" id="fpon" style="position:absolute;inset:0">${fpSvg(ACC())}</div><div class="laser" id="laser"></div></div>
+      <div class="big" style="font-size:26px;margin-top:8px;color:${ACC()}">${esc(L('scanning', 'SCANNING'))}</div>
+      <div class="track"><div class="fill" id="pb"></div></div></div>`;
+    foot('', '', '');
+    scanAnim(st.duration || 4000, st.ago);
+  } else if (s === 'analyzing') {
+    main.innerHTML = `<div class="center"><div class="spin"></div><div class="big" style="font-size:30px">${esc(L('analyzing', 'ANALYZING'))}</div><div class="sub">${esc(L('searching', 'Searching database'))}</div></div>`;
+    foot('', '', '');
+  } else if (s === 'result') {
+    const id = st.identity || {};
+    const r = id.records || {};
+    const name = `${id.firstName || ''} ${id.lastName || ''}`.trim() || '-';
+    const gender = id.gender === 'female' ? L('female', 'Female') : L('male', 'Male');
+    const mug = st.mugshot ? `<img src="${esc(st.mugshot)}">` : esc(L('no_mugshot', 'NO PHOTO'));
+    const flags = [];
+    if (r.wanted) flags.push(`<span class="flag solid pulse" style="background:${BAD()}">${esc(L('wanted', 'WANTED'))}</span>`);
+    if (r.jailed) flags.push(`<span class="flag solid" style="background:${WARN()}">${esc(L('jailed', 'IN CUSTODY'))}</span>`);
+    const any = r.sentences || r.tickets || r.warrants || r.mugshots;
+    if (!flags.length) flags.push(any
+      ? `<span class="flag" style="color:${WARN()}">${esc(L('on_file', 'RECORD ON FILE'))}</span>`
+      : `<span class="flag" style="color:${OK()}">${esc(L('clean', 'NO RECORDS'))}</span>`);
+    const rec = (label, n, color, extra) => `<div class="rec"><span>${esc(label)}</span><span><b class="mono" style="color:${n ? color : '#5d666e'}">${n || 0}</b>${extra || ''}</span></div>`;
+    main.innerHTML = `<div class="mug">${mug}</div>
+      <div class="info">
+        <div class="nrow"><div class="name">${esc(name)}</div><span class="pill" style="background:${OK()};margin-left:0">${esc(L('match', 'MATCH'))}</span></div>
+        <div class="kvs"><div class="kv">${esc(L('dob', 'DOB'))}<b class="mono">${esc(id.dob || '-')}</b></div><div class="kv">${esc(L('gender', 'Gender'))}<b>${esc(gender)}</b></div></div>
+      </div>
+      <div class="recs">
+        ${rec(L('warrants', 'Warrants'), r.warrants, BAD())}
+        ${rec(L('sentences', 'Sentences'), r.sentences, WARN())}
+        ${rec(L('tickets', 'Tickets'), r.tickets, r.unpaid ? WARN() : '#d5dade', r.unpaid ? `<small style="color:${WARN()}">${r.unpaid} ${esc(L('unpaid', 'unpaid'))}</small>` : '')}
+        ${rec(L('mugshots', 'Mugshots'), r.mugshots, '#d5dade')}
+      </div>
+      <div class="flags">${flags.join('')}</div>
+      <div class="meta"><span>${esc(st.subject || '')}</span><span class="mono">${esc(st.time || '')}</span></div>`;
+    foot(L('history', 'HISTORY'), L('new', 'NEW'), L('home', 'HOME'));
+  } else if (s === 'nomatch') {
+    main.innerHTML = `<div class="center" style="bottom:26px"><div class="fp" style="transform:scale(0.75);margin:-18px 0">${fpSvg(BAD())}</div>
+      <div class="big" style="font-size:36px;color:${BAD()}">${esc(L('nomatch', 'NO MATCH'))}</div><div class="sub" style="margin-top:2px">${esc(L('nomatch_sub', 'No match in database'))}</div></div>
+      <div class="meta"><span>${esc(st.subject || '')}</span><span class="mono">${esc(st.time || '')}</span></div>`;
+    foot(L('history', 'HISTORY'), L('new', 'NEW'), L('home', 'HOME'));
+  } else if (s === 'noread' || s === 'error') {
+    const t = s === 'noread' ? L('noread', 'NO READ') : (st.text || L('error', 'ERROR'));
+    const sub = s === 'noread' ? L('noread_sub', 'Scan interrupted') : (st.subject || '');
+    main.innerHTML = `<div class="center"><div class="big" style="font-size:34px;color:${BAD()}">${esc(t)}</div><div class="sub">${esc(sub)}</div></div>`;
+    foot('', L('back', 'BACK'), L('off', 'OFF'));
+  } else if (s === 'history') {
+    const list = st.history || [];
+    let html = `<div class="title">${esc(L('history', 'SCAN HISTORY'))}</div>`;
+    if (!list.length) html += `<div class="center"><div class="sub">${esc(L('no_history', 'No scans yet'))}</div></div>`;
+    html += rowsHtml(list, st.scroll || 0, (h) => {
+      const c = !h.match ? BAD() : (h.wanted ? BAD() : OK());
+      const tag = !h.match ? '' : (h.wanted ? `<span class="pill" style="background:${BAD()}">${esc(L('wanted', 'WANTED'))}</span>` : '');
+      return `<span style="color:${h.match ? '#d5dade' : c}">${esc(h.name)}${tag}</span><small class="mono">${esc(h.time)}</small>`;
+    });
+    main.innerHTML = html;
+    foot(L('next', 'NEXT'), L('open', 'OPEN'), L('back', 'BACK'));
+  } else if (s === 'device') {
+    const hov = st.hover === 3;
+    main.innerHTML = `<div class="title">${esc(L('device', 'DEVICE'))}</div>
+      <div class="line" style="top:52px"><span>${esc(L('battery', 'Battery'))}</span><b class="mono">${bat}%</b></div>
+      <div class="line" style="top:88px"><span>${esc(L('stored', 'Stored scans'))}</span><b class="mono">${st.stored || 0} / ${st.capacity || 0}</b></div>
+      <div class="line" style="top:124px"><span>${esc(L('firmware', 'Firmware'))}</span><b class="mono">FID-2.4.1</b></div>
+      <div class="row ${hov ? 'hov' : ''}" style="top:${42 + 3 * 56}px;justify-content:center;color:${BAD()}">${esc(L('clear', 'CLEAR HISTORY'))}</div>`;
+    foot('', L('clear', 'CLEAR'), L('back', 'BACK'));
+  }
+}
+
+// progress bar that keeps its place when the screen is shown late (viewers join mid scan)
+function timed(el, duration, ago) {
+  const start = performance.now() - Math.max(0, ago || 0);
+  const step = () => {
+    const p = Math.min(1, (performance.now() - start) / duration);
+    if (el) el.style.width = (p * 100).toFixed(1) + '%';
+    if (p < 1) raf = requestAnimationFrame(step);
+  };
+  step();
+}
+
+// fingerprint fills in bottom to top under a moving laser line
+function scanAnim(duration, ago) {
+  const start = performance.now() - Math.max(0, ago || 0);
+  const on = $('fpon'), laser = $('laser'), pb = $('pb');
+  const step = () => {
+    const p = Math.min(1, (performance.now() - start) / duration);
+    const sweep = (p * 3) % 1; // laser passes three times
+    laser.style.top = ((1 - sweep) * 100).toFixed(1) + '%';
+    on.style.clipPath = `inset(${((1 - p) * 100).toFixed(1)}% 0 0 0)`;
+    pb.style.width = (p * 100).toFixed(1) + '%';
+    if (p < 1) raf = requestAnimationFrame(step); else laser.style.display = 'none';
+  };
+  step();
+}
+
+window.addEventListener('message', (e) => {
+  const d = e.data;
+  if (!d || typeof d !== 'object') return;
+  if (d.cfg) cfg = Object.assign(cfg, d.cfg);
+  if (d.state) { st = d.state; render(); }
+});
+render();
+</script>
+</body>
+</html>

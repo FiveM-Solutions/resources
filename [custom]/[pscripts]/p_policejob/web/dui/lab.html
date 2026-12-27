@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  /* the monitor's screen is 1.73:1 but its texture is 2:1: the page is laid out 1024 x 591 and squeezed to 512 so it shows undistorted */
+  html { margin: 0; background: #05070a; overflow: hidden; }
+  body { margin: 0; width: 1024px; height: 591px; transform: scaleY(0.8663); transform-origin: 0 0; background: #05070a; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; color: #f8fafc; }
+  #head { position: absolute; left: 0; right: 0; top: 0; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; background: #0c1118; border-bottom: 2px solid #1e293b; }
+  #title { font-size: 22px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #93c5fd; }
+  #sub { font-size: 18px; color: #94a3b8; }
+  canvas { position: absolute; left: 0; top: 98px; }
+  #stat { position: absolute; right: 28px; bottom: 22px; text-align: right; }
+  #big { font-size: 64px; font-weight: 800; line-height: 1; }
+  #small { font-size: 20px; color: #94a3b8; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div id="head"><span id="title">Crime Lab</span><span id="sub"></span></div>
+<canvas id="c" width="1024" height="454"></canvas>
+<div id="stat"><div id="big"></div><div id="small"></div></div>
+<script>
+// Screen of the lab monitor prop (p_policejob/modules/evidences/client_lab.lua sends the state).
+const c = document.getElementById('c'), g = c.getContext('2d');
+const el = (id) => document.getElementById(id);
+let st = { mode: 'idle' }, t0 = performance.now();
+
+function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909), (s ^= s >>> 16) >>> 0) / 4294967296); }
+
+// one half of a cartridge base under the comparison microscope: fine tool-mark lines
+function striations(cx, cy, r, seed, angle, left) {
+  g.save(); g.beginPath();
+  g.rect(left ? cx - r : cx, cy - r, r, r * 2); g.clip();
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.clip();
+  g.fillStyle = '#4a3f2b'; g.fillRect(cx - r, cy - r, r * 2, r * 2);
+  g.translate(cx, cy); g.rotate(angle * Math.PI / 180);
+  const rnd = rng(seed);
+  for (let y = -r * 1.5; y < r * 1.5;) {
+    const w = 1 + rnd() * 5, l = 0.35 + rnd() * 0.5;
+    g.fillStyle = `rgba(${200 + rnd() * 55 | 0},${170 + rnd() * 50 | 0},${110 + rnd() * 40 | 0},${l})`;
+    g.fillRect(-r * 1.6, y, r * 3.2, w); y += w + 1 + rnd() * 7;
+  }
+  g.restore();
+}
+
+// a fingerprint: ridges round a core, their shape set by the seed
+function print(cx, cy, r, seed) {
+  const rnd = rng(seed), tilt = (rnd() - 0.5) * 0.5, loop = rnd() < 0.5, sx = (rnd() - 0.5) * 0.6, sy = -0.1 - rnd() * 0.15;
+  const ph = rnd() * 6.28, wob = 3 + (rnd() * 3 | 0), amp = 0.015 + rnd() * 0.025, N = 24;
+  g.save(); g.translate(cx, cy); g.rotate(tilt);
+  // the pad of the finger: ridges only show inside it
+  g.beginPath(); g.ellipse(0, 0, r * 0.72, r, 0, 0, 6.3); g.clip();
+  g.strokeStyle = '#cbd5e1'; g.lineWidth = r / 52; g.lineCap = 'round';
+  for (let k = 1; k <= N; k++) {
+    // rings round the core that sink as they grow: arches above it, open ridges below;
+    // a loop pattern also drifts to one side. Broken here and there, like real ridges.
+    const f = k / N, rr = r * 1.45 * f, ox = loop ? sx * r * (1 - f) * 1.2 : 0, oy = sy * r * (1 - f) + r * 0.35 * f * f;
+    g.setLineDash([r * (0.25 + rnd() * 0.5), r * (0.02 + rnd() * 0.03)]); g.lineDashOffset = rnd() * r;
+    g.beginPath();
+    for (let a = 0; a <= 6.3; a += 0.04) {
+      const m = 1 + amp * Math.sin(a * wob + ph + k * 0.5);
+      const x = ox + Math.cos(a) * rr * 0.62 * m, y = oy + Math.sin(a) * rr * (a < Math.PI ? 1.25 : 0.8) * m;
+      if (a === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  g.setLineDash([]);
+  g.restore();
+}
+
+function draw() {
+  const t = (performance.now() - t0) / 1000;
+  g.fillStyle = '#05070a'; g.fillRect(0, 0, 1024, 454);
+  el('big').textContent = ''; el('small').textContent = ''; el('sub').textContent = st.sub || '';
+  el('title').textContent = st.title || 'Crime Lab';
+  if (st.mode === 'ballistics') {
+    const err = st.err || 0;
+    striations(330, 227, 190, st.seed || 7, 0, true);
+    striations(330, 227, 190, st.seed || 7, st.mounted ? err : 90, false);
+    g.strokeStyle = '#60a5fa'; g.lineWidth = 3; g.beginPath(); g.moveTo(330, 30); g.lineTo(330, 424); g.stroke();
+    g.strokeStyle = '#1e293b'; g.lineWidth = 6; g.beginPath(); g.arc(330, 227, 190, 0, 6.3); g.stroke();
+    const cov = st.mounted ? Math.max(0, Math.round(100 - Math.abs(err) * 2.5)) : 0;
+    el('big').textContent = cov + '%'; el('big').style.color = cov >= 90 ? '#8ce99a' : '#ffc078';
+    el('small').textContent = st.label || '';
+  } else if (st.mode === 'dna') {
+    const p = st.progress || 0, rnd = rng(st.seed || 3);
+    for (let lane = 0; lane < 12; lane++) {
+      const x = 60 + lane * 62;
+      g.fillStyle = '#0f172a'; g.fillRect(x, 20, 44, 400);
+      for (let b = 0; b < 14; b++) {
+        const y = 30 + rnd() * 380, a = rnd();
+        if (y / 420 < p) { g.fillStyle = `rgba(96,165,250,${0.35 + a * 0.65})`; g.fillRect(x + 4, y, 36, 5 + a * 5); }
+      }
+    }
+    g.fillStyle = '#60a5fa'; g.fillRect(40, 20 + 400 * p, 780, 3);
+    el('big').textContent = Math.round(p * 100) + '%'; el('big').style.color = p >= 1 ? '#8ce99a' : '#93c5fd';
+    el('small').textContent = st.label || '';
+  } else if (st.mode === 'prints') {
+    print(230, 227, 170, st.seed || 11);
+    if (st.placed) print(640, 227, 170, st.cands ? st.cands[(st.idx || 1) - 1] : 1);
+    g.fillStyle = '#94a3b8'; g.font = '20px Segoe UI';
+    g.fillText(st.left || '', 150, 440); if (st.placed) g.fillText((st.right || '') + ' ' + (st.idx || 1) + ' / ' + (st.cands ? st.cands.length : 1), 560, 440);
+    g.strokeStyle = '#1e293b'; g.lineWidth = 3; g.beginPath(); g.moveTo(435, 20); g.lineTo(435, 430); g.stroke();
+  } else if (st.mode === 'chem') {
+    const p = st.progress || 0, col = st.color || [120, 60, 200];
+    g.fillStyle = '#e2e8f0'; g.beginPath(); g.arc(330, 227, 180, 0, 6.3); g.fill();
+    g.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${p})`; g.beginPath(); g.arc(330, 227, 150 * (0.4 + 0.6 * p), 0, 6.3); g.fill();
+    el('big').textContent = Math.round(p * 100) + '%'; el('big').style.color = '#93c5fd';
+    el('small').textContent = st.label || '';
+  } else {
+    g.fillStyle = '#1e293b'; g.font = '700 54px Segoe UI'; g.fillText('READY', 420, 230);
+    g.fillStyle = '#334155'; g.fillRect(420, 250, 180 * (0.5 + 0.5 * Math.sin(t * 2)), 4);
+  }
+  requestAnimationFrame(draw);
+}
+window.addEventListener('message', (e) => { if (e.data && typeof e.data === 'object') st = Object.assign({}, e.data); });
+draw();
+</script>
+</body>
+</html>
