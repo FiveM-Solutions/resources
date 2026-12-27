@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Hablar con el Cerrajero",
+		"Title": "Cerrajero",
+		"OptionTitle1": "Comprar Llave de Repuesto",
+		"OptionTitle1Description": "Comprar una llave de repuesto para un vehículo que posees.",
+		"OptionTitle2": "Comprar Módulo de Llave",
+		"OptionTitle2Description": "Comprar un módulo para actualizar una llave.",
+		"OptionTitle3": "Comprar un Llavero",
+		"OptionTitle3Description": "Comprar un llavero para almacenar múltiples llaves.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Método de Compra",
+		"cash": "Pagar en Efectivo",
+		"bank": "Pagar con Tarjeta",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Agregar Llaves al Llavero",
+		"Description": "Agregar llaves al llavero.",
+		"submenutitle": "Agregar Llave al Llavero con Matrícula#",
+		"submenudescription": "Esto adjuntará la llave al llavero.",
+		"notfoundtitle": "No Hay Llaves Disponibles",
+		"notfounddescription": "No hay llaves disponibles en el inventario para adjuntar.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Fusionar Todas las Llaves en el Llavero",
+		"MergeAllKeysDescription": "Fusionar todas las llaves del inventario en el llavero."
+	},
+	"LockPick": {
+		"InsideVehicle": "No puedes forzar la cerradura desde dentro del vehículo.",
+		"ToFarFromVehicle": "Estás muy lejos del vehículo.",
+		"YouAlreadyHaveKeys": "¡Ya tienes llaves para este vehículo!",
+		"VehicleAlreadyUnlocked": "Este vehículo ya está desbloqueado.",
+		"Success": "Has forzado la cerradura del vehículo exitosamente.",
+		"VehicleIsHijackImmune": "¡Este vehículo no puede ser secuestrado!",
+		"Fail": "No pudiste forzar la cerradura del vehículo."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Cerrajero",
+		"OptionTitle1": "Comprar Llave de Repuesto",
+		"OptionTitle1Description": "Comprar una llave de repuesto para un vehículo que posees.",
+		"OptionTitle2": "Comprar Módulo de Llave",
+		"OptionTitle2Description": "Comprar un módulo para actualizar una llave.",
+		"PurchaseUpgrade": "Comprar Mejora para esta Llave",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Administrar Llaves para",
+		"option1": "Dar Llaves al Jugador Más Cercano",
+		"option1Description": "Dar una copia de la llave.",
+		"option2": "Quitar Llave",
+		"option2Description": "Quitar llaves del llavero.",
+		"option3": "Usar Llave",
+		"option3Description": "Abrir la llave del vehículo.",
+		"NoPlayers": "Nadie cerca.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Cerrajero",
+		"Title1": "Comprar Llavero en Efectivo",
+		"Title2": "Comprar Llavero con Tarjeta",
+		"OptionTitle1": "Pagar en Efectivo",
+		"OptionTitle2": "Pagar con Tarjeta",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Vehículo fuera de alcance.",
+		"NotResponsive": "Vehículo no responde.",
+		"LowFuel": "El vehículo se quedó sin combustible.",
+		"EngineStart": "Tienes que hacerlo tú mismo.",
+		"NoAvailableSpots": "No hay lugares disponibles.",
+		"ParkingBlipText": "Aparcando vehículo.",
+		"VehicleOccupied": "El vehículo está ocupado y no puede realizar esta acción por razones de seguridad."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Puentear Vehículo",
+		"MaxAttempts": "Has usado todos los intentos de puenteo en este vehículo.",
+		"RegisterKeyBind": "Puentear Vehículo",
+		"defualtkeybind": "e",
+		"Failed": "Error al puentear el vehículo.",
+		"ToSoon": "Estás intentando esto demasiado rápido."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Apagar Motor",
+		"StartEngine": "Encender Motor",
+		"UnLockVehicle": "Desbloquear Vehículo",
+		"LockVehicle": "Bloquear Vehículo",
+		"ToggleRoof": "Alternar Techo",
+		"ForceUnlock": "Forzar Apertura del Vehículo",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Administrar Llaves de Vehículo",
+		"subtitle": "Llaves para Matrícula",
+		"Description": "Dar o quitar llaves.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Alguien fue visto puenteando un vehículo con matrícula:",
+		"LockpickAlert": "Alguien fue visto forzando la cerradura de un vehículo con matrícula:",
+		"HijackingAlert": "Alguien fue visto secuestrando un vehículo a punta de pistola con matrícula:"
+	},
+	"Locking": {
+		"Locked": "Has bloqueado el vehículo.",
+		"Unlocked": "Has desbloqueado el vehículo.",
+		"MissingKeys": "No tienes llaves para este vehículo."
+	},
+	"KeyModifications": {
+		"AddKey": "Has recibido la llave.",
+		"RemoveKey": "Has quitado la llave.",
+		"GiveKey": "Dar Llave",
+		"TakeKey": "Tomar Llave"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Llave de repuesto comprada.",
+		"Description": "Para matrícula número #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Ya tienes esto.",
+		"InvalidOption": "Opción inválida."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "¡Un llavero de vehículo para que administres!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Llave dada.",
+		"RecivedKey": "Llave recibida.",
+		"NotNearBy": "Nadie cerca."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Piloto Automático Activado",
+		"Started": "Piloto Automático Activado.",
+		"NoTarget": "Debes marcar un destino en el GPS.",
+		"AutoPilotDisabled": "Piloto Automático Cancelado.",
+		"NotInVehicle": "Debes estar en el asiento del conductor para activar el Piloto Automático.",
+		"AutoPilotOverrideOverdrive": "Sobremarcha Activada",
+		"AutoPilotOverrideDeadly": "Advertencia: Todos los sistemas de seguridad desactivados.",
+		"AutoPilotOverrideDisabled": "Anulación Desactivada"
+	},
+	"KeyItemMetaData": {
+		"title": "Llaves de Vehículo para",
+		"subtitle": "Matrícula #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "El vehículo está en camino con matrícula#",
+		"ParkingSelf": "El vehículo está en camino."
+	},
+	"ExplosiveFobOption": "Ya has usado el explosivo.",
+	"Accounts": {
+		"ToBrokeToBuy": "Estás muy pobre para comprar esto.",
+		"KeyFobModulePurchased": "Has comprado un módulo de llave.",
+		"KeyFobPurchased": "Has comprado una llave.",
+		"KeyRingPurchased": "Has comprado un llavero."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Instalando nuevo sistema de encendido."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Alternar Motor",
+		"On": "Motor encendido.",
+		"Off": "Motor apagado."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Debes estar dentro de un coche para instalar esto.",
+		"MustBeOwner": "Debes ser el propietario del vehículo para instalar esto.",
+		"InstallSuccess": "Has instalado exitosamente la nueva cerradura.",
+		"InstallFail": "Error al instalar la nueva cerradura."
+	},
+	"ProximityLocks": {
+		"Enabled": "Cerraduras de proximidad activadas.",
+		"Disabled": "Cerraduras de proximidad desactivadas."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Necesita emparejamiento."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Forzando apertura del vehículo..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Alternar Bloqueo de Vehículo"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Puentear Vehículo"
+	},
+	"NoAccount": {
+		"NoAccount": "No tienes una cuenta."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "No se puede comprar."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "No se pueden otorgar llaves — no hay vehículo cercano.",
+		"KeyGranted": "¡Te han dado una llave!",
+		"NoPlayerWithID": "No se encontró jugador con esa ID."
+	},
+	"FallbackText": {
+		"UnknownModel": "Modelo desconocido."
+	}
+}

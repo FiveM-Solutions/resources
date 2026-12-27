@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "錠前屋と話す",
+		"Title": "錠前屋",
+		"OptionTitle1": "交換用キーフォブを購入",
+		"OptionTitle1Description": "所有している車両の交換用キーを購入する。",
+		"OptionTitle2": "キーフォブモジュールを購入",
+		"OptionTitle2Description": "キーフォブをアップグレードするためのモジュールを購入する。",
+		"OptionTitle3": "キーリングを購入",
+		"OptionTitle3Description": "複数のキーを保管するためのキーリングを購入する。",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "購入方法",
+		"cash": "現金で支払う",
+		"bank": "カードで支払う",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "¥"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "キーリングにキーを追加",
+		"Description": "キーリングにキーを追加します。",
+		"submenutitle": "ナンバープレート#付きのキーリングにキーを追加",
+		"submenudescription": "これによりキーフォブがキーリングに取り付けられます。",
+		"notfoundtitle": "使用可能なキーがありません",
+		"notfounddescription": "インベントリに取り付け可能なキーがありません。",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "すべてのキーをキーリングにマージ",
+		"MergeAllKeysDescription": "インベントリ内のすべてのキーをキーリングにマージします。"
+	},
+	"LockPick": {
+		"InsideVehicle": "車両内からロックピックはできません。",
+		"ToFarFromVehicle": "車両から遠すぎます。",
+		"YouAlreadyHaveKeys": "この車両のキーは既に持っています！",
+		"VehicleAlreadyUnlocked": "この車両は既にアンロックされています。",
+		"Success": "車両のロックピックに成功しました。",
+		"VehicleIsHijackImmune": "この車両はハイジャックできません！",
+		"Fail": "車両のロックピックに失敗しました。"
+	},
+	"LockSmithSubMenu": {
+		"Title": "錠前屋",
+		"OptionTitle1": "交換用キーフォブを購入",
+		"OptionTitle1Description": "所有している車両の交換用キーを購入する。",
+		"OptionTitle2": "キーフォブモジュールを購入",
+		"OptionTitle2Description": "キーフォブをアップグレードするためのモジュールを購入する。",
+		"PurchaseUpgrade": "このフォブのアップグレードを購入",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "のキーを管理",
+		"option1": "最寄りのプレイヤーにキーを渡す",
+		"option1Description": "キーのコピーを渡す。",
+		"option2": "キーを削除",
+		"option2Description": "キーリングからキーを削除する。",
+		"option3": "キーフォブを使用",
+		"option3Description": "車両のキーフォブを開く。",
+		"NoPlayers": "近くに誰もいません。",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "錠前屋",
+		"Title1": "現金でキーリングを購入",
+		"Title2": "カードでキーリングを購入",
+		"OptionTitle1": "現金で支払う",
+		"OptionTitle2": "カードで支払う",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "¥"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "車両が範囲外です。",
+		"NotResponsive": "車両が応答しません。",
+		"LowFuel": "車両の燃料が切れました。",
+		"EngineStart": "自分でやる必要があります。",
+		"NoAvailableSpots": "利用可能な場所がありません。",
+		"ParkingBlipText": "車両を駐車中。",
+		"VehicleOccupied": "車両は使用中で、安全上の理由によりこの操作を実行できません。"
+	},
+	"HotWire": {
+		"Prompt": "[E] - 車両をホットワイヤー",
+		"MaxAttempts": "この車両でのホットワイヤー試行回数を使い切りました。",
+		"RegisterKeyBind": "車両をホットワイヤー",
+		"defualtkeybind": "e",
+		"Failed": "車両のホットワイヤーに失敗しました。",
+		"ToSoon": "これを試すのが早すぎます。"
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "エンジンを切る",
+		"StartEngine": "エンジンをかける",
+		"UnLockVehicle": "車両をアンロック",
+		"LockVehicle": "車両をロック",
+		"ToggleRoof": "ルーフを切り替え",
+		"ForceUnlock": "車両を強制開錠",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "車両キーを管理",
+		"subtitle": "ナンバープレート用のキー",
+		"Description": "キーを渡すか削除する。",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "ナンバープレート付きの車両をホットワイヤーしている人が目撃されました：",
+		"LockpickAlert": "ナンバープレート付きの車両をロックピックしている人が目撃されました：",
+		"HijackingAlert": "ナンバープレート付きの車両を銃撃でハイジャックしている人が目撃されました："
+	},
+	"Locking": {
+		"Locked": "車両をロックしました。",
+		"Unlocked": "車両をアンロックしました。",
+		"MissingKeys": "この車両のキーを持っていません。"
+	},
+	"KeyModifications": {
+		"AddKey": "キーを受け取りました。",
+		"RemoveKey": "キーを削除しました。",
+		"GiveKey": "キーを渡す",
+		"TakeKey": "キーを取る"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "スペアキーを購入しました。",
+		"Description": "ナンバープレート番号#用",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "既にこれを持っています。",
+		"InvalidOption": "無効なオプション。"
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "管理用の車両キーリング！",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "キーを渡しました。",
+		"RecivedKey": "キーを受け取りました。",
+		"NotNearBy": "近くに誰もいません。"
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "オートパイロット有効",
+		"Started": "オートパイロット有効。",
+		"NoTarget": "GPSで目的地をマークする必要があります。",
+		"AutoPilotDisabled": "オートパイロットキャンセル。",
+		"NotInVehicle": "オートパイロットを有効にするには運転席にいる必要があります。",
+		"AutoPilotOverrideOverdrive": "オーバードライブ有効",
+		"AutoPilotOverrideDeadly": "警告：すべての安全システムが無効になりました。",
+		"AutoPilotOverrideDisabled": "オーバーライド無効"
+	},
+	"KeyItemMetaData": {
+		"title": "の車両キー",
+		"subtitle": "ナンバープレート#"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "ナンバープレート#の車両が向かっています",
+		"ParkingSelf": "車両が向かっています。"
+	},
+	"ExplosiveFobOption": "既に爆薬を使用しました。",
+	"Accounts": {
+		"ToBrokeToBuy": "これを購入するにはお金が足りません。",
+		"KeyFobModulePurchased": "キーフォブモジュールを購入しました。",
+		"KeyFobPurchased": "キーフォブを購入しました。",
+		"KeyRingPurchased": "キーリングを購入しました。"
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "新しいイグニッションシステムをインストール中。"
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "エンジン切り替え",
+		"On": "エンジン始動。",
+		"Off": "エンジン停止。"
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "これをインストールするには車内にいる必要があります。",
+		"MustBeOwner": "これをインストールするには車両の所有者である必要があります。",
+		"InstallSuccess": "新しいロックのインストールに成功しました。",
+		"InstallFail": "新しいロックのインストールに失敗しました。"
+	},
+	"ProximityLocks": {
+		"Enabled": "近接ロックが有効になりました。",
+		"Disabled": "近接ロックが無効になりました。"
+	},
+	"FobPairStatus": {
+		"Unpaired": "ペアリングが必要です。"
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "車両を強制開錠中..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "車両ロック切り替え"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "車両ホットワイヤー"
+	},
+	"NoAccount": {
+		"NoAccount": "アカウントがありません。"
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "購入できません。"
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "キーを付与できません — 近くに車両がありません。",
+		"KeyGranted": "キーが渡されました！",
+		"NoPlayerWithID": "そのIDのプレイヤーが見つかりません。"
+	},
+	"FallbackText": {
+		"UnknownModel": "不明なモデル。"
+	}
+}

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title></title>
+  <link href="./css/style.css" rel="stylesheet"></link>
+  <link href="./css/settings.css" rel="stylesheet"></link>
+  <link href="./css/admin.css" rel="stylesheet"></link>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@100;200;300;400;500;600;700;800;900&family=Lato:wght@100;300;400;700;900&family=Montserrat:wght@100..900&family=Open+Sans:wght@300..800&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="./script/vue.2.7.16.min.js" type="text/javascript"></script>
+  <script type="text/javascript">
+  window.CONFIG = {
+    templates: {},
+    style: { background: 'rgba(0,0,0,0)', width: '38%', height: '22%' },
+    defaultTemplateId: 'default',
+    defaultAltTemplateId: 'defaultAlt',
+    defaultPositions: { input: { x: 0.8, y: 2 }, messages: { x: 0.8, y: 1.5 } },
+    fadeTimeout: 8000,
+    suggestionLimit: 5,
+    templateLabels: {},
+    templateClasses: {}
+  };
+  </script>
+  <script src="nui://game/ui/jquery.js" type="text/javascript"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="jc-admin"></div>
+   </div>
+  <script type="text/x-template" id="app_template">
+    <div id="app" :class="{ 'jc-no-anim': !theme.animations, 'jc-moving': showSettings, 'jc-dragging': draggingChat }">
+      <div class="chat-window" :style="windowStyle" @mousedown="startChatDrag" :class="['jc-style-' + theme.layout, { 'bounceOutUp animated': !showWindow, 'hidden': shouldHide, 'jc-fit': messageFitContent }]">
+        <div class="chat-messages" ref="messages" v-show="showMessages" :class="{ 'slide-out-left': !showMessages && !showInput, 'slide-in-left': showMessages && showInput }">
+          <message v-for="msg in messages"
+                   :templates="templates"
+                   :multiline="msg.multiline"
+                   :args="msg.args"
+                   :color="msg.color"
+                   :template="msg.template"
+                   :template-id="msg.templateId"
+                   :header-display="msg.headerDisplay != null ? msg.headerDisplay : 0"
+                   :message-label="msg.label"
+                   :key="msg">
+          </message>
+        </div>
+      </div>
+      <div class="chat-input" :class="'jc-style-' + theme.layout" :style="inputStyle" v-show="showInput" @mousedown="startChatDrag">
+        <div class="input-wrapper">
+          <div class="input-container">
+            <textarea v-model="message"
+                      ref="input"
+                      type="text"
+                      :maxlength="limitEnabled ? maxLength : null"
+                      autofocus
+                      spellcheck="false"
+                      @keyup="keyUp"
+                      @keydown="keyDown"
+                      @keypress.enter.prevent="send"
+                      :placeholder="t('input.placeholder')">
+            </textarea>
+          </div>
+          <div class="input-buttons">
+            <button class="input-button emoji-button" :class="{ active: showEmoji }" :title="t('emoji.title', 'Emojis')" @click="toggleEmoji">
+              <i class="fas fa-face-smile"></i>
+            </button>
+            <button class="input-button settings-button" :class="{ active: showSettings }" :title="t('settings.title', 'Chat Settings')" @click="toggleSettings">
+              <i class="fas fa-cog"></i>
+            </button>
+          </div>
+        </div>
+        <div class="jc-emoji" v-if="showEmoji">
+          <div class="jc-emoji-scroll" ref="emojiScroll" @scroll="onEmojiScroll">
+            <div v-for="(sec, i) in emojiSections" class="jc-emoji-sec" :data-sec="i" :key="'es-' + sec.key">
+              <div class="jc-emoji-title">{{ t('emoji.cats.' + sec.key, sec.key) }}</div>
+              <div class="jc-emoji-grid">
+                <button v-for="em in sec.list" class="jc-emoji-item" @mousedown.prevent @click="insertEmoji(em)">{{ em }}</button>
+              </div>
+            </div>
+          </div>
+          <div class="jc-emoji-bar">
+            <button v-for="(sec, i) in emojiSections" class="jc-emoji-tab" :class="{ active: emojiSec === i }"
+                    @mousedown.prevent @click="scrollToEmojiSection(i)"><i :class="'fas ' + sec.icon"></i></button>
+          </div>
+        </div>
+        <div v-show="!showEmoji">
+          <suggestions ref="sugg" :message="message" :suggestions="suggestions" :selected="sugIndex" @apply-suggestion="applySuggestion">
+          </suggestions>
+        </div>
+      </div>
+
+      <transition name="jcs">
+        <div class="jcs" ref="settingsPanel" v-if="showSettings" :class="{ 'jcs-left': settingsSide === 'left' }">
+          <div class="jcs-ui jcs-head">
+            <div class="jcs-head-icon"><i class="fas fa-comments"></i></div>
+            <div class="jcs-head-text">
+              <h3>{{ t('settings.title', 'Chat Settings') }}</h3>
+              <p>{{ t('settings.subtitle', 'Make the chat yours') }}</p>
+            </div>
+          </div>
+
+          <div class="jcs-preview" ref="previewBox" :class="'jc-style-' + theme.layout">
+            <span class="jcs-ui jcs-preview-tag">{{ t('settings.preview', 'Preview') }}</span>
+            <div class="jcs-preview-stage" ref="previewStage">
+              <div class="jcs-preview-msgs">
+                <message template-id="jcPreview" message-label="OOC" :color="[120, 170, 255]"
+                         :args="['12', '', t('settings.previewMsg1', 'This is how your chat looks')]"></message>
+                <message template-id="jcPreview" message-label="ME" :color="[255, 140, 150]"
+                         :args="['7', '', t('settings.previewMsg2', 'adjusts the colors to taste')]"></message>
+              </div>
+              <div class="jcs-preview-input">
+                <div class="input-wrapper">
+                  <div class="input-container">
+                    <textarea readonly tabindex="-1" :placeholder="t('input.placeholder')"></textarea>
+                  </div>
+                  <div class="input-buttons">
+                    <span class="input-button emoji-button"><i class="fas fa-face-smile"></i></span>
+                    <span class="input-button settings-button"><i class="fas fa-cog"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="jcs-ui jcs-tabs">
+            <button v-for="tab in settingsTabs" class="jcs-tab" :class="{ active: settingsTab === tab.id }" @click="selectSettingsTab(tab.id)">
+              <i :class="tab.icon"></i><span>{{ t(tab.key, tab.fallback) }}</span>
+            </button>
+          </div>
+
+          <div class="jcs-ui jcs-body">
+            <div v-show="settingsTab === 'general'">
+              <div class="jcs-card">
+                <div class="jcs-card-title"><i class="fas fa-up-down-left-right"></i>{{ t('settings.position', 'Position & size') }}</div>
+                <div class="jcs-field jcs-drag-info">
+                  <div class="jcs-drag-screen" aria-hidden="true">
+                    <span class="jcs-drag-box msgs"></span>
+                    <span class="jcs-drag-box bar"></span>
+                    <i class="fas fa-arrow-pointer jcs-drag-cursor"></i>
+                  </div>
+                  <div class="jcs-drag-text">
+                    <span class="jcs-label">{{ t('settings.dragTitle', 'Drag the chat') }}</span>
+                    <span class="jcs-hint">{{ t('settings.dragHint', 'Grab the messages or the input bar and drop them anywhere on screen') }}</span>
+                  </div>
+                </div>
+                <button class="jcs-reset-pos" :class="{ done: atDefaultPosition }" :disabled="atDefaultPosition" @click="resetChatPosition">
+                  <span class="jcs-reset-pos-icon"><i :class="atDefaultPosition ? 'fas fa-check' : 'fas fa-rotate-left'"></i></span>
+                  <span class="jcs-reset-pos-text">
+                    <b>{{ t('settings.resetPosition', 'Reset position') }}</b>
+                    <small>{{ atDefaultPosition ? t('settings.positionDefault', 'Already in place') : t('settings.resetPositionHint', 'Put the chat back in its default spot') }}</small>
+                  </span>
+                  <i class="fas fa-chevron-right jcs-reset-pos-go"></i>
+                </button>
+                <jc-slider :label="t('settings.chatWidth', 'Chat width')" :value="theme.widthScale" :min="70" :max="150" :step="5"
+                           :display="theme.widthScale + '%'" @input="setTheme('widthScale', $event)"></jc-slider>
+              </div>
+              <div class="jcs-card">
+                <div class="jcs-card-title"><i class="fas fa-bolt"></i>{{ t('settings.behavior', 'Behavior') }}</div>
+                <jc-slider :label="t('settings.fadeTime', 'Time messages stay visible')" :value="fadeSeconds" :min="2" :max="30"
+                           :display="fadeSeconds + ' s'" @input="setTheme('fadeSeconds', $event)"></jc-slider>
+              </div>
+            </div>
+
+            <div v-show="settingsTab === 'text'">
+              <div class="jcs-card">
+                <div class="jcs-card-title"><i class="fas fa-font"></i>{{ t('settings.font', 'Font') }}</div>
+                <div class="jcs-select" :class="{ open: fontOpen }">
+                  <button class="jcs-select-head" @click="toggleFontSelect">
+                    <span class="jcs-select-aa" :style="{ fontFamily: '\'' + theme.font + '\', sans-serif' }">Aa</span>
+                    <span class="jcs-select-value" :style="{ fontFamily: '\'' + theme.font + '\', sans-serif' }">{{ theme.font }}</span>
+                    <span class="jcs-select-count">{{ fontOptions.length }}</span>
+                    <i class="fas fa-chevron-down jcs-select-chev"></i>
+                  </button>
+                  <div class="jcs-select-pop" v-if="fontOpen">
+                    <div class="jcs-select-search">
+                      <i class="fas fa-magnifying-glass"></i>
+                      <input ref="fontSearchInput" v-model="fontSearch" spellcheck="false" :placeholder="t('settings.fontSearch', 'Search font...')"
+                             @keydown.esc.stop.prevent="fontOpen = false">
+                    </div>
+                    <div class="jcs-select-list">
+                      <button v-for="f in filteredFonts" class="jcs-select-opt" :class="{ active: theme.font === f }" @click="pickFont(f)">
+                        <span :style="{ fontFamily: '\'' + f + '\', sans-serif' }">{{ f }}</span>
+                        <i class="fas fa-check" v-if="theme.font === f"></i>
+                      </button>
+                      <div class="jcs-select-empty" v-if="!filteredFonts.length">{{ t('settings.fontNone', 'No fonts found') }}</div>
+                    </div>
+                  </div>
+                </div>
+                <jc-slider :label="t('settings.fontSize', 'Size')" :value="theme.fontScale" :min="80" :max="130" :step="5"
+                           :display="theme.fontScale + '%'" @input="setTheme('fontScale', $event)"></jc-slider>
+                <jc-slider :label="t('fontWeight.label', 'Font weight')" :value="fontWeight" :min="100" :max="900" :step="100"
+                           :display="fontWeightName" @input="setFontWeight($event)"></jc-slider>
+                <jc-slider :label="t('settings.lineHeight', 'Line height')" :value="theme.lineHeight" :min="1.2" :max="2.4" :step="0.1"
+                           :display="theme.lineHeight.toFixed(1)" @input="setTheme('lineHeight', $event)"></jc-slider>
+                <jc-slider :label="t('settings.letterSpacing', 'Letter spacing')" :value="theme.letterSpacing" :min="-1" :max="4" :step="0.5"
+                           :display="theme.letterSpacing + ' px'" @input="setTheme('letterSpacing', $event)"></jc-slider>
+              </div>
+              <div class="jcs-card">
+                <div class="jcs-card-title"><i class="fas fa-font"></i>{{ t('settings.textStyle', 'Text style') }}</div>
+                <div class="jcs-field">
+                  <span class="jcs-label">{{ t('settings.textCase', 'Capitalisation') }}</span>
+                  <div class="jcs-seg">
+                    <button v-for="c in textCases" :key="'tc-' + c" :class="{ active: theme.textCase === c }" :style="{ textTransform: c }"
+                            @click="setTheme('textCase', c)">{{ t('settings.textCases.' + c, c) }}</button>
+                  </div>
+                </div>
+                <div class="jcs-field jcs-row">
+                  <div>
+                    <span class="jcs-label">{{ t('settings.italic', 'Italic') }}</span>
+                    <span class="jcs-hint">{{ t('settings.italicHint', 'Slanted text in every message') }}</span>
+                  </div>
+                  <button class="jcs-switch" :class="{ on: theme.italic }" @click="setTheme('italic', !theme.italic)"></button>
+                </div>
+              </div>
+              <div class="jcs-card">
+                <div class="jcs-card-title"><i class="fas fa-wand-magic-sparkles"></i>{{ t('settings.effects', 'Effects') }}</div>
+                <div class="jcs-field jcs-row">
+                  <div>
+                    <span class="jcs-label">{{ t('settings.textShadow', 'Text shadow') }}</span>
+                    <span class="jcs-hint">{{ t('settings.textShadowHint', 'Keeps text readable over bright scenes') }}</span>
+                  </div>
+                  <button class="jcs-switch" :class="{ on: theme.shadow }" @click="setTheme('shadow', !theme.shadow)"></button>
+                </div>
+                <div class="jcs-field jcs-row">
+                  <div>
+                    <span class="jcs-label">{{ t('settings.outline', 'Text outline') }}</span>
+                    <span class="jcs-hint">{{ t('settings.outlineHint', 'A thin black border around every letter') }}</span>
+                  </div>
+                  <button class="jcs-switch" :class="{ on: theme.outline }" @click="setTheme('outline', !theme.outline)"></button>
+                </div>
+                <div class="jcs-field jcs-row">
+                  <div>
+                    <span class="jcs-label">{{ t('settings.glow', 'Glow') }}</span>
+                    <span class="jcs-hint">{{ t('settings.glowHint', 'Soft light in your accent colour') }}</span>
+                  </div>
+                  <button class="jcs-switch" :class="{ on: theme.glow }" @click="setTheme('glow', !theme.glow)"></button>
+                </div>
+              </div>
+            </div>
+
+            <div v-show="settingsTab === 'colors'">
+              <div class="jcs-card">
+                <div class="jcs-card-title"><i class="fas fa-message"></i>{{ t('settings.messages', 'Messages') }}</div>
+                <jc-color :label="t('settings.msgBg', 'Background')" :value="theme.msgBg" :alpha="theme.msgAlpha"
+                          :open="openColor === 'msgBg'" @toggle="toggleColor('msgBg')"
+                          @input="setTheme('msgBg', $event)" @alpha="setTheme('msgAlpha', $event)"></jc-color>
+                <jc-color :label="t('settings.textColor', 'Text')" :value="theme.text"
+                          :open="openColor === 'text'" @toggle="toggleColor('text')"
+                          @input="setTheme('text', $event)"></jc-color>
+              </div>
+              <div class="jcs-card">
+                <div class="jcs-card-title"><i class="fas fa-keyboard"></i>{{ t('settings.inputBar', 'Input bar') }}</div>
+                <jc-color :label="t('settings.inputBg', 'Bar background')" :value="theme.inputBg" :alpha="theme.inputAlpha"
+                          :open="openColor === 'inputBg'" @toggle="toggleColor('inputBg')"
+                          @input="setTheme('inputBg', $event)" @alpha="setTheme('inputAlpha', $event)"></jc-color>
+                <jc-color :label="t('settings.fieldBg', 'Field & suggestions')" :value="theme.fieldBg" :alpha="theme.fieldAlpha"
+                          :open="openColor === 'fieldBg'" @toggle="toggleColor('fieldBg')"
+                          @input="setTheme('fieldBg', $event)" @alpha="setTheme('fieldAlpha', $event)"></jc-color>
+              </div>
+              <div class="jcs-card">
+                <div class="jcs-card-title"><i class="fas fa-shapes"></i>{{ t('settings.interface', 'Interface') }}</div>
+                <jc-color :label="t('settings.accent', 'Chat accent')" :value="theme.accent"
+                          :open="openColor === 'accent'" @toggle="toggleColor('accent')"
+                          @input="setTheme('accent', $event)"></jc-color>
+                <jc-slider :label="t('settings.radius', 'Rounded corners')" :value="theme.radius" :min="0" :max="16"
+                           :display="theme.radius + ' px'" @input="setTheme('radius', $event)"></jc-slider>
+              </div>
+            </div>
+
+            <div v-show="settingsTab === 'themes'">
+              <div class="jcs-card">
+                <div class="jcs-card-title"><i class="fas fa-shapes"></i>{{ t('settings.layout', 'Message style') }}</div>
+                <div class="jcs-layouts">
+                  <button v-for="l in layouts" class="jcs-layout" :class="{ active: theme.layout === l }" @click="setTheme('layout', l)">
+                    <div class="jcs-layout-demo" :class="'jc-style-' + l">
+                      <message template-id="jcPreview" message-label="ME" :color="[255, 140, 150]" :args="['7', '', t('settings.layoutSample', 'Hello!')]"></message>
+                    </div>
+                    <div class="jcs-preset-name">
+                      <span>{{ t('settings.layouts.' + l, l) }}</span>
+                      <i class="fas fa-check" v-if="theme.layout === l"></i>
+                    </div>
+                  </button>
+                </div>
+              </div>
+              <div class="jcs-card" v-if="meDo3DNUIEnabled">
+                <div class="jcs-card-title"><i class="fas fa-comment-dots"></i>{{ t('settings.bubbleStyle', 'ME / DO bubbles') }}</div>
+                <div class="jcs-layouts">
+                  <button v-for="bs in bubbleStyles" class="jcs-layout" :class="{ active: theme.bubbleStyle === bs }" @click="setTheme('bubbleStyle', bs)">
+                    <div class="jcs-bubble-demo" :class="'jc-bubble-' + bs">
+                      <div class="world-me-do-inner" :style="worldBubbleAccentStyle({ color: [214, 143, 143] })">
+                        <span class="world-me-do-icon" :style="worldBubbleIconStyle({ color: [214, 143, 143] })"><i class="fas fa-comment-dots"></i></span>
+                        <span class="world-me-do-text"><strong>{{ t('headers.me', 'ME') }}:</strong> {{ t('settings.bubbleSample', 'waves hello') }}</span>
+                      </div>
+                    </div>
+                    <div class="jcs-preset-name">
+                      <span>{{ t('settings.bubbleStyles.' + bs, bs) }}</span>
+                      <i class="fas fa-check" v-if="theme.bubbleStyle === bs"></i>
+                    </div>
+                  </button>
+                </div>
+              </div>
+              <div class="jcs-card">
+                <div class="jcs-card-title"><i class="fas fa-share-nodes"></i>{{ t('settings.share', 'Share your theme') }}</div>
+                <span class="jcs-hint">{{ t('settings.shareHint', 'Copy your theme as a code, or paste a code from a friend.') }}</span>
+                <div class="jcs-share">
+                  <div class="jcs-share-card" :class="{ done: copiedFlash }">
+                    <div class="jcs-share-top">
+                      <div class="jcs-share-swatches">
+                        <span v-for="(c, i) in [theme.msgBg, theme.inputBg, theme.fieldBg, theme.text, theme.accent]" :key="'sw' + i" :style="{ background: c }"></span>
+                      </div>
+                      <div class="jcs-share-meta">
+                        <b>{{ t('settings.myTheme', 'My theme') }}</b>
+                        <small><i class="fas fa-shapes"></i>{{ t('settings.layouts.' + theme.layout, theme.layout) }} · {{ theme.font }}</small>
+                      </div>
+                    </div>
+                    <code class="jcs-share-code">{{ themeCode() }}</code>
+                    <button class="jcs-share-btn" @click="copyTheme">
+                      <i :class="copiedFlash ? 'fas fa-check' : 'fas fa-copy'"></i>
+                      <span>{{ copiedFlash ? t('settings.copiedShort', 'Copied!') : t('settings.copy', 'Copy my theme code') }}</span>
+                    </button>
+                    <small class="jcs-share-hint">{{ t('settings.copyHint', 'Send it to a friend so they get your exact look') }}</small>
+                  </div>
+                  <div class="jcs-share-or"><span>{{ t('settings.or', 'or') }}</span></div>
+                  <div class="jcs-share-import">
+                    <i class="fas fa-file-import"></i>
+                    <input class="jcs-share-input" ref="importInput" v-model="importCode" spellcheck="false"
+                           :placeholder="t('settings.importPlaceholder', 'Paste a theme code...')" @keydown.enter.prevent="importTheme">
+                    <button class="jcs-btn small primary" :disabled="!importCode" @click="importTheme">{{ t('settings.apply', 'Apply') }}</button>
+                  </div>
+                </div>
+                <div class="jcs-status" :class="{ error: shareStatus.error }" v-if="shareStatus.text">{{ shareStatus.text }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="jcs-ui jcs-foot">
+            <button class="jcs-btn ghost" @click="resetSettings"><i class="fas fa-rotate-left"></i>{{ t('actions.reset', 'Reset') }}</button>
+            <button class="jcs-btn" @click="closeSettings(false)"><i class="fas fa-xmark"></i>{{ t('actions.cancel', 'Cancel') }}</button>
+            <button class="jcs-btn primary" @click="saveSettings"><i class="fas fa-floppy-disk"></i>{{ t('actions.save', 'Save') }}</button>
+          </div>
+        </div>
+      </transition>
+      <div class="jc-typing-layer" v-if="typingDots.length" :class="{ hidden: shouldHide }">
+        <div v-for="d in typingDots" :key="'td-' + d.id" class="jc-typing"
+             :style="{ left: d.x + '%', top: d.y + '%', transform: 'translate(-50%, -100%) scale(' + (d.s || 1) + ')' }">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="world-me-do-layer" v-if="meDo3DNUIEnabled" :class="['jc-bubble-' + theme.bubbleStyle, { hidden: shouldHide }]">
+        <div v-for="b in worldMeDoBubbles"
+             :key="'wmd-' + b.id"
+             class="world-me-do-bubble"
+             :class="'world-me-do-bubble--' + (b.kind || 'me')"
+             :style="worldBubblePositionStyle(b)">
+          <div class="world-me-do-inner" :style="worldBubbleAccentStyle(b)">
+            <span class="world-me-do-icon" :style="worldBubbleIconStyle(b)"><i class="fas fa-comment-dots"></i></span>
+            <span class="world-me-do-text"><strong>{{ b.label || (b.kind === 'do' ? t('headers.do', 'DO') : t('headers.me', 'ME')) }}:</strong> {{ b.plainText }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </script>
+
+  <script type="text/x-template" id="message_template">
+    <div class="msg" :class="{ multiline }">
+      <div v-if="templateId === 'warning'" class="chat-message-warning">
+        <div class="warning-header">{{ args[0] }}</div>
+        <div class="warning-message" v-html="bodyHtml(args[1])"></div>
+      </div>
+      <div v-else-if="templateId === 'system'" class="chat-message-system">
+        <div class="system-header">{{ $parent.t ? $parent.t('system.title', 'SYSTEM') : 'SYSTEM' }}</div>
+        <div class="system-message" v-html="bodyHtml(args[0])"></div>
+      </div>
+      <div v-else-if="templateId === 'defaultAlt' && args.length === 1" class="chat-message-single" v-html="bodyHtml(args[0])"></div>
+      <div v-else-if="templateId === 'print'" class="chat-message-console">
+        <div class="console-header">{{ $parent.t ? $parent.t('headers.console', 'CONSOLE') : 'CONSOLE' }}</div>
+        <div class="console-message" v-html="bodyHtml(args[0])"></div>
+      </div>
+      <div v-else :class="classes.wrapper" :style="wrapperStyle" :data-tpl="templateId">
+        <div :class="classes.header">
+          <span v-if="classes.label" :class="classes.label" :style="headerStyle">{{ label }}</span>
+          <span v-if="templateId === 'msg' && args[0] != null && args[0] !== ''" :class="classes.author" :style="headerStyle">[{{ args[0] }}]</span>
+          <span v-if="authorDisplay !== null" :class="classes.author" :style="headerStyle">[{{ authorDisplay }}]</span>
+          <span v-if="authorIdDisplay !== null" :class="classes.author" :style="headerStyle">[{{ authorIdDisplay }}]</span>
+          <span v-if="args[3] && classes.extra" :class="classes.extra" :style="headerStyle">{{ args[3] }}</span>
+        </div>
+        <div :class="classes.body" v-html="messageBody"></div>
+      </div>
+    </div>
+  </script>
+
+  <script type="text/x-template" id="suggestions_template">
+    <div class="suggestions-wrap" v-show="currentSuggestions.length > 0">
+      <ul class="suggestions">
+        <li class="suggestion" v-for="(s, index) in currentSuggestions" :class="{ selected: index === selected }" @click="applySuggestion(s)" style="cursor: pointer;">
+          <p>
+            <span :class="{ 'disabled': s.disabled }">
+              {{s.name}}
+            </span>
+            <span class="param"
+                  v-for="(p, index) in s.params"
+                  :class="{ 'disabled': p.disabled, 'active': p.active }">
+              [{{p.name}}]
+            </span>
+          </p>
+          <small class="help">
+            {{s.help}}
+            <template v-for="p in s.params" v-if="!p.disabled && p.help">
+              <br>{{p.help}}
+            </template>
+          </small>
+        </li>
+      </ul>
+    </div>
+  </script>
+
+  <script type="text/x-template" id="jc_slider_template">
+    <div class="jcs-field">
+      <div class="jcs-row">
+        <span class="jcs-label">{{ label }}</span>
+        <span class="jcs-value">{{ display }}</span>
+      </div>
+      <div class="jcs-range" :style="{ '--p': pct + '%' }">
+        <div class="jcs-range-track"><div class="jcs-range-fill"></div></div>
+        <div class="jcs-range-ticks"><i v-for="n in 5" :key="n" :class="{ on: (n - 1) * 25 <= pct }"></i></div>
+        <div class="jcs-range-thumb"></div>
+        <input type="range" :min="min" :max="max" :step="step" :value="value" @input="onInput">
+      </div>
+      <div class="jcs-range-scale"><span>{{ min }}</span><span>{{ max }}</span></div>
+    </div>
+  </script>
+
+  <script type="text/x-template" id="jc_color_template">
+    <div class="jcs-color" :class="{ open: open }">
+      <div class="jcs-color-head" @click="$emit('toggle')">
+        <span class="jcs-swatch"><i :style="{ background: cssColor }"></i></span>
+        <span class="jcs-color-text">
+          <span class="jcs-label">{{ label }}</span>
+          <span class="jcs-hex">{{ value.toUpperCase() }}<template v-if="hasAlpha"><b>{{ alpha }}%</b></template></span>
+        </span>
+        <i class="fas fa-chevron-down jcs-color-chev"></i>
+      </div>
+      <div class="jcs-picker" v-if="open">
+        <div class="jcs-sv" ref="sv" :style="{ backgroundColor: hueColor }" @mousedown.prevent="startDrag">
+          <span class="jcs-sv-dot" :style="dotStyle"></span>
+        </div>
+        <input type="range" class="jcs-hue" min="0" max="360" step="1" :value="h" @input="onHue">
+        <input type="range" class="jcs-alpha" v-if="hasAlpha" min="0" max="100" step="1" :value="alpha" :style="alphaStyle" @input="onAlpha">
+        <div class="jcs-picker-foot">
+          <input class="jcs-input jcs-hexinput" maxlength="7" spellcheck="false" :value="value" @change="onHex" @keydown.enter.prevent="onHex">
+          <div class="jcs-quick">
+            <button v-for="c in quick" :style="{ background: c }" @click="pick(c)"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </script>
+
+  <script type="text/x-template" id="jc_admin_template">
+    <div id="jc-admin">
+      <div class="jca" v-if="open" :class="{ closing: closing }">
+        <div class="jca-backdrop" @click="close"></div>
+        <div class="jca-tablet">
+          <main class="jca-content">
+            <header class="jca-head">
+              <div class="jca-brand">
+                <span class="jca-logo"><i class="fas fa-comments"></i></span>
+                <span class="jca-brand-sep"></span>
+                <div>
+                  <h1>{{ t('title', 'Jota Dev Chat System') }}</h1>
+                  <p>{{ t('subtitle', 'Create and manage the chat commands') }}</p>
+                </div>
+              </div>
+              <button class="jca-icon-btn" :title="t('close', 'Close')" @click="close"><i class="fas fa-xmark"></i></button>
+            </header>
+
+            <div class="jca-section-title">
+              <i class="fas fa-terminal"></i>{{ t('commands', 'Commands') }}
+              <span class="jca-count">{{ counts.all }}</span>
+            </div>
+
+            <div class="jca-toolbar">
+              <label class="jca-search">
+                <i class="fas fa-magnifying-glass"></i>
+                <input type="text" v-model="search" :placeholder="t('searchPlaceholder', 'Search by command, label, help or job...')">
+              </label>
+              <button class="jca-btn" @click="newCommand" :disabled="counts.all >= maxCustom"><i class="fas fa-plus"></i>{{ t('create', 'Create command') }}</button>
+            </div>
+
+            <div class="jca-board">
+              <div class="jca-grid" v-if="visible.length">
+                <article class="jca-card" v-for="c in visible" :key="c.name" :style="{ '--c': cardRgb(c) }">
+                  <div class="jca-card-top">
+                    <span class="jca-card-icon"><i class="fas fa-hashtag"></i></span>
+                    <div class="jca-card-title">
+                      <strong>/{{ c.name }}</strong>
+                      <span class="jca-card-label">{{ c.label || c.labelText || c.name.toUpperCase() }}</span>
+                    </div>
+                  </div>
+                  <p class="jca-card-help">{{ c.help || c.helpText || t('noHelp', 'No description') }}</p>
+                  <code class="jca-usage">{{ usage(c) }}</code>
+                  <div class="jca-tags">
+                    <span class="jca-tag"><i :class="'fas ' + audienceOf(c).icon"></i>{{ audienceOf(c).text }}</span>
+                    <span class="jca-tag warn" v-if="c.adminOnly"><i class="fas fa-shield-halved"></i>{{ t('tagAdmin', 'Admins') }}</span>
+                    <span class="jca-tag" v-for="j in (c.jobs || [])" :key="j"><i class="fas fa-briefcase"></i>{{ j }}</span>
+                    <span class="jca-tag" v-if="c.broadcastAll"><i class="fas fa-tower-broadcast"></i>{{ t('tagBroadcast', 'Sends to all') }}</span>
+                    <span class="jca-tag" v-if="c.anonymous"><i class="fas fa-user-secret"></i>{{ t('tagAnonymous', 'Anonymous') }}</span>
+                    <span class="jca-tag" v-if="c.bubble3d"><i class="fas fa-cube"></i>{{ t('tag3d', '3D') }}</span>
+                    <span class="jca-tag danger" v-if="c.allowHTML"><i class="fas fa-code"></i>{{ t('tagHtml', 'HTML') }}</span>
+                  </div>
+                  <div class="jca-card-foot">
+                    <span class="jca-meta"><template v-if="c.updatedAt"><i class="far fa-clock"></i>{{ formatDate(c.updatedAt) }}</template></span>
+                    <div class="jca-actions">
+                      <button class="jca-act" :title="t('duplicate', 'Duplicate')" @click="duplicate(c)"><i class="far fa-copy"></i></button>
+                      <button class="jca-act danger" :title="t('delete', 'Delete')" @click="askDelete(c)"><i class="far fa-trash-can"></i></button>
+                      <button class="jca-act edit" @click="edit(c)"><i class="fas fa-pen"></i>{{ t('edit', 'Edit') }}</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="jca-empty" v-else>
+                <span class="jca-empty-icon"><i class="fas fa-terminal"></i></span>
+                <strong>{{ search ? t('emptySearch', 'No commands match your search') : t('emptyCustom', 'You have not created any command yet') }}</strong>
+                <button class="jca-btn" v-if="!search" @click="newCommand"><i class="fas fa-plus"></i>{{ t('create', 'Create command') }}</button>
+              </div>
+            </div>
+          </main>
+
+          <transition name="jca-modal">
+            <div class="jca-modal-wrap" v-if="editing">
+              <div class="jca-modal-backdrop" @click="closeForm"></div>
+              <form class="jca-modal" @submit.prevent="save">
+                <div class="jca-modal-head">
+                  <span class="jca-modal-icon"><i :class="originalName ? 'fas fa-pen' : 'fas fa-plus'"></i></span>
+                  <div>
+                    <h2>{{ originalName ? tf('editTitle', 'Edit /%s', originalName) : t('createTitle', 'Create new command') }}</h2>
+                    <p>{{ t('formSubtitle', 'Players can use it right after saving, no restart needed.') }}</p>
+                  </div>
+                </div>
+
+                <div class="jca-preview">
+                  <div class="jca-preview-col">
+                    <span class="jca-label"><i class="far fa-eye"></i>{{ t('preview', 'Preview') }}</span>
+                    <div class="jca-preview-msg" :style="{ '--c': previewRgb }">
+                      <span class="jca-preview-label">{{ previewLabel }}</span>
+                      <span class="jca-preview-author" v-if="previewAuthor">{{ previewAuthor }}</span>
+                      <span class="jca-preview-author" v-if="previewAuthorId">{{ previewAuthorId }}</span>
+                      <span class="jca-preview-text">{{ t('previewText', 'Hello, this is how the message looks') }}</span>
+                    </div>
+                  </div>
+                  <div class="jca-preview-col">
+                    <span class="jca-label"><i class="far fa-lightbulb"></i>{{ t('suggestion', 'Suggestion') }}</span>
+                    <div class="jca-preview-sug">
+                      <code>{{ previewUsage }}</code>
+                      <small>{{ editing.help || editing.helpText || t('noHelp', 'No description') }}</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="jca-modal-body">
+                  <div class="jca-form">
+                    <div class="jca-row2">
+                      <label class="jca-field">
+                        <span class="jca-label">{{ t('fName', 'Command') }}</span>
+                        <span class="jca-input-prefix"><i>/</i><input ref="nameInput" class="jca-input" v-model="editing.name" @input="onNameInput" maxlength="32" :placeholder="t('fNamePh', 'taxi')"></span>
+                      </label>
+                      <label class="jca-field">
+                        <span class="jca-label">{{ t('fLabel', 'Label in the chat') }}</span>
+                        <input class="jca-input" v-model="editing.label" maxlength="40" :placeholder="editing.labelText || (editing.name || t('fNamePh', 'taxi')).toUpperCase()">
+                      </label>
+                    </div>
+                    <label class="jca-field">
+                      <span class="jca-label">{{ t('fHelp', 'Description') }}</span>
+                      <input class="jca-input" v-model="editing.help" maxlength="90" :placeholder="editing.helpText || t('fHelpPh', 'Shown in the command suggestions')">
+                    </label>
+                    <div class="jca-field">
+                      <span class="jca-label">{{ t('fParams', 'Arguments') }} <em>{{ t('fParamsHint', 'Enter to add · max 5') }}</em></span>
+                      <div class="jca-tags-input" @click="$refs.paramInput.focus()">
+                        <span class="jca-chip" v-for="(p, i) in editing.params" :key="'p' + i">[{{ p }}]<i class="fas fa-xmark" @click.stop="removeTag('params', i)"></i></span>
+                        <input ref="paramInput" v-model="paramDraft" @keydown="tagKey($event, 'params', 'paramDraft')" @blur="addTag('params', 'paramDraft')" maxlength="24" :placeholder="editing.params.length ? '' : ((editing.paramsText && editing.paramsText.length) ? (editing.audience === 'private' ? editing.paramsText.slice(1) : editing.paramsText).join(', ') : t('fParamPh', 'message'))">
+                      </div>
+                    </div>
+
+                    <div class="jca-row2">
+                      <div class="jca-field">
+                        <span class="jca-label">{{ t('fColor', 'Colour') }}</span>
+                        <jca-color-picker v-model="editing.color" :apply-title="t('apply', 'Apply')"></jca-color-picker>
+                      </div>
+                      <div class="jca-field">
+                        <span class="jca-label">{{ t('fHeader', 'Next to the label') }}</span>
+                        <div class="jca-seg small">
+                          <button type="button" :class="{ active: !editing.anonymous && editing.headerDisplay === 0 }" @click="editing.anonymous = false; editing.headerDisplay = 0">{{ t('hdId', 'ID') }}</button>
+                          <button type="button" :class="{ active: !editing.anonymous && editing.headerDisplay === 1 }" @click="editing.anonymous = false; editing.headerDisplay = 1">{{ t('hdName', 'Name') }}</button>
+                          <button type="button" :class="{ active: !editing.anonymous && editing.headerDisplay === 2 }" @click="editing.anonymous = false; editing.headerDisplay = 2">{{ t('hdBoth', 'Both') }}</button>
+                          <button type="button" :class="{ active: editing.anonymous }" @click="editing.anonymous = true">{{ t('hdNone', 'Nothing') }}</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="jca-field">
+                      <span class="jca-label">{{ t('fAccess', 'Who can use it') }}</span>
+                      <div class="jca-options">
+                        <button type="button" :class="{ active: editing.access === 'all' }" @click="editing.access = 'all'"><i class="fas fa-users"></i>{{ t('accAll', 'Everyone') }}</button>
+                        <button type="button" :class="{ active: editing.access === 'jobs' }" @click="editing.access = 'jobs'"><i class="fas fa-briefcase"></i>{{ t('accJobs', 'Some jobs') }}</button>
+                        <button type="button" :class="{ active: editing.access === 'admin' }" @click="editing.access = 'admin'"><i class="fas fa-shield-halved"></i>{{ t('accAdmin', 'Admins') }}</button>
+                      </div>
+                    </div>
+                    <div class="jca-field" v-if="editing.access === 'jobs'">
+                      <div class="jca-tags-input" @click="$refs.jobInput.focus()">
+                        <span class="jca-chip" v-for="(j, i) in editing.jobs" :key="'j' + i"><i class="fas fa-briefcase"></i>{{ j }}<i class="fas fa-xmark" @click.stop="removeTag('jobs', i)"></i></span>
+                        <input ref="jobInput" v-model="jobDraft" @keydown="tagKey($event, 'jobs', 'jobDraft')" @blur="addTag('jobs', 'jobDraft')" maxlength="40" :placeholder="editing.jobs.length ? '' : t('fJobsPh', 'police, ambulance... (Enter to add)')">
+                      </div>
+                      <label class="jca-toggle-row">
+                        <div><strong>{{ t('fBroadcast', 'Send to every player') }}</strong><small>{{ t('fBroadcastHint', 'Off: only players with those jobs see the message.') }}</small></div>
+                        <span class="jca-switch" :class="{ on: editing.broadcastAll }" @click.prevent="editing.broadcastAll = !editing.broadcastAll"><i></i></span>
+                      </label>
+                    </div>
+
+                    <div class="jca-field">
+                      <span class="jca-label">{{ t('fAudience', 'Who receives it') }}</span>
+                      <div class="jca-options">
+                        <button type="button" :class="{ active: editing.audience === 'all' }" @click="editing.audience = 'all'"><i class="fas fa-earth-europe"></i>{{ t('audAll', 'Everyone') }}</button>
+                        <button type="button" :class="{ active: editing.audience === 'near' }" @click="editing.audience = 'near'"><i class="fas fa-location-crosshairs"></i>{{ t('audNear', 'Nearby') }}</button>
+                        <button type="button" :class="{ active: editing.audience === 'private' }" @click="editing.audience = 'private'"><i class="fas fa-envelope"></i>{{ t('audPrivate', 'Private message') }}</button>
+                      </div>
+                      <div class="jca-range" v-if="editing.audience === 'near'">
+                        <input type="range" min="2" max="200" step="1" v-model.number="editing.proximityRadius" :style="{ '--p': ((editing.proximityRadius - 2) / 198 * 100) + '%' }">
+                        <span class="jca-range-val">{{ editing.proximityRadius }} {{ t('unitM', 'm') }}</span>
+                      </div>
+                      <small class="jca-note" v-if="editing.audience === 'private'"><i class="fas fa-circle-info"></i>{{ t('audPrivateHint', 'Used as /command ID message: only that player receives it.') }}</small>
+                    </div>
+
+                    <div class="jca-field">
+                      <label class="jca-toggle-row">
+                        <div><strong>{{ t('f3d', '3D notification') }}</strong><small>{{ t('f3dHint', 'Shows the message above the player\'s head.') }}</small></div>
+                        <span class="jca-switch" :class="{ on: editing.bubble3d }" @click.prevent="editing.bubble3d = !editing.bubble3d"><i></i></span>
+                      </label>
+                      <div class="jca-row2" v-if="editing.bubble3d">
+                        <div class="jca-field">
+                          <span class="jca-label">{{ t('f3dDuration', 'Duration') }}</span>
+                          <div class="jca-range">
+                            <input type="range" min="2" max="30" step="1" v-model.number="editing.bubble3dDuration" :style="{ '--p': ((editing.bubble3dDuration - 2) / 28 * 100) + '%' }">
+                            <span class="jca-range-val">{{ editing.bubble3dDuration }} {{ t('unitS', 's') }}</span>
+                          </div>
+                        </div>
+                        <div class="jca-field">
+                          <span class="jca-label">{{ t('f3dHeight', 'Height') }}</span>
+                          <div class="jca-range">
+                            <input type="range" min="0.6" max="1.6" step="0.02" v-model.number="editing.bubble3dHeight" :style="{ '--p': ((editing.bubble3dHeight - 0.6) / 1 * 100) + '%' }">
+                            <span class="jca-range-val">{{ Number(editing.bubble3dHeight).toFixed(2) }} {{ t('unitM', 'm') }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="jca-row2">
+                      <label class="jca-toggle-row">
+                        <div><strong>{{ t('fProfanity', 'Block insults') }}</strong><small>{{ t('fProfanityHint', 'Uses the Config.Profanity word list.') }}</small></div>
+                        <span class="jca-switch" :class="{ on: editing.blockProfanity }" @click.prevent="editing.blockProfanity = !editing.blockProfanity"><i></i></span>
+                      </label>
+                      <label class="jca-toggle-row">
+                        <div><strong>{{ t('fHtml', 'Allow HTML') }}</strong><small>{{ t('fHtmlHint', 'Not recommended: lets players style text.') }}</small></div>
+                        <span class="jca-switch danger" :class="{ on: editing.allowHTML }" @click.prevent="editing.allowHTML = !editing.allowHTML"><i></i></span>
+                      </label>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="jca-form-error" v-if="formError"><i class="fas fa-triangle-exclamation"></i>{{ formError }}</div>
+                <div class="jca-modal-foot">
+                  <button type="button" class="jca-btn ghost" @click="closeForm"><i class="fas fa-xmark"></i>{{ t('cancel', 'Cancel') }}</button>
+                  <button type="submit" class="jca-btn primary" :disabled="saving"><i :class="saving ? 'fas fa-spinner fa-spin' : 'fas fa-check'"></i>{{ t('save', 'Save') }}</button>
+                </div>
+              </form>
+            </div>
+          </transition>
+
+          <transition name="jca-modal">
+            <div class="jca-modal-wrap" v-if="confirmDelete">
+              <div class="jca-modal-backdrop" @click="confirmDelete = null"></div>
+              <div class="jca-modal small jca-confirm">
+                <div class="jca-modal-head">
+                  <span class="jca-modal-icon"><i class="far fa-trash-can"></i></span>
+                  <div>
+                    <h2>{{ tf('deleteTitle', 'Delete /%s?', confirmDelete.name) }}</h2>
+                    <p>{{ t('deleteText', 'Players will not be able to use it any more. This cannot be undone.') }}</p>
+                  </div>
+                </div>
+                <div class="jca-modal-foot">
+                  <button class="jca-btn ghost" @click="confirmDelete = null"><i class="fas fa-xmark"></i>{{ t('cancel', 'Cancel') }}</button>
+                  <button class="jca-btn danger" :disabled="deleting" @click="doDelete"><i :class="deleting ? 'fas fa-spinner fa-spin' : 'far fa-trash-can'"></i>{{ t('delete', 'Delete') }}</button>
+                </div>
+              </div>
+            </div>
+          </transition>
+
+          <div class="jca-toasts">
+            <transition-group name="jca-toast">
+              <div class="jca-toast" v-for="x in toasts" :key="x.id" :class="x.kind">
+                <i :class="x.kind === 'success' ? 'fas fa-circle-check' : 'fas fa-circle-exclamation'"></i>{{ x.text }}
+              </div>
+            </transition-group>
+          </div>
+        </div>
+      </div>
+    </div>
+  </script>
+
+  <script type="text/javascript" src="./script/script.js"></script>
+  <script type="text/javascript" src="./script/admin.js"></script>
+
+</body>
+</html>

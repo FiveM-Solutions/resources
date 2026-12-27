@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Falar com Chaveiro",
+		"Title": "Chaveiro",
+		"OptionTitle1": "Comprar Comando de Substituição",
+		"OptionTitle1Description": "Compre uma chave de substituição para um veículo que possui.",
+		"OptionTitle2": "Comprar Módulo do Comando",
+		"OptionTitle2Description": "Compre um módulo para melhorar um comando.",
+		"OptionTitle3": "Comprar um Porta-chaves",
+		"OptionTitle3Description": "Compre um porta-chaves para guardar múltiplas chaves.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Método de Compra",
+		"cash": "Pagar com Dinheiro",
+		"bank": "Pagar com Cartão",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Adicionar Chaves ao Porta-chaves",
+		"Description": "Adicione chaves ao porta-chaves.",
+		"submenutitle": "Adicionar Chave ao Porta-chaves com Matrícula#",
+		"submenudescription": "Isto irá anexar o comando ao porta-chaves.",
+		"notfoundtitle": "Nenhuma Chave Disponível",
+		"notfounddescription": "Nenhuma chave disponível no inventário para anexar.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Juntar Todas as Chaves no Porta-chaves",
+		"MergeAllKeysDescription": "Juntar todas as chaves do inventário no porta-chaves."
+	},
+	"LockPick": {
+		"InsideVehicle": "Não pode fazer gazua dentro do veículo.",
+		"ToFarFromVehicle": "Está muito longe do veículo.",
+		"YouAlreadyHaveKeys": "Já tem as chaves deste veículo!",
+		"VehicleAlreadyUnlocked": "Este veículo já está destrancado.",
+		"Success": "Abriu com sucesso o veículo com gazua.",
+		"VehicleIsHijackImmune": "Este veículo não pode ser roubado!",
+		"Fail": "Falhou ao abrir o veículo com gazua."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Chaveiro",
+		"OptionTitle1": "Comprar Comando de Substituição",
+		"OptionTitle1Description": "Compre uma chave de substituição para um veículo que possui.",
+		"OptionTitle2": "Comprar Módulo do Comando",
+		"OptionTitle2Description": "Compre um módulo para melhorar um comando.",
+		"PurchaseUpgrade": "Comprar Melhoria para este Comando",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Gerir Chaves para",
+		"option1": "Dar Chaves ao Jogador Mais Próximo",
+		"option1Description": "Dar uma cópia da chave.",
+		"option2": "Remover Chave",
+		"option2Description": "Remover chaves do porta-chaves.",
+		"option3": "Usar Comando",
+		"option3Description": "Abrir comando do veículo.",
+		"NoPlayers": "Ninguém por perto.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Chaveiro",
+		"Title1": "Comprar Porta-chaves com Dinheiro",
+		"Title2": "Comprar Porta-chaves com Cartão",
+		"OptionTitle1": "Pagar com Dinheiro",
+		"OptionTitle2": "Pagar com Cartão",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Veículo fora de alcance.",
+		"NotResponsive": "Veículo não responde.",
+		"LowFuel": "Veículo sem combustível.",
+		"EngineStart": "Tem de o fazer você mesmo.",
+		"NoAvailableSpots": "Não há lugares disponíveis.",
+		"ParkingBlipText": "Estacionar veículo.",
+		"VehicleOccupied": "Veículo está ocupado e não pode executar esta ação por razões de segurança."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Ligar Veículo à Bruta",
+		"MaxAttempts": "Usou todas as tentativas de ligação à bruta neste veículo.",
+		"RegisterKeyBind": "Ligar Veículo à Bruta",
+		"defualtkeybind": "e",
+		"Failed": "Falhou ao ligar o veículo à bruta.",
+		"ToSoon": "Está a tentar isto demasiado rápido."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Desligar Motor",
+		"StartEngine": "Ligar Motor",
+		"UnLockVehicle": "Destrancar Veículo",
+		"LockVehicle": "Trancar Veículo",
+		"ToggleRoof": "Alternar Tejadilho",
+		"ForceUnlock": "Forçar Abertura do Veículo",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Gerir Chaves do Veículo",
+		"subtitle": "Chaves para Matrícula",
+		"Description": "Dar ou remover chaves.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Alguém foi visto a ligar um veículo à bruta com matrícula:",
+		"LockpickAlert": "Alguém foi visto a abrir um veículo com gazua com matrícula:",
+		"HijackingAlert": "Alguém foi visto a roubar um veículo à mão armada com matrícula:"
+	},
+	"Locking": {
+		"Locked": "Trancou o veículo.",
+		"Unlocked": "Destrancou o veículo.",
+		"MissingKeys": "Não tem as chaves deste veículo."
+	},
+	"KeyModifications": {
+		"AddKey": "Recebeu a chave.",
+		"RemoveKey": "Removeu a chave.",
+		"GiveKey": "Dar Chave",
+		"TakeKey": "Pegar Chave"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Chave sobresselente comprada.",
+		"Description": "Para matrícula número #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Já tem isto.",
+		"InvalidOption": "Opção inválida."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Um porta-chaves de veículo para gerir!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Chave dada.",
+		"RecivedKey": "Chave recebida.",
+		"NotNearBy": "Ninguém por perto."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Piloto Automático Ativado",
+		"Started": "Piloto Automático Ativado.",
+		"NoTarget": "Deve marcar um destino no GPS.",
+		"AutoPilotDisabled": "Piloto Automático Cancelado.",
+		"NotInVehicle": "Deve estar no lugar do condutor para ativar o Piloto Automático.",
+		"AutoPilotOverrideOverdrive": "Sobrevelocidade Ativada",
+		"AutoPilotOverrideDeadly": "Aviso: Todos os sistemas de segurança desativados.",
+		"AutoPilotOverrideDisabled": "Sobreposição Desativada"
+	},
+	"KeyItemMetaData": {
+		"title": "Chaves do Veículo para",
+		"subtitle": "Matrícula #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Veículo a caminho com matrícula#",
+		"ParkingSelf": "Veículo a caminho."
+	},
+	"ExplosiveFobOption": "Já usou o explosivo.",
+	"Accounts": {
+		"ToBrokeToBuy": "Está muito pobre para comprar isto.",
+		"KeyFobModulePurchased": "Comprou um módulo de comando.",
+		"KeyFobPurchased": "Comprou um comando.",
+		"KeyRingPurchased": "Comprou um porta-chaves."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Instalando novo sistema de ignição."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Alternar Motor",
+		"On": "Motor ligado.",
+		"Off": "Motor desligado."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Deve estar dentro de um carro para instalar isto.",
+		"MustBeOwner": "Deve ser o proprietário do veículo para instalar isto.",
+		"InstallSuccess": "Instalou com sucesso a nova fechadura.",
+		"InstallFail": "Falhou ao instalar a nova fechadura."
+	},
+	"ProximityLocks": {
+		"Enabled": "Fechaduras de proximidade ativadas.",
+		"Disabled": "Fechaduras de proximidade desativadas."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Precisa de emparelhamento."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Forçando abertura do veículo..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Alternar Fechadura do Veículo"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Ligar Veículo à Bruta"
+	},
+	"NoAccount": {
+		"NoAccount": "Não tem uma conta."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Não pode comprar."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Incapaz de conceder chaves — nenhum veículo próximo.",
+		"KeyGranted": "Foi-lhe dada uma chave!",
+		"NoPlayerWithID": "Nenhum jogador encontrado com esse ID."
+	},
+	"FallbackText": {
+		"UnknownModel": "Modelo desconhecido."
+	}
+}

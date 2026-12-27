@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Kalbėkitės su spynų meistru",
+		"Title": "Spynų meistras",
+		"OptionTitle1": "Pirkti atsarginį rakto pultelį",
+		"OptionTitle1Description": "Pirkti atsarginį raktą transporto priemonei, kurią turite.",
+		"OptionTitle2": "Pirkti rakto pultelo modulį",
+		"OptionTitle2Description": "Pirkti modulį rakto pultelo atnaujinimui.",
+		"OptionTitle3": "Pirkti raktų žiedą",
+		"OptionTitle3Description": "Pirkti raktų žiedą kelių raktų saugojimui.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Pirkimo metodas",
+		"cash": "Mokėti grynais",
+		"bank": "Mokėti kortele",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Pridėti raktus prie raktų žiedo",
+		"Description": "Pridėti raktus prie raktų žiedo.",
+		"submenutitle": "Pridėti raktą prie raktų žiedo su numeriu#",
+		"submenudescription": "Tai prikabins rakto pultelį prie raktų žiedo.",
+		"notfoundtitle": "Nėra prieinamų raktų",
+		"notfounddescription": "Nėra prieinamų raktų inventoriuje prikabinimui.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Sujungti visus raktus į raktų žiedą",
+		"MergeAllKeysDescription": "Sujungti visus raktus iš inventoriaus į raktų žiedą."
+	},
+	"LockPick": {
+		"InsideVehicle": "Negalite laužyti spynos iš transporto priemonės vidaus.",
+		"ToFarFromVehicle": "Esate per toli nuo transporto priemonės.",
+		"YouAlreadyHaveKeys": "Jau turite šios transporto priemonės raktus!",
+		"VehicleAlreadyUnlocked": "Ši transporto priemonė jau atrakinta.",
+		"Success": "Sėkmingai išlaužėte transporto priemonės spyną.",
+		"VehicleIsHijackImmune": "Šios transporto priemonės negalima pagrobti!",
+		"Fail": "Nepavyko išlaužti transporto priemonės spynos."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Spynų meistras",
+		"OptionTitle1": "Pirkti atsarginį rakto pultelį",
+		"OptionTitle1Description": "Pirkti atsarginį raktą transporto priemonei, kurią turite.",
+		"OptionTitle2": "Pirkti rakto pultelo modulį",
+		"OptionTitle2Description": "Pirkti modulį rakto pultelo atnaujinimui.",
+		"PurchaseUpgrade": "Pirkti atnaujinimą šiam pultui",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Valdyti raktus",
+		"option1": "Duoti raktus artimiausiam žaidėjui",
+		"option1Description": "Duoti rakto kopiją.",
+		"option2": "Pašalinti raktą",
+		"option2Description": "Pašalinti raktus iš raktų žiedo.",
+		"option3": "Naudoti rakto pultelį",
+		"option3Description": "Atidaryti transporto priemonės rakto pultelį.",
+		"NoPlayers": "Niekas šalia nėra.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Spynų meistras",
+		"Title1": "Pirkti raktų žiedą grynais",
+		"Title2": "Pirkti raktų žiedą kortele",
+		"OptionTitle1": "Mokėti grynais",
+		"OptionTitle2": "Mokėti kortele",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Transporto priemonė ne veikimo zonoje.",
+		"NotResponsive": "Transporto priemonė neatsako.",
+		"LowFuel": "Transporto priemonėje pasibaigė degalai.",
+		"EngineStart": "Turite tai padaryti patys.",
+		"NoAvailableSpots": "Nėra laisvų vietų.",
+		"ParkingBlipText": "Statoma transporto priemonė.",
+		"VehicleOccupied": "Transporto priemonė užimta ir saugumo sumetimais negali atlikti šio veiksmo."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Trumpinti transporto priemonę",
+		"MaxAttempts": "Panaudojote visus trumpinimo bandymus šiai transporto priemonei.",
+		"RegisterKeyBind": "Trumpinti transporto priemonę",
+		"defualtkeybind": "e",
+		"Failed": "Nepavyko trumpinti transporto priemonės.",
+		"ToSoon": "Bandote tai per greitai."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Išjungti variklį",
+		"StartEngine": "Paleisti variklį",
+		"UnLockVehicle": "Atrakinti transporto priemonę",
+		"LockVehicle": "Užrakinti transporto priemonę",
+		"ToggleRoof": "Perjungti stogą",
+		"ForceUnlock": "Priverstinai atidaryti transporto priemonę",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Valdyti transporto priemonių raktus",
+		"subtitle": "Raktai numerio lentelei",
+		"Description": "Duoti arba pašalinti raktus.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Kažkas buvo matytas trumpinantis transporto priemonę su numeriu:",
+		"LockpickAlert": "Kažkas buvo matytas laužiantis transporto priemonės spyną su numeriu:",
+		"HijackingAlert": "Kažkas buvo matytas grobiantis transporto priemonę su ginklu su numeriu:"
+	},
+	"Locking": {
+		"Locked": "Užrakinote transporto priemonę.",
+		"Unlocked": "Atrakinote transporto priemonę.",
+		"MissingKeys": "Neturite šios transporto priemonės raktų."
+	},
+	"KeyModifications": {
+		"AddKey": "Gavote raktą.",
+		"RemoveKey": "Pašalinote raktą.",
+		"GiveKey": "Duoti raktą",
+		"TakeKey": "Paimti raktą"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Atsarginis raktas nupirktas.",
+		"Description": "Numerio lentelės numeris #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Jau tai turite.",
+		"InvalidOption": "Netinkamas pasirinkimas."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Transporto priemonių raktų žiedas jums valdyti!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Raktas duotas.",
+		"RecivedKey": "Raktas gautas.",
+		"NotNearBy": "Niekas šalia nėra."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Autopilotavimas įjungtas",
+		"Started": "Autopilotavimas įjungtas.",
+		"NoTarget": "Turite pažymėti tikslą GPS.",
+		"AutoPilotDisabled": "Autopilotavimas atšauktas.",
+		"NotInVehicle": "Turite būti vairuotojo sėdynėje, kad įjungtumėte autopilotavimą.",
+		"AutoPilotOverrideOverdrive": "Perdavimas įjungtas",
+		"AutoPilotOverrideDeadly": "Įspėjimas: Visos saugos sistemos išjungtos.",
+		"AutoPilotOverrideDisabled": "Perrašymas išjungtas"
+	},
+	"KeyItemMetaData": {
+		"title": "Transporto priemonės raktai",
+		"subtitle": "Numerio lentelė #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Transporto priemonė keliauja su numeriu#",
+		"ParkingSelf": "Transporto priemonė keliauja."
+	},
+	"ExplosiveFobOption": "Jau panaudojote sprogmenį.",
+	"Accounts": {
+		"ToBrokeToBuy": "Esate per skurdus, kad galėtumėte tai pirkti.",
+		"KeyFobModulePurchased": "Nupirkote rakto pultelo modulį.",
+		"KeyFobPurchased": "Nupirkote rakto pultelį.",
+		"KeyRingPurchased": "Nupirkote raktų žiedą."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Diegiama nauja uždegimo sistema."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Perjungti variklį",
+		"On": "Variklis paleistas.",
+		"Off": "Variklis išjungtas."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Turite būti automobilyje, kad galėtumėte tai įdiegti.",
+		"MustBeOwner": "Turite būti transporto priemonės savininkas, kad galėtumėte tai įdiegti.",
+		"InstallSuccess": "Sėkmingai įdiegėte naują spyną.",
+		"InstallFail": "Nepavyko įdiegti naujos spynos."
+	},
+	"ProximityLocks": {
+		"Enabled": "Artimosios spynos įjungtos.",
+		"Disabled": "Artimosios spynos išjungtos."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Reikia susieti."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Priverstinis transporto priemonės atidarymas..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Perjungti transporto priemonės spyną"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Trumpinti transporto priemonę"
+	},
+	"NoAccount": {
+		"NoAccount": "Neturite paskyros."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Negalima pirkti."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Negalima suteikti raktų — nėra transporto priemonės šalia.",
+		"KeyGranted": "Jums suteiktas raktas!",
+		"NoPlayerWithID": "Nerastas žaidėjas su tuo ID."
+	},
+	"FallbackText": {
+		"UnknownModel": "Nežinomas modelis."
+	}
+}

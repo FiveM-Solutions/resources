@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Beszélj a lakatossal",
+		"Title": "Lakatos",
+		"OptionTitle1": "Pótkulcs vásárlása",
+		"OptionTitle1Description": "Vásárolj egy pótkulcsot a saját járművedhez.",
+		"OptionTitle2": "Kulcs modul vásárlása",
+		"OptionTitle2Description": "Vásárolj egy modult a kulcs frissítéséhez.",
+		"OptionTitle3": "Kulcstartó vásárlása",
+		"OptionTitle3Description": "Vásárolj egy kulcstartót több kulcs tárolásához.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Vásárlási mód",
+		"cash": "Fizess készpénzzel",
+		"bank": "Fizess kártyával",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "Ft"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Kulcsok hozzáadása a kulcstartóhoz",
+		"Description": "Kulcsok hozzáadása a kulcstartóhoz.",
+		"submenutitle": "Kulcs hozzáadása a kulcstartóhoz a rendszám#",
+		"submenudescription": "Ez hozzácsatolja a kulcsot a kulcstartóhoz.",
+		"notfoundtitle": "Nincsenek elérhető kulcsok",
+		"notfounddescription": "Nincsenek elérhető kulcsok a készletben csatoláshoz.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Összes kulcs egyesítése a kulcstartóban",
+		"MergeAllKeysDescription": "Az összes kulcs egyesítése a készletből a kulcstartóba."
+	},
+	"LockPick": {
+		"InsideVehicle": "A jármű belsejéből nem tudsz zárnyitni.",
+		"ToFarFromVehicle": "Túl messze vagy a járműtől.",
+		"YouAlreadyHaveKeys": "Már van kulcsod ehhez a járműhöz!",
+		"VehicleAlreadyUnlocked": "Ez a jármű már ki van nyitva.",
+		"Success": "Sikeresen kinyitottad a jármű zárját.",
+		"VehicleIsHijackImmune": "Ez a jármű nem eltéríthető!",
+		"Fail": "Nem sikerült kinyitni a jármű zárját."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Lakatos",
+		"OptionTitle1": "Pótkulcs vásárlása",
+		"OptionTitle1Description": "Vásárolj egy pótkulcsot a saját járművedhez.",
+		"OptionTitle2": "Kulcs modul vásárlása",
+		"OptionTitle2Description": "Vásárolj egy modult a kulcs frissítéséhez.",
+		"PurchaseUpgrade": "Frissítés vásárlása ehhez a kulcshoz",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Kulcsok kezelése",
+		"option1": "Kulcsok átadása a legközelebbi játékosnak",
+		"option1Description": "Add át a kulcs másolatát.",
+		"option2": "Kulcs eltávolítása",
+		"option2Description": "Kulcsok eltávolítása a kulcstartóról.",
+		"option3": "Kulcs használata",
+		"option3Description": "A jármű kulcsának megnyitása.",
+		"NoPlayers": "Nincs senki a közelben.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Lakatos",
+		"Title1": "Kulcstartó vásárlása készpénzzel",
+		"Title2": "Kulcstartó vásárlása kártyával",
+		"OptionTitle1": "Fizess készpénzzel",
+		"OptionTitle2": "Fizess kártyával",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "Ft"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "A jármű nincs hatótávolságban.",
+		"NotResponsive": "A jármű nem válaszol.",
+		"LowFuel": "A jármű kifogyott az üzemanyagból.",
+		"EngineStart": "Magadnak kell megcsinálnod.",
+		"NoAvailableSpots": "Nincsenek szabad helyek.",
+		"ParkingBlipText": "Jármű parkolása.",
+		"VehicleOccupied": "A jármű foglalt és biztonsági okokból nem tudja végrehajtani ezt a műveletet."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Jármű rövidre zárása",
+		"MaxAttempts": "Felhasználtad az összes rövidre zárási kísérletet ezen a járművön.",
+		"RegisterKeyBind": "Jármű rövidre zárása",
+		"defualtkeybind": "e",
+		"Failed": "Nem sikerült rövidre zárni a járművet.",
+		"ToSoon": "Túl gyorsan próbálod ezt."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Motor kikapcsolása",
+		"StartEngine": "Motor beindítása",
+		"UnLockVehicle": "Jármű kinyitása",
+		"LockVehicle": "Jármű bezárása",
+		"ToggleRoof": "Tető váltása",
+		"ForceUnlock": "Jármű erőltetett kinyitása",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Járműkulcsok kezelése",
+		"subtitle": "Kulcsok a rendszámhoz",
+		"Description": "Kulcsok átadása vagy eltávolítása.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Valakit láttak rövidre zárni egy járművet ezzel a rendszámmal:",
+		"LockpickAlert": "Valakit láttak zárnyitni egy járművet ezzel a rendszámmal:",
+		"HijackingAlert": "Valakit láttak fegyverrel eltéríteni egy járművet ezzel a rendszámmal:"
+	},
+	"Locking": {
+		"Locked": "Bezártad a járművet.",
+		"Unlocked": "Kinyitottad a járművet.",
+		"MissingKeys": "Nincs kulcsod ehhez a járműhöz."
+	},
+	"KeyModifications": {
+		"AddKey": "Megkaptad a kulcsot.",
+		"RemoveKey": "Eltávolítottad a kulcsot.",
+		"GiveKey": "Kulcs átadása",
+		"TakeKey": "Kulcs elvétele"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Pótkulcs megvásárolva.",
+		"Description": "A rendszám # számához",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Már megvan ez neked.",
+		"InvalidOption": "Érvénytelen opció."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Egy jármű kulcstartó a kezelésedhez!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Kulcs átadva.",
+		"RecivedKey": "Kulcs megkapva.",
+		"NotNearBy": "Nincs senki a közelben."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Autopilóta bekapcsolva",
+		"Started": "Autopilóta bekapcsolva.",
+		"NoTarget": "Meg kell jelölnöd egy célt a GPS-en.",
+		"AutoPilotDisabled": "Autopilóta megszakítva.",
+		"NotInVehicle": "A vezető ülésben kell lenned az autopilóta bekapcsolásához.",
+		"AutoPilotOverrideOverdrive": "Túlhajtás bekapcsolva",
+		"AutoPilotOverrideDeadly": "Figyelem: Minden biztonsági rendszer kikapcsolva.",
+		"AutoPilotOverrideDisabled": "Felülbírálás kikapcsolva"
+	},
+	"KeyItemMetaData": {
+		"title": "Járműkulcsok",
+		"subtitle": "Rendszám #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "A jármű úton van a rendszám#",
+		"ParkingSelf": "A jármű úton van."
+	},
+	"ExplosiveFobOption": "Már felhasználtad a robbanóanyagot.",
+	"Accounts": {
+		"ToBrokeToBuy": "Túl szegény vagy ennek a megvásárlásához.",
+		"KeyFobModulePurchased": "Vásároltál egy kulcs modult.",
+		"KeyFobPurchased": "Vásároltál egy kulcsot.",
+		"KeyRingPurchased": "Vásároltál egy kulcstartót."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Új gyújtórendszer telepítése."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Motor váltása",
+		"On": "Motor beindítva.",
+		"Off": "Motor kikapcsolva."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Az autóban kell lenned ennek telepítéséhez.",
+		"MustBeOwner": "A jármű tulajdonosának kell lenned ennek telepítéséhez.",
+		"InstallSuccess": "Sikeresen telepítetted az új zárat.",
+		"InstallFail": "Nem sikerült telepíteni az új zárat."
+	},
+	"ProximityLocks": {
+		"Enabled": "Közelségi zárak bekapcsolva.",
+		"Disabled": "Közelségi zárak kikapcsolva."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Párosítás szükséges."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Jármű erőltetett kinyitása..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Jármű zár váltása"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Jármű rövidre zárása"
+	},
+	"NoAccount": {
+		"NoAccount": "Nincs fiókod."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Nem lehet vásárolni."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Nem lehet kulcsokat adni — nincs közeli jármű.",
+		"KeyGranted": "Kaptál egy kulcsot!",
+		"NoPlayerWithID": "Nem található játékos ezzel az ID-val."
+	},
+	"FallbackText": {
+		"UnknownModel": "Ismeretlen modell."
+	}
+}

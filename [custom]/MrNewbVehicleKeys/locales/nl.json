@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Praat met de slotenmaker",
+		"Title": "Slotenmaker",
+		"OptionTitle1": "Vervangings sleutelhanger kopen",
+		"OptionTitle1Description": "Koop een vervangingssleutel voor een voertuig dat je bezit.",
+		"OptionTitle2": "Sleutelhanger module kopen",
+		"OptionTitle2Description": "Koop een module om een sleutelhanger te upgraden.",
+		"OptionTitle3": "Een sleutelbos kopen",
+		"OptionTitle3Description": "Koop een sleutelbos om meerdere sleutels op te slaan.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Aankoopmethode",
+		"cash": "Betaal contant",
+		"bank": "Betaal met kaart",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Sleutels aan sleutelbos toevoegen",
+		"Description": "Voeg sleutels toe aan de sleutelbos.",
+		"submenutitle": "Sleutel toevoegen aan sleutelbos met kenteken#",
+		"submenudescription": "Dit zal de sleutelhanger aan de sleutelbos bevestigen.",
+		"notfoundtitle": "Geen sleutels beschikbaar",
+		"notfounddescription": "Geen sleutels beschikbaar in inventaris om te bevestigen.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Alle sleutels samenvoegen in sleutelbos",
+		"MergeAllKeysDescription": "Voeg alle sleutels uit inventaris samen in de sleutelbos."
+	},
+	"LockPick": {
+		"InsideVehicle": "Je kunt niet lockpicken vanuit het voertuig.",
+		"ToFarFromVehicle": "Je bent te ver van het voertuig.",
+		"YouAlreadyHaveKeys": "Je hebt al sleutels voor dit voertuig!",
+		"VehicleAlreadyUnlocked": "Dit voertuig is al ontgrendeld.",
+		"Success": "Je hebt het voertuig succesvol opengebroken.",
+		"VehicleIsHijackImmune": "Dit voertuig kan niet gekaapt worden!",
+		"Fail": "Je kon het voertuig niet openbreken."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Slotenmaker",
+		"OptionTitle1": "Vervangings sleutelhanger kopen",
+		"OptionTitle1Description": "Koop een vervangingssleutel voor een voertuig dat je bezit.",
+		"OptionTitle2": "Sleutelhanger module kopen",
+		"OptionTitle2Description": "Koop een module om een sleutelhanger te upgraden.",
+		"PurchaseUpgrade": "Upgrade kopen voor deze hanger",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Sleutels beheren voor",
+		"option1": "Sleutels geven aan dichtstbijzijnde speler",
+		"option1Description": "Geef een kopie van de sleutel.",
+		"option2": "Sleutel verwijderen",
+		"option2Description": "Verwijder sleutels van de sleutelbos.",
+		"option3": "Sleutelhanger gebruiken",
+		"option3Description": "Open voertuig sleutelhanger.",
+		"NoPlayers": "Niemand in de buurt.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Slotenmaker",
+		"Title1": "Sleutelbos kopen met contant geld",
+		"Title2": "Sleutelbos kopen met kaart",
+		"OptionTitle1": "Betaal contant",
+		"OptionTitle2": "Betaal met kaart",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Voertuig niet binnen bereik.",
+		"NotResponsive": "Voertuig reageert niet.",
+		"LowFuel": "Voertuig heeft geen brandstof meer.",
+		"EngineStart": "Je moet het zelf doen.",
+		"NoAvailableSpots": "Geen beschikbare plekken.",
+		"ParkingBlipText": "Voertuig parkeren.",
+		"VehicleOccupied": "Voertuig is bezet en kan deze actie niet uitvoeren om veiligheidsredenen."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Voertuig kortsluiten",
+		"MaxAttempts": "Je hebt alle kortsluiting pogingen gebruikt op dit voertuig.",
+		"RegisterKeyBind": "Voertuig kortsluiten",
+		"defualtkeybind": "e",
+		"Failed": "Kon het voertuig niet kortsluiten.",
+		"ToSoon": "Je probeert dit te snel."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Motor uitschakelen",
+		"StartEngine": "Motor starten",
+		"UnLockVehicle": "Voertuig ontgrendelen",
+		"LockVehicle": "Voertuig vergrendelen",
+		"ToggleRoof": "Dak wisselen",
+		"ForceUnlock": "Voertuig forceren open",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Voertuigsleutels beheren",
+		"subtitle": "Sleutels voor kenteken",
+		"Description": "Sleutels geven of verwijderen.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Iemand werd gezien een voertuig kortsluitend met kenteken:",
+		"LockpickAlert": "Iemand werd gezien een voertuig openbrekend met kenteken:",
+		"HijackingAlert": "Iemand werd gezien een voertuig kapend onder bedreiging van een wapen met kenteken:"
+	},
+	"Locking": {
+		"Locked": "Je hebt het voertuig vergrendeld.",
+		"Unlocked": "Je hebt het voertuig ontgrendeld.",
+		"MissingKeys": "Je hebt geen sleutels voor dit voertuig."
+	},
+	"KeyModifications": {
+		"AddKey": "Je hebt de sleutel ontvangen.",
+		"RemoveKey": "Je hebt de sleutel verwijderd.",
+		"GiveKey": "Sleutel geven",
+		"TakeKey": "Sleutel nemen"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Reservesleutel gekocht.",
+		"Description": "Voor kentekenplaat nummer #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Je hebt dit al.",
+		"InvalidOption": "Ongeldige optie."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Een voertuigsleutelbos voor jou om te beheren!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Sleutel gegeven.",
+		"RecivedKey": "Sleutel ontvangen.",
+		"NotNearBy": "Niemand in de buurt."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Autopilot ingeschakeld",
+		"Started": "Autopilot ingeschakeld.",
+		"NoTarget": "Je moet een bestemming markeren op de GPS.",
+		"AutoPilotDisabled": "Autopilot geannuleerd.",
+		"NotInVehicle": "Je moet in de bestuurdersstoel zitten om autopilot in te schakelen.",
+		"AutoPilotOverrideOverdrive": "Overdrive ingeschakeld",
+		"AutoPilotOverrideDeadly": "Waarschuwing: Alle veiligheidssystemen uitgeschakeld.",
+		"AutoPilotOverrideDisabled": "Override uitgeschakeld"
+	},
+	"KeyItemMetaData": {
+		"title": "Voertuigsleutels voor",
+		"subtitle": "Kenteken #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Voertuig is onderweg met kenteken#",
+		"ParkingSelf": "Voertuig is onderweg."
+	},
+	"ExplosiveFobOption": "Je hebt het explosief al gebruikt.",
+	"Accounts": {
+		"ToBrokeToBuy": "Je bent te arm om dit te kopen.",
+		"KeyFobModulePurchased": "Je hebt een sleutelhanger module gekocht.",
+		"KeyFobPurchased": "Je hebt een sleutelhanger gekocht.",
+		"KeyRingPurchased": "Je hebt een sleutelbos gekocht."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Nieuw ontstekingssysteem installeren."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Motor wisselen",
+		"On": "Motor gestart.",
+		"Off": "Motor uitgeschakeld."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Je moet in een auto zitten om dit te installeren.",
+		"MustBeOwner": "Je moet de voertuigeigenaar zijn om dit te installeren.",
+		"InstallSuccess": "Je hebt het nieuwe slot succesvol geïnstalleerd.",
+		"InstallFail": "Kon het nieuwe slot niet installeren."
+	},
+	"ProximityLocks": {
+		"Enabled": "Nabijheidssloten ingeschakeld.",
+		"Disabled": "Nabijheidssloten uitgeschakeld."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Heeft koppeling nodig."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Voertuig forceren open..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Voertuigslot wisselen"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Voertuig kortsluiten"
+	},
+	"NoAccount": {
+		"NoAccount": "Je hebt geen account."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Kan niet kopen."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Kan geen sleutels toekennen — geen voertuig in de buurt.",
+		"KeyGranted": "Je hebt een sleutel gekregen!",
+		"NoPlayerWithID": "Geen speler gevonden met dat ID."
+	},
+	"FallbackText": {
+		"UnknownModel": "Onbekend model."
+	}
+}

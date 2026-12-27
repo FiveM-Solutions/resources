@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Поговорить с слесарем",
+		"Title": "Слесарь",
+		"OptionTitle1": "Купить запасной брелок",
+		"OptionTitle1Description": "Купите запасной ключ для транспортного средства, которым владеете.",
+		"OptionTitle2": "Купить модуль брелока",
+		"OptionTitle2Description": "Купите модуль для улучшения брелока.",
+		"OptionTitle3": "Купить связку ключей",
+		"OptionTitle3Description": "Купите связку ключей для хранения нескольких ключей.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Способ покупки",
+		"cash": "Оплатить наличными",
+		"bank": "Оплатить картой",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "₽"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Добавить ключи к связке ключей",
+		"Description": "Добавьте ключи к связке ключей.",
+		"submenutitle": "Добавить ключ к связке ключей с номером#",
+		"submenudescription": "Это прикрепит брелок к связке ключей.",
+		"notfoundtitle": "Ключи недоступны",
+		"notfounddescription": "В инвентаре нет доступных ключей для прикрепления.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Объединить все ключи в связку ключей",
+		"MergeAllKeysDescription": "Объединить все ключи в инвентаре в связку ключей."
+	},
+	"LockPick": {
+		"InsideVehicle": "Вы не можете взламывать замок изнутри транспортного средства.",
+		"ToFarFromVehicle": "Вы слишком далеко от транспортного средства.",
+		"YouAlreadyHaveKeys": "У вас уже есть ключи от этого транспортного средства!",
+		"VehicleAlreadyUnlocked": "Это транспортное средство уже разблокировано.",
+		"Success": "Вы успешно взломали замок транспортного средства.",
+		"VehicleIsHijackImmune": "Это транспортное средство нельзя угнать!",
+		"Fail": "Вам не удалось взломать замок транспортного средства."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Слесарь",
+		"OptionTitle1": "Купить запасной брелок",
+		"OptionTitle1Description": "Купите запасной ключ для транспортного средства, которым владеете.",
+		"OptionTitle2": "Купить модуль брелока",
+		"OptionTitle2Description": "Купите модуль для улучшения брелока.",
+		"PurchaseUpgrade": "Купить улучшение для этого брелока",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Управление ключами для",
+		"option1": "Дать ключи ближайшему игроку",
+		"option1Description": "Дать копию ключа.",
+		"option2": "Удалить ключ",
+		"option2Description": "Удалить ключи из связки ключей.",
+		"option3": "Использовать брелок",
+		"option3Description": "Открыть брелок транспортного средства.",
+		"NoPlayers": "Никого поблизости нет.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Слесарь",
+		"Title1": "Купить связку ключей за наличные",
+		"Title2": "Купить связку ключей картой",
+		"OptionTitle1": "Оплатить наличными",
+		"OptionTitle2": "Оплатить картой",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "₽"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Транспортное средство вне диапазона.",
+		"NotResponsive": "Транспортное средство не отвечает.",
+		"LowFuel": "У транспортного средства закончилось топливо.",
+		"EngineStart": "Вам придется делать это самостоятельно.",
+		"NoAvailableSpots": "Нет доступных мест.",
+		"ParkingBlipText": "Парковка транспортного средства.",
+		"VehicleOccupied": "Транспортное средство занято и не может выполнить это действие по соображениям безопасности."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Завести транспортное средство напрямую",
+		"MaxAttempts": "Вы использовали все попытки прямого запуска этого транспортного средства.",
+		"RegisterKeyBind": "Завести транспортное средство напрямую",
+		"defualtkeybind": "e",
+		"Failed": "Не удалось завести транспортное средство напрямую.",
+		"ToSoon": "Вы пытаетесь сделать это слишком быстро."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Выключить двигатель",
+		"StartEngine": "Запустить двигатель",
+		"UnLockVehicle": "Разблокировать транспортное средство",
+		"LockVehicle": "Заблокировать транспортное средство",
+		"ToggleRoof": "Переключить крышу",
+		"ForceUnlock": "Принудительно открыть транспортное средство",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Управление ключами транспортного средства",
+		"subtitle": "Ключи для номера",
+		"Description": "Дать или удалить ключи.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Кого-то видели заводящим транспортное средство напрямую с номером:",
+		"LockpickAlert": "Кого-то видели взламывающим замок транспортного средства с номером:",
+		"HijackingAlert": "Кого-то видели угоняющим транспортное средство под дулом пистолета с номером:"
+	},
+	"Locking": {
+		"Locked": "Вы заблокировали транспортное средство.",
+		"Unlocked": "Вы разблокировали транспортное средство.",
+		"MissingKeys": "У вас нет ключей от этого транспортного средства."
+	},
+	"KeyModifications": {
+		"AddKey": "Вы получили ключ.",
+		"RemoveKey": "Вы удалили ключ.",
+		"GiveKey": "Дать ключ",
+		"TakeKey": "Взять ключ"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Запасной ключ куплен.",
+		"Description": "Для номера #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "У вас это уже есть.",
+		"InvalidOption": "Неверный вариант."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Связка ключей транспортного средства для управления!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Ключ дан.",
+		"RecivedKey": "Ключ получен.",
+		"NotNearBy": "Никого поблизости нет."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Автопилот включен",
+		"Started": "Автопилот включен.",
+		"NoTarget": "Вы должны отметить пункт назначения на GPS.",
+		"AutoPilotDisabled": "Автопилот отменен.",
+		"NotInVehicle": "Вы должны быть на водительском сиденье, чтобы включить автопилот.",
+		"AutoPilotOverrideOverdrive": "Овердрайв включен",
+		"AutoPilotOverrideDeadly": "Предупреждение: Все системы безопасности отключены.",
+		"AutoPilotOverrideDisabled": "Переопределение отключено"
+	},
+	"KeyItemMetaData": {
+		"title": "Ключи транспортного средства для",
+		"subtitle": "Номер #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Транспортное средство в пути с номером#",
+		"ParkingSelf": "Транспортное средство в пути."
+	},
+	"ExplosiveFobOption": "Вы уже использовали взрывчатку.",
+	"Accounts": {
+		"ToBrokeToBuy": "Вы слишком бедны, чтобы это купить.",
+		"KeyFobModulePurchased": "Вы купили модуль брелока.",
+		"KeyFobPurchased": "Вы купили брелок.",
+		"KeyRingPurchased": "Вы купили связку ключей."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Установка новой системы зажигания."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Переключить двигатель",
+		"On": "Двигатель запущен.",
+		"Off": "Двигатель выключен."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Вы должны быть в машине, чтобы установить это.",
+		"MustBeOwner": "Вы должны быть владельцем транспортного средства, чтобы установить это.",
+		"InstallSuccess": "Вы успешно установили новый замок.",
+		"InstallFail": "Не удалось установить новый замок."
+	},
+	"ProximityLocks": {
+		"Enabled": "Замки приближения включены.",
+		"Disabled": "Замки приближения отключены."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Требуется сопряжение."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Принудительное открытие транспортного средства..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Переключить замок транспортного средства"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Завести транспортное средство напрямую"
+	},
+	"NoAccount": {
+		"NoAccount": "У вас нет учетной записи."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Нельзя купить."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Невозможно дать ключи — поблизости нет транспортного средства.",
+		"KeyGranted": "Вам дали ключ!",
+		"NoPlayerWithID": "Игрок с таким ID не найден."
+	},
+	"FallbackText": {
+		"UnknownModel": "Неизвестная модель."
+	}
+}

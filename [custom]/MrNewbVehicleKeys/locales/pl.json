@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Porozmawiaj z ślusarzem",
+		"Title": "Ślusarz",
+		"OptionTitle1": "Kup zastępczy brelok",
+		"OptionTitle1Description": "Kup zastępczy klucz do pojazdu, który posiadasz.",
+		"OptionTitle2": "Kup moduł breloka",
+		"OptionTitle2Description": "Kup moduł do aktualizacji breloka.",
+		"OptionTitle3": "Kup breloczek",
+		"OptionTitle3Description": "Kup breloczek do przechowywania wielu kluczy.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Metoda płatności",
+		"cash": "Zapłać gotówką",
+		"bank": "Zapłać kartą",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "zł"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Dodaj klucze do breloczka",
+		"Description": "Dodaj klucze do breloczka.",
+		"submenutitle": "Dodaj klucz do breloczka z numerem rejestracyjnym#",
+		"submenudescription": "To dołączy brelok do breloczka.",
+		"notfoundtitle": "Brak dostępnych kluczy",
+		"notfounddescription": "Brak kluczy dostępnych w ekwipunku do dołączenia.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Połącz wszystkie klucze w breloczek",
+		"MergeAllKeysDescription": "Połącz wszystkie klucze z ekwipunku w breloczek."
+	},
+	"LockPick": {
+		"InsideVehicle": "Nie możesz włamywać się z wnętrza pojazdu.",
+		"ToFarFromVehicle": "Jesteś za daleko od pojazdu.",
+		"YouAlreadyHaveKeys": "Masz już klucze do tego pojazdu!",
+		"VehicleAlreadyUnlocked": "Ten pojazd jest już odblokowany.",
+		"Success": "Pomyślnie włamałeś się do pojazdu.",
+		"VehicleIsHijackImmune": "Ten pojazd nie może być porwany!",
+		"Fail": "Nie udało ci się włamać do pojazdu."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Ślusarz",
+		"OptionTitle1": "Kup zastępczy brelok",
+		"OptionTitle1Description": "Kup zastępczy klucz do pojazdu, który posiadasz.",
+		"OptionTitle2": "Kup moduł breloka",
+		"OptionTitle2Description": "Kup moduł do aktualizacji breloka.",
+		"PurchaseUpgrade": "Kup aktualizację dla tego pilota",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Zarządzaj kluczami dla",
+		"option1": "Daj klucze najbliższemu graczowi",
+		"option1Description": "Daj kopię klucza.",
+		"option2": "Usuń klucz",
+		"option2Description": "Usuń klucze z breloczka.",
+		"option3": "Użyj breloka",
+		"option3Description": "Otwórz brelok pojazdu.",
+		"NoPlayers": "Nikt w pobliżu.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Ślusarz",
+		"Title1": "Kup breloczek za gotówkę",
+		"Title2": "Kup breloczek kartą",
+		"OptionTitle1": "Zapłać gotówką",
+		"OptionTitle2": "Zapłać kartą",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "zł"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Pojazd poza zasięgiem.",
+		"NotResponsive": "Pojazd nie odpowiada.",
+		"LowFuel": "Pojazd nie ma już paliwa.",
+		"EngineStart": "Musisz to zrobić sam.",
+		"NoAvailableSpots": "Brak dostępnych miejsc.",
+		"ParkingBlipText": "Zaparkuj pojazd.",
+		"VehicleOccupied": "Pojazd jest zajęty i nie może wykonać tej czynności z powodów bezpieczeństwa."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Uruchom pojazd na krótko",
+		"MaxAttempts": "Wykorzystałeś wszystkie próby uruchomienia na krótko tego pojazdu.",
+		"RegisterKeyBind": "Uruchom pojazd na krótko",
+		"defualtkeybind": "e",
+		"Failed": "Nie udało się uruchomić pojazdu na krótko.",
+		"ToSoon": "Próbujesz tego za wcześnie."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Wyłącz silnik",
+		"StartEngine": "Uruchom silnik",
+		"UnLockVehicle": "Odblokuj pojazd",
+		"LockVehicle": "Zablokuj pojazd",
+		"ToggleRoof": "Przełącz dach",
+		"ForceUnlock": "Wymuś odblokowanie pojazdu",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Zarządzaj kluczami pojazdu",
+		"subtitle": "Klucze dla numeru rejestracyjnego",
+		"Description": "Daj lub usuń klucze.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Ktoś został zauważony uruchamiając pojazd na krótko o numerze rejestracyjnym:",
+		"LockpickAlert": "Ktoś został zauważony włamując się do pojazdu o numerze rejestracyjnym:",
+		"HijackingAlert": "Ktoś został zauważony porywając pojazd pod groźbą broni o numerze rejestracyjnym:"
+	},
+	"Locking": {
+		"Locked": "Zablokowałeś pojazd.",
+		"Unlocked": "Odblokowałeś pojazd.",
+		"MissingKeys": "Nie masz kluczy do tego pojazdu."
+	},
+	"KeyModifications": {
+		"AddKey": "Otrzymałeś klucz.",
+		"RemoveKey": "Usunąłeś klucz.",
+		"GiveKey": "Daj klucz",
+		"TakeKey": "Weź klucz"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Zapasowy klucz zakupiony.",
+		"Description": "Dla numeru rejestracyjnego #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Już to masz.",
+		"InvalidOption": "Nieprawidłowa opcja."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Breloczek pojazdu do zarządzania!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Klucz dany.",
+		"RecivedKey": "Klucz otrzymany.",
+		"NotNearBy": "Nikt w pobliżu."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Autopilot włączony",
+		"Started": "Autopilot włączony.",
+		"NoTarget": "Musisz oznaczyć cel na GPSie.",
+		"AutoPilotDisabled": "Autopilot anulowany.",
+		"NotInVehicle": "Musisz być na miejscu kierowcy, aby włączyć autopilot.",
+		"AutoPilotOverrideOverdrive": "Overdrive włączony",
+		"AutoPilotOverrideDeadly": "Ostrzeżenie: Wszystkie systemy bezpieczeństwa wyłączone.",
+		"AutoPilotOverrideDisabled": "Zastępstwo wyłączone"
+	},
+	"KeyItemMetaData": {
+		"title": "Klucze pojazdu dla",
+		"subtitle": "Numer rejestracyjny #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Pojazd w drodze o numerze rejestracyjnym#",
+		"ParkingSelf": "Pojazd w drodze."
+	},
+	"ExplosiveFobOption": "Już użyłeś materiału wybuchowego.",
+	"Accounts": {
+		"ToBrokeToBuy": "Jesteś zbyt biedny, aby to kupić.",
+		"KeyFobModulePurchased": "Kupiłeś moduł breloka.",
+		"KeyFobPurchased": "Kupiłeś brelok.",
+		"KeyRingPurchased": "Kupiłeś breloczek."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Instalowanie nowego systemu zapłonu."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Przełącz silnik",
+		"On": "Silnik uruchomiony.",
+		"Off": "Silnik wyłączony."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Musisz być w samochodzie, aby to zainstalować.",
+		"MustBeOwner": "Musisz być właścicielem pojazdu, aby to zainstalować.",
+		"InstallSuccess": "Pomyślnie zainstalowałeś nowy zamek.",
+		"InstallFail": "Nie udało się zainstalować nowego zamka."
+	},
+	"ProximityLocks": {
+		"Enabled": "Zamki zbliżeniowe włączone.",
+		"Disabled": "Zamki zbliżeniowe wyłączone."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Wymaga sparowania."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Wymuszanie odblokowania pojazdu..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Przełącz zamek pojazdu"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Uruchom pojazd na krótko"
+	},
+	"NoAccount": {
+		"NoAccount": "Nie masz konta."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Nie można kupić."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Nie można przydzielić kluczy — brak pojazdu w pobliżu.",
+		"KeyGranted": "Otrzymałeś klucz!",
+		"NoPlayerWithID": "Nie znaleziono gracza o tym ID."
+	},
+	"FallbackText": {
+		"UnknownModel": "Nieznany model."
+	}
+}

@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Parler avec le serrurier",
+		"Title": "Serrurier",
+		"OptionTitle1": "Acheter une télécommande de remplacement",
+		"OptionTitle1Description": "Acheter une clé de remplacement pour un véhicule que vous possédez.",
+		"OptionTitle2": "Acheter un module de télécommande",
+		"OptionTitle2Description": "Acheter un module pour améliorer une télécommande.",
+		"OptionTitle3": "Acheter un porte-clés",
+		"OptionTitle3Description": "Acheter un porte-clés pour stocker plusieurs clés.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Méthode d'achat",
+		"cash": "Payer en espèces",
+		"bank": "Payer par carte",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Ajouter des clés au porte-clés",
+		"Description": "Ajouter des clés au porte-clés.",
+		"submenutitle": "Ajouter une clé au porte-clés avec la plaque#",
+		"submenudescription": "Cela attachera la télécommande au porte-clés.",
+		"notfoundtitle": "Aucune clé disponible",
+		"notfounddescription": "Aucune clé disponible dans l'inventaire à attacher.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Fusionner toutes les clés dans le porte-clés",
+		"MergeAllKeysDescription": "Fusionner toutes les clés de l'inventaire dans le porte-clés."
+	},
+	"LockPick": {
+		"InsideVehicle": "Vous ne pouvez pas crocheter depuis l'intérieur du véhicule.",
+		"ToFarFromVehicle": "Vous êtes trop loin du véhicule.",
+		"YouAlreadyHaveKeys": "Vous avez déjà les clés de ce véhicule !",
+		"VehicleAlreadyUnlocked": "Ce véhicule est déjà déverrouillé.",
+		"Success": "Vous avez crocheté le véhicule avec succès.",
+		"VehicleIsHijackImmune": "Ce véhicule ne peut pas être détourné !",
+		"Fail": "Vous avez échoué à crocheter le véhicule."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Serrurier",
+		"OptionTitle1": "Acheter une télécommande de remplacement",
+		"OptionTitle1Description": "Acheter une clé de remplacement pour un véhicule que vous possédez.",
+		"OptionTitle2": "Acheter un module de télécommande",
+		"OptionTitle2Description": "Acheter un module pour améliorer une télécommande.",
+		"PurchaseUpgrade": "Acheter une amélioration pour cette télécommande",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Gérer les clés pour",
+		"option1": "Donner les clés au joueur le plus proche",
+		"option1Description": "Donner une copie de la clé.",
+		"option2": "Retirer la clé",
+		"option2Description": "Retirer les clés du porte-clés.",
+		"option3": "Utiliser la télécommande",
+		"option3Description": "Ouvrir la télécommande du véhicule.",
+		"NoPlayers": "Personne à proximité.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Serrurier",
+		"Title1": "Acheter un porte-clés en espèces",
+		"Title2": "Acheter un porte-clés par carte",
+		"OptionTitle1": "Payer en espèces",
+		"OptionTitle2": "Payer par carte",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Véhicule hors de portée.",
+		"NotResponsive": "Véhicule ne répond pas.",
+		"LowFuel": "Le véhicule n'a plus de carburant.",
+		"EngineStart": "Vous devez le faire vous-même.",
+		"NoAvailableSpots": "Aucune place disponible.",
+		"ParkingBlipText": "Stationnement du véhicule.",
+		"VehicleOccupied": "Le véhicule est occupé et ne peut pas effectuer cette action pour des raisons de sécurité."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Court-circuiter le véhicule",
+		"MaxAttempts": "Vous avez utilisé toutes les tentatives de court-circuit sur ce véhicule.",
+		"RegisterKeyBind": "Court-circuiter le véhicule",
+		"defualtkeybind": "e",
+		"Failed": "Échec du court-circuit du véhicule.",
+		"ToSoon": "Vous tentez cela trop rapidement."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Éteindre le moteur",
+		"StartEngine": "Démarrer le moteur",
+		"UnLockVehicle": "Déverrouiller le véhicule",
+		"LockVehicle": "Verrouiller le véhicule",
+		"ToggleRoof": "Basculer le toit",
+		"ForceUnlock": "Forcer l'ouverture du véhicule",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Gérer les clés de véhicule",
+		"subtitle": "Clés pour la plaque",
+		"Description": "Donner ou retirer des clés.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Quelqu'un a été vu en train de court-circuiter un véhicule avec la plaque :",
+		"LockpickAlert": "Quelqu'un a été vu en train de crocheter un véhicule avec la plaque :",
+		"HijackingAlert": "Quelqu'un a été vu en train de détourner un véhicule à main armée avec la plaque :"
+	},
+	"Locking": {
+		"Locked": "Vous avez verrouillé le véhicule.",
+		"Unlocked": "Vous avez déverrouillé le véhicule.",
+		"MissingKeys": "Vous n'avez pas les clés de ce véhicule."
+	},
+	"KeyModifications": {
+		"AddKey": "Vous avez reçu la clé.",
+		"RemoveKey": "Vous avez retiré la clé.",
+		"GiveKey": "Donner la clé",
+		"TakeKey": "Prendre la clé"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Clé de rechange achetée.",
+		"Description": "Pour le numéro de plaque #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Vous avez déjà cela.",
+		"InvalidOption": "Option invalide."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Un porte-clés de véhicule pour vous à gérer !",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Clé donnée.",
+		"RecivedKey": "Clé reçue.",
+		"NotNearBy": "Personne à proximité."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Pilote automatique activé",
+		"Started": "Pilote automatique activé.",
+		"NoTarget": "Vous devez marquer une destination sur le GPS.",
+		"AutoPilotDisabled": "Pilote automatique annulé.",
+		"NotInVehicle": "Vous devez être au siège conducteur pour activer le pilote automatique.",
+		"AutoPilotOverrideOverdrive": "Surmultiplié activé",
+		"AutoPilotOverrideDeadly": "Avertissement : Tous les systèmes de sécurité désactivés.",
+		"AutoPilotOverrideDisabled": "Remplacement désactivé"
+	},
+	"KeyItemMetaData": {
+		"title": "Clés de véhicule pour",
+		"subtitle": "Plaque #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Le véhicule est en route avec la plaque#",
+		"ParkingSelf": "Le véhicule est en route."
+	},
+	"ExplosiveFobOption": "Vous avez déjà utilisé l'explosif.",
+	"Accounts": {
+		"ToBrokeToBuy": "Vous êtes trop fauché pour acheter cela.",
+		"KeyFobModulePurchased": "Vous avez acheté un module de télécommande.",
+		"KeyFobPurchased": "Vous avez acheté une télécommande.",
+		"KeyRingPurchased": "Vous avez acheté un porte-clés."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Installation du nouveau système d'allumage."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Basculer le moteur",
+		"On": "Moteur démarré.",
+		"Off": "Moteur éteint."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Vous devez être dans une voiture pour installer ceci.",
+		"MustBeOwner": "Vous devez être le propriétaire du véhicule pour installer ceci.",
+		"InstallSuccess": "Vous avez installé la nouvelle serrure avec succès.",
+		"InstallFail": "Échec de l'installation de la nouvelle serrure."
+	},
+	"ProximityLocks": {
+		"Enabled": "Verrouillages de proximité activés.",
+		"Disabled": "Verrouillages de proximité désactivés."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Nécessite un appairage."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Forcer l'ouverture du véhicule..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Basculer le verrouillage du véhicule"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Court-circuiter le véhicule"
+	},
+	"NoAccount": {
+		"NoAccount": "Vous n'avez pas de compte."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Impossible d'acheter."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Impossible d'accorder des clés — aucun véhicule à proximité.",
+		"KeyGranted": "On vous a donné une clé !",
+		"NoPlayerWithID": "Aucun joueur trouvé avec cet ID."
+	},
+	"FallbackText": {
+		"UnknownModel": "Modèle inconnu."
+	}
+}

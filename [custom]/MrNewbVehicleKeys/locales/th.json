@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "พูดกับช่างทำกุญแจ",
+		"Title": "ช่างทำกุญแจ",
+		"OptionTitle1": "ซื้อพวงกุญแจทดแทน",
+		"OptionTitle1Description": "ซื้อกุญแจทดแทนสำหรับยานพาหนะที่คุณเป็นเจ้าของ",
+		"OptionTitle2": "ซื้อโมดูลพวงกุญแจ",
+		"OptionTitle2Description": "ซื้อโมดูลเพื่ออัปเกรดพวงกุญแจ",
+		"OptionTitle3": "ซื้อพวงกุญแจ",
+		"OptionTitle3Description": "ซื้อพวงกุญแจเพื่อเก็บกุญแจหลายดอก",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "วิธีการซื้อ",
+		"cash": "จ่าย เงิน สด",
+		"bank": "จ่ายด้วยบัตร",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "฿"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "เพิ่มกุญแจในพวงกุญแจ",
+		"Description": "เพิ่มกุญแจในพวงกุญแจ",
+		"submenutitle": "เพิ่มกุญแจในพวงกุญแจด้วยทะเบียน#",
+		"submenudescription": "สิ่งนี้จะติดพวงกุญแจเข้ากับพวงกุญแจ",
+		"notfoundtitle": "ไม่มีกุญแจที่ใช้ได้",
+		"notfounddescription": "ไม่มีกุญแจในสินค้าคงคลังที่จะแนบ",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "รวมกุญแจทั้งหมดเข้าในพวงกุญแจ",
+		"MergeAllKeysDescription": "รวมกุญแจทั้งหมดในสินค้าคงคลังเข้าในพวงกุญแจ"
+	},
+	"LockPick": {
+		"InsideVehicle": "คุณไม่สามารถงัดล็อคจากภายในยานพาหนะได้",
+		"ToFarFromVehicle": "คุณอยู่ห่างจากยานพาหนะเกินไป",
+		"YouAlreadyHaveKeys": "คุณมีกุญแจยานพาหนะนี้อยู่แล้ว!",
+		"VehicleAlreadyUnlocked": "ยานพาหนะนี้ถูกปลดล็อคแล้ว",
+		"Success": "คุณงัดล็อคยานพาหนะสำเร็จ",
+		"VehicleIsHijackImmune": "ยานพาหนะนี้ไม่สามารถแย่งชิงได้!",
+		"Fail": "คุณล้มเหลวในการงัดล็อคยานพาหนะ"
+	},
+	"LockSmithSubMenu": {
+		"Title": "ช่างทำกุญแจ",
+		"OptionTitle1": "ซื้อพวงกุญแจทดแทน",
+		"OptionTitle1Description": "ซื้อกุญแจทดแทนสำหรับยานพาหนะที่คุณเป็นเจ้าของ",
+		"OptionTitle2": "ซื้อโมดูลพวงกุญแจ",
+		"OptionTitle2Description": "ซื้อโมดูลเพื่ออัปเกรดพวงกุญแจ",
+		"PurchaseUpgrade": "ซื้ออัปเกรดสำหรับพวงกุญแจนี้",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "จัดการกุญแจสำหรับ",
+		"option1": "ให้กุญแจแก่ผู้เล่นที่ใกล้ที่สุด",
+		"option1Description": "ให้สำเนาของกุญแจ",
+		"option2": "ลบกุญแจ",
+		"option2Description": "ลบกุญแจออกจากพวงกุญแจ",
+		"option3": "ใช้พวงกุญแจ",
+		"option3Description": "เปิดพวงกุญแจยานพาหนะ",
+		"NoPlayers": "ไม่มีใครอยู่ใกล้",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "ช่างทำกุญแจ",
+		"Title1": "ซื้อพวงกุญแจด้วยเงินสด",
+		"Title2": "ซื้อพวงกุญแจด้วยบัตร",
+		"OptionTitle1": "จ่ายเงินสด",
+		"OptionTitle2": "จ่ายด้วยบัตร",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "฿"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "ยานพาหนะอยู่นอกระยะ",
+		"NotResponsive": "ยานพาหนะไม่ตอบสนอง",
+		"LowFuel": "ยานพาหนะหมดเชื้อเพลิง",
+		"EngineStart": "คุณต้องทำด้วยตัวเอง",
+		"NoAvailableSpots": "ไม่มีที่ว่าง",
+		"ParkingBlipText": "จอดยานพาหนะ",
+		"VehicleOccupied": "ยานพาหนะถูกใช้งานและไม่สามารถดำเนินการนี้ได้เพื่อเหตุผลด้านความปลอดภัย"
+	},
+	"HotWire": {
+		"Prompt": "[E] - ต่อสายยานพาหนะ",
+		"MaxAttempts": "คุณได้ใช้ครบทุกครั้งในการต่อสายยานพาหนะคันนี้แล้ว",
+		"RegisterKeyBind": "ต่อสายยานพาหนะ",
+		"defualtkeybind": "e",
+		"Failed": "ล้มเหลวในการต่อสายยานพาหนะ",
+		"ToSoon": "คุณพยายามทำสิ่งนี้เร็วเกินไป"
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "ปิดเครื่องยนต์",
+		"StartEngine": "สตาร์ทเครื่องยนต์",
+		"UnLockVehicle": "ปลดล็อคยานพาหนะ",
+		"LockVehicle": "ล็อคยานพาหนะ",
+		"ToggleRoof": "เปิดปิดหลังคา",
+		"ForceUnlock": "บังคับเปิดยานพาหนะ",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "จัดการกุญแจยานพาหนะ",
+		"subtitle": "กุญแจสำหรับทะเบียน",
+		"Description": "ให้หรือลบกุญแจ",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "มีคนถูกเห็นต่อสายยานพาหนะทะเบียน:",
+		"LockpickAlert": "มีคนถูกเห็นงัดล็อคยานพาหนะทะเบียน:",
+		"HijackingAlert": "มีคนถูกเห็นแย่งชิงยานพาหนะภายใต้การขู่เข็ญด้วยอาวุธทะเบียน:"
+	},
+	"Locking": {
+		"Locked": "คุณล็อคยานพาหนะแล้ว",
+		"Unlocked": "คุณปลดล็อคยานพาหนะแล้ว",
+		"MissingKeys": "คุณไม่มีกุญแจยานพาหนะนี้"
+	},
+	"KeyModifications": {
+		"AddKey": "คุณได้รับกุญแจแล้ว",
+		"RemoveKey": "คุณลบกุญแจแล้ว",
+		"GiveKey": "ให้กุญแจ",
+		"TakeKey": "เอากุญแจ"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "ซื้อกุญแจสำรองแล้ว",
+		"Description": "สำหรับทะเบียนหมายเลข #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "คุณมีสิ่งนี้แล้ว",
+		"InvalidOption": "ตัวเลือกที่ไม่ถูกต้อง"
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "พวงกุญแจยานพาหนะสำหรับคุณจัดการ!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "ให้กุญแจแล้ว",
+		"RecivedKey": "ได้รับกุญแจแล้ว",
+		"NotNearBy": "ไม่มีใครอยู่ใกล้"
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "เปิดใช้งานไพลอตอัตโนมัติ",
+		"Started": "เปิดใช้งานไพลอตอัตโนมัติแล้ว",
+		"NoTarget": "คุณต้องทำเครื่องหมายจุดหมายปลายทางบน GPS",
+		"AutoPilotDisabled": "ยกเลิกไพลอตอัตโนมัติแล้ว",
+		"NotInVehicle": "คุณต้องอยู่ในเบาะคนขับเพื่อเปิดใช้งานไพลอตอัตโนมัติ",
+		"AutoPilotOverrideOverdrive": "เปิดใช้งานโอเวอร์ไดรฟ์",
+		"AutoPilotOverrideDeadly": "คำเตือน: ระบบความปลอดภัยทั้งหมดถูกปิดใช้งาน",
+		"AutoPilotOverrideDisabled": "ปิดใช้งานการแทนที่แล้ว"
+	},
+	"KeyItemMetaData": {
+		"title": "กุญแจยานพาหนะสำหรับ",
+		"subtitle": "ทะเบียน #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "ยานพาหนะกำลังมาทะเบียน#",
+		"ParkingSelf": "ยานพาหนะกำลังมา"
+	},
+	"ExplosiveFobOption": "คุณใช้ระเบิดไปแล้ว",
+	"Accounts": {
+		"ToBrokeToBuy": "คุณยากจนเกินไปที่จะซื้อสิ่งนี้",
+		"KeyFobModulePurchased": "คุณได้ซื้อโมดูลพวงกุญแจแล้ว",
+		"KeyFobPurchased": "คุณได้ซื้อพวงกุญแจแล้ว",
+		"KeyRingPurchased": "คุณได้ซื้อพวงกุญแจแล้ว"
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "ติดตั้งระบบจุดระเบิดใหม่"
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "สลับเครื่องยนต์",
+		"On": "เครื่องยนต์สตาร์ทแล้ว",
+		"Off": "เครื่องยนต์ปิดแล้ว"
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "คุณต้องอยู่ในรถเพื่อติดตั้งสิ่งนี้",
+		"MustBeOwner": "คุณต้องเป็นเจ้าของยานพาหนะเพื่อติดตั้งสิ่งนี้",
+		"InstallSuccess": "คุณติดตั้งล็อคใหม่สำเร็จแล้ว",
+		"InstallFail": "ล้มเหลวในการติดตั้งล็อคใหม่"
+	},
+	"ProximityLocks": {
+		"Enabled": "เปิดใช้งานล็อคระยะใกล้แล้ว",
+		"Disabled": "ปิดใช้งานล็อคระยะใกล้แล้ว"
+	},
+	"FobPairStatus": {
+		"Unpaired": "ต้องจับคู่"
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "บังคับเปิดยานพาหนะ..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "สลับล็อคยานพาหนะ"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "ต่อสายยานพาหนะ"
+	},
+	"NoAccount": {
+		"NoAccount": "คุณไม่มีบัญชี"
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "ไม่สามารถซื้อได้"
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "ไม่สามารถให้กุญแจได้ — ไม่มียานพาหนะใกล้เคียง",
+		"KeyGranted": "คุณได้รับกุญแจแล้ว!",
+		"NoPlayerWithID": "ไม่พบผู้เล่นที่มี ID นั้น"
+	},
+	"FallbackText": {
+		"UnknownModel": "โมเดลที่ไม่รู้จัก"
+	}
+}

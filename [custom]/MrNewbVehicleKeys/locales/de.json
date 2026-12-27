@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Mit Schlüsseldienst sprechen",
+		"Title": "Schlüsseldienst",
+		"OptionTitle1": "Ersatz-Schlüsselanhänger kaufen",
+		"OptionTitle1Description": "Einen Ersatzschlüssel für ein Fahrzeug kaufen, das Sie besitzen.",
+		"OptionTitle2": "Schlüsselanhänger-Modul kaufen",
+		"OptionTitle2Description": "Ein Modul kaufen, um einen Schlüsselanhänger aufzurüsten.",
+		"OptionTitle3": "Einen Schlüsselbund kaufen",
+		"OptionTitle3Description": "Einen Schlüsselbund kaufen, um mehrere Schlüssel zu verstauen.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Zahlungsart",
+		"cash": "Mit Bargeld bezahlen",
+		"bank": "Mit Karte bezahlen",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Schlüssel zum Schlüsselbund hinzufügen",
+		"Description": "Schlüssel zum Schlüsselbund hinzufügen.",
+		"submenutitle": "Schlüssel zum Schlüsselbund mit Kennzeichen# hinzufügen",
+		"submenudescription": "Dies befestigt den Schlüsselanhänger am Schlüsselbund.",
+		"notfoundtitle": "Keine Schlüssel verfügbar",
+		"notfounddescription": "Keine Schlüssel im Inventar zum Befestigen verfügbar.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Alle Schlüssel in Schlüsselbund zusammenführen",
+		"MergeAllKeysDescription": "Alle Schlüssel aus dem Inventar in den Schlüsselbund zusammenführen."
+	},
+	"LockPick": {
+		"InsideVehicle": "Sie können nicht von innen im Fahrzeug aufbrechen.",
+		"ToFarFromVehicle": "Sie sind zu weit vom Fahrzeug entfernt.",
+		"YouAlreadyHaveKeys": "Sie haben bereits Schlüssel für dieses Fahrzeug!",
+		"VehicleAlreadyUnlocked": "Dieses Fahrzeug ist bereits entsperrt.",
+		"Success": "Sie haben das Fahrzeug erfolgreich aufgebrochen.",
+		"VehicleIsHijackImmune": "Dieses Fahrzeug kann nicht entführt werden!",
+		"Fail": "Sie konnten das Fahrzeug nicht aufbrechen."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Schlüsseldienst",
+		"OptionTitle1": "Ersatz-Schlüsselanhänger kaufen",
+		"OptionTitle1Description": "Einen Ersatzschlüssel für ein Fahrzeug kaufen, das Sie besitzen.",
+		"OptionTitle2": "Schlüsselanhänger-Modul kaufen",
+		"OptionTitle2Description": "Ein Modul kaufen, um einen Schlüsselanhänger aufzurüsten.",
+		"PurchaseUpgrade": "Upgrade für diesen Anhänger kaufen",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Schlüssel verwalten für",
+		"option1": "Schlüssel an nächsten Spieler geben",
+		"option1Description": "Eine Kopie des Schlüssels geben.",
+		"option2": "Schlüssel entfernen",
+		"option2Description": "Schlüssel vom Schlüsselbund entfernen.",
+		"option3": "Schlüsselanhänger verwenden",
+		"option3Description": "Schlüsselanhänger des Fahrzeugs öffnen.",
+		"NoPlayers": "Niemand in der Nähe.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Schlüsseldienst",
+		"Title1": "Schlüsselbund mit Bargeld kaufen",
+		"Title2": "Schlüsselbund mit Karte kaufen",
+		"OptionTitle1": "Mit Bargeld bezahlen",
+		"OptionTitle2": "Mit Karte bezahlen",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Fahrzeug nicht in Reichweite.",
+		"NotResponsive": "Fahrzeug reagiert nicht.",
+		"LowFuel": "Fahrzeug hat keinen Kraftstoff mehr.",
+		"EngineStart": "Sie müssen es selbst machen.",
+		"NoAvailableSpots": "Keine verfügbaren Plätze.",
+		"ParkingBlipText": "Fahrzeug parken.",
+		"VehicleOccupied": "Fahrzeug ist besetzt und kann diese Aktion aus Sicherheitsgründen nicht durchführen."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Fahrzeug kurzschließen",
+		"MaxAttempts": "Sie haben alle Kurzschluss-Versuche an diesem Fahrzeug aufgebraucht.",
+		"RegisterKeyBind": "Fahrzeug kurzschließen",
+		"defualtkeybind": "e",
+		"Failed": "Konnte das Fahrzeug nicht kurzschließen.",
+		"ToSoon": "Sie versuchen dies zu schnell."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Motor ausschalten",
+		"StartEngine": "Motor starten",
+		"UnLockVehicle": "Fahrzeug entsperren",
+		"LockVehicle": "Fahrzeug sperren",
+		"ToggleRoof": "Dach umschalten",
+		"ForceUnlock": "Fahrzeug gewaltsam öffnen",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Fahrzeugschlüssel verwalten",
+		"subtitle": "Schlüssel für Kennzeichen",
+		"Description": "Schlüssel geben oder entfernen.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Jemand wurde beim Kurzschließen eines Fahrzeugs mit Kennzeichen gesehen:",
+		"LockpickAlert": "Jemand wurde beim Aufbrechen eines Fahrzeugs mit Kennzeichen gesehen:",
+		"HijackingAlert": "Jemand wurde beim Entführen eines Fahrzeugs mit Waffe mit Kennzeichen gesehen:"
+	},
+	"Locking": {
+		"Locked": "Sie haben das Fahrzeug gesperrt.",
+		"Unlocked": "Sie haben das Fahrzeug entsperrt.",
+		"MissingKeys": "Sie haben keine Schlüssel für dieses Fahrzeug."
+	},
+	"KeyModifications": {
+		"AddKey": "Sie haben den Schlüssel erhalten.",
+		"RemoveKey": "Sie haben den Schlüssel entfernt.",
+		"GiveKey": "Schlüssel geben",
+		"TakeKey": "Schlüssel nehmen"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Ersatzschlüssel gekauft.",
+		"Description": "Für Kennzeichennummer #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Sie haben das bereits.",
+		"InvalidOption": "Ungültige Option."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Ein Fahrzeugschlüsselbund für Sie zum Verwalten!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Schlüssel gegeben.",
+		"RecivedKey": "Schlüssel erhalten.",
+		"NotNearBy": "Niemand in der Nähe."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Autopilot aktiviert",
+		"Started": "Autopilot aktiviert.",
+		"NoTarget": "Sie müssen ein Ziel im GPS markieren.",
+		"AutoPilotDisabled": "Autopilot abgebrochen.",
+		"NotInVehicle": "Sie müssen auf dem Fahrersitz sein, um den Autopilot zu aktivieren.",
+		"AutoPilotOverrideOverdrive": "Übertreibung aktiviert",
+		"AutoPilotOverrideDeadly": "Warnung: Alle Sicherheitssysteme deaktiviert.",
+		"AutoPilotOverrideDisabled": "Überschreibung deaktiviert"
+	},
+	"KeyItemMetaData": {
+		"title": "Fahrzeugschlüssel für",
+		"subtitle": "Kennzeichen #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Fahrzeug ist unterwegs mit Kennzeichen#",
+		"ParkingSelf": "Fahrzeug ist auf dem Weg."
+	},
+	"ExplosiveFobOption": "Sie haben den Sprengstoff bereits verwendet.",
+	"Accounts": {
+		"ToBrokeToBuy": "Sie sind zu pleite, um das zu kaufen.",
+		"KeyFobModulePurchased": "Sie haben ein Schlüsselanhänger-Modul gekauft.",
+		"KeyFobPurchased": "Sie haben einen Schlüsselanhänger gekauft.",
+		"KeyRingPurchased": "Sie haben einen Schlüsselbund gekauft."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Neues Zündsystem installieren."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Motor umschalten",
+		"On": "Motor gestartet.",
+		"Off": "Motor ausgeschaltet."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Sie müssen in einem Auto sein, um das zu installieren.",
+		"MustBeOwner": "Sie müssen der Fahrzeugbesitzer sein, um das zu installieren.",
+		"InstallSuccess": "Sie haben das neue Schloss erfolgreich installiert.",
+		"InstallFail": "Konnte das neue Schloss nicht installieren."
+	},
+	"ProximityLocks": {
+		"Enabled": "Näherungsschlösser aktiviert.",
+		"Disabled": "Näherungsschlösser deaktiviert."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Benötigt Kopplung."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Fahrzeug gewaltsam öffnen..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Fahrzeugschloss umschalten"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Fahrzeug kurzschließen"
+	},
+	"NoAccount": {
+		"NoAccount": "Sie haben kein Konto."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Kann nicht kaufen."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Kann keine Schlüssel gewähren — kein Fahrzeug in der Nähe.",
+		"KeyGranted": "Sie haben einen Schlüssel erhalten!",
+		"NoPlayerWithID": "Kein Spieler mit dieser ID gefunden."
+	},
+	"FallbackText": {
+		"UnknownModel": "Unbekanntes Modell."
+	}
+}

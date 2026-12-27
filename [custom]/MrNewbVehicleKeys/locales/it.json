@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Parla con il fabbro",
+		"Title": "Fabbro",
+		"OptionTitle1": "Acquista telecomando di ricambio",
+		"OptionTitle1Description": "Acquista una chiave di ricambio per un veicolo che possiedi.",
+		"OptionTitle2": "Acquista modulo telecomando",
+		"OptionTitle2Description": "Acquista un modulo per aggiornare un telecomando.",
+		"OptionTitle3": "Acquista un portachiavi",
+		"OptionTitle3Description": "Acquista un portachiavi per conservare più chiavi.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Metodo di acquisto",
+		"cash": "Paga in contanti",
+		"bank": "Paga con carta",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Aggiungi chiavi al portachiavi",
+		"Description": "Aggiungi chiavi al portachiavi.",
+		"submenutitle": "Aggiungi chiave al portachiavi con targa#",
+		"submenudescription": "Questo attaccherà il telecomando al portachiavi.",
+		"notfoundtitle": "Nessuna chiave disponibile",
+		"notfounddescription": "Nessuna chiave disponibile nell'inventario da attaccare.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Unisci tutte le chiavi nel portachiavi",
+		"MergeAllKeysDescription": "Unisci tutte le chiavi dall'inventario nel portachiavi."
+	},
+	"LockPick": {
+		"InsideVehicle": "Non puoi scassinare dall'interno del veicolo.",
+		"ToFarFromVehicle": "Sei troppo lontano dal veicolo.",
+		"YouAlreadyHaveKeys": "Hai già le chiavi per questo veicolo!",
+		"VehicleAlreadyUnlocked": "Questo veicolo è già sbloccato.",
+		"Success": "Hai scassinato il veicolo con successo.",
+		"VehicleIsHijackImmune": "Questo veicolo non può essere dirottato!",
+		"Fail": "Non sei riuscito a scassinare il veicolo."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Fabbro",
+		"OptionTitle1": "Acquista telecomando di ricambio",
+		"OptionTitle1Description": "Acquista una chiave di ricambio per un veicolo che possiedi.",
+		"OptionTitle2": "Acquista modulo telecomando",
+		"OptionTitle2Description": "Acquista un modulo per aggiornare un telecomando.",
+		"PurchaseUpgrade": "Acquista aggiornamento per questo telecomando",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Gestisci chiavi per",
+		"option1": "Dai chiavi al giocatore più vicino",
+		"option1Description": "Dai una copia della chiave.",
+		"option2": "Rimuovi chiave",
+		"option2Description": "Rimuovi chiavi dal portachiavi.",
+		"option3": "Usa telecomando",
+		"option3Description": "Apri il telecomando del veicolo.",
+		"NoPlayers": "Nessuno nelle vicinanze.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Fabbro",
+		"Title1": "Acquista portachiavi in contanti",
+		"Title2": "Acquista portachiavi con carta",
+		"OptionTitle1": "Paga in contanti",
+		"OptionTitle2": "Paga con carta",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Veicolo fuori portata.",
+		"NotResponsive": "Veicolo non responsivo.",
+		"LowFuel": "Il veicolo è rimasto senza carburante.",
+		"EngineStart": "Devi farlo da solo.",
+		"NoAvailableSpots": "Nessun posto disponibile.",
+		"ParkingBlipText": "Parcheggio veicolo.",
+		"VehicleOccupied": "Il veicolo è occupato e non può eseguire questa azione per motivi di sicurezza."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Metti in moto il veicolo",
+		"MaxAttempts": "Hai usato tutti i tentativi di messa in moto su questo veicolo.",
+		"RegisterKeyBind": "Metti in moto il veicolo",
+		"defualtkeybind": "e",
+		"Failed": "Fallito nel mettere in moto il veicolo.",
+		"ToSoon": "Stai tentando questo troppo velocemente."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Spegni motore",
+		"StartEngine": "Accendi motore",
+		"UnLockVehicle": "Sblocca veicolo",
+		"LockVehicle": "Blocca veicolo",
+		"ToggleRoof": "Attiva/disattiva tetto",
+		"ForceUnlock": "Forza apertura veicolo",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Gestisci chiavi veicolo",
+		"subtitle": "Chiavi per targa",
+		"Description": "Dai o rimuovi chiavi.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Qualcuno è stato visto mettere in moto un veicolo con targa:",
+		"LockpickAlert": "Qualcuno è stato visto scassinare un veicolo con targa:",
+		"HijackingAlert": "Qualcuno è stato visto dirottare un veicolo a mano armata con targa:"
+	},
+	"Locking": {
+		"Locked": "Hai bloccato il veicolo.",
+		"Unlocked": "Hai sbloccato il veicolo.",
+		"MissingKeys": "Non hai le chiavi per questo veicolo."
+	},
+	"KeyModifications": {
+		"AddKey": "Hai ricevuto la chiave.",
+		"RemoveKey": "Hai rimosso la chiave.",
+		"GiveKey": "Dai chiave",
+		"TakeKey": "Prendi chiave"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Chiave di ricambio acquistata.",
+		"Description": "Per numero targa #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Hai già questo.",
+		"InvalidOption": "Opzione non valida."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Un portachiavi per veicoli da gestire!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Chiave data.",
+		"RecivedKey": "Chiave ricevuta.",
+		"NotNearBy": "Nessuno nelle vicinanze."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Pilota automatico attivato",
+		"Started": "Pilota automatico attivato.",
+		"NoTarget": "Devi segnare una destinazione sul GPS.",
+		"AutoPilotDisabled": "Pilota automatico annullato.",
+		"NotInVehicle": "Devi essere nel sedile del conducente per attivare il pilota automatico.",
+		"AutoPilotOverrideOverdrive": "Overdrive attivato",
+		"AutoPilotOverrideDeadly": "Avviso: Tutti i sistemi di sicurezza disattivati.",
+		"AutoPilotOverrideDisabled": "Override disattivato"
+	},
+	"KeyItemMetaData": {
+		"title": "Chiavi veicolo per",
+		"subtitle": "Targa #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Il veicolo è in arrivo con targa#",
+		"ParkingSelf": "Il veicolo è in arrivo."
+	},
+	"ExplosiveFobOption": "Hai già usato l'esplosivo.",
+	"Accounts": {
+		"ToBrokeToBuy": "Sei troppo povero per comprare questo.",
+		"KeyFobModulePurchased": "Hai acquistato un modulo telecomando.",
+		"KeyFobPurchased": "Hai acquistato un telecomando.",
+		"KeyRingPurchased": "Hai acquistato un portachiavi."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Installazione nuovo sistema di accensione."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Attiva/disattiva motore",
+		"On": "Motore avviato.",
+		"Off": "Motore spento."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Devi essere dentro una macchina per installare questo.",
+		"MustBeOwner": "Devi essere il proprietario del veicolo per installare questo.",
+		"InstallSuccess": "Hai installato con successo la nuova serratura.",
+		"InstallFail": "Fallito nell'installare la nuova serratura."
+	},
+	"ProximityLocks": {
+		"Enabled": "Serrature di prossimità attivate.",
+		"Disabled": "Serrature di prossimità disattivate."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Necessita associazione."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Forzatura apertura veicolo..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Attiva/disattiva serratura veicolo"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Metti in moto veicolo"
+	},
+	"NoAccount": {
+		"NoAccount": "Non hai un account."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Impossibile acquistare."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Impossibile concedere chiavi — nessun veicolo nelle vicinanze.",
+		"KeyGranted": "Ti è stata data una chiave!",
+		"NoPlayerWithID": "Nessun giocatore trovato con quell'ID."
+	},
+	"FallbackText": {
+		"UnknownModel": "Modello sconosciuto."
+	}
+}

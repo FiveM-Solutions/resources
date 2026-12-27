@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Razgovarajte s bravarjem",
+		"Title": "Bravar",
+		"OptionTitle1": "Kupite zamjenski ključ",
+		"OptionTitle1Description": "Kupite zamjenski ključ za vozilo koje posjedujete.",
+		"OptionTitle2": "Kupite modul ključa",
+		"OptionTitle2Description": "Kupite modul za nadogradnju ključa.",
+		"OptionTitle3": "Kupite privjesak za ključeve",
+		"OptionTitle3Description": "Kupite privjesak za ključeve za pohranu više ključeva.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Način kupnje",
+		"cash": "Platite gotovinom",
+		"bank": "Platite karticom",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "kn"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Dodajte ključeve na privjesak",
+		"Description": "Dodajte ključeve na privjesak za ključeve.",
+		"submenutitle": "Dodajte ključ na privjesak s tablicom#",
+		"submenudescription": "Ovo će priložiti ključ na privjesak za ključeve.",
+		"notfoundtitle": "Nema dostupnih ključeva",
+		"notfounddescription": "Nema dostupnih ključeva u inventaru za prilaganje.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Spojite sve ključeve u privjesak",
+		"MergeAllKeysDescription": "Spojite sve ključeve iz inventara u privjesak za ključeve."
+	},
+	"LockPick": {
+		"InsideVehicle": "Ne možete otključavati iznutra vozila.",
+		"ToFarFromVehicle": "Predaleko ste od vozila.",
+		"YouAlreadyHaveKeys": "Već imate ključeve ovog vozila!",
+		"VehicleAlreadyUnlocked": "Ovo vozilo je već otključano.",
+		"Success": "Uspješno ste otključali vozilo.",
+		"VehicleIsHijackImmune": "Ovo vozilo se ne može oteti!",
+		"Fail": "Neuspješno otključavanje vozila."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Bravar",
+		"OptionTitle1": "Kupite zamjenski ključ",
+		"OptionTitle1Description": "Kupite zamjenski ključ za vozilo koje posjedujete.",
+		"OptionTitle2": "Kupite modul ključa",
+		"OptionTitle2Description": "Kupite modul za nadogradnju ključa.",
+		"PurchaseUpgrade": "Kupite nadogradnju za ovaj ključ",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Upravljajte ključevima za",
+		"option1": "Dajte ključeve najbližem igraču",
+		"option1Description": "Dajte kopiju ključa.",
+		"option2": "Uklonite ključ",
+		"option2Description": "Uklonite ključeve s privjeska za ključeve.",
+		"option3": "Koristite ključ",
+		"option3Description": "Otvorite ključ vozila.",
+		"NoPlayers": "Nitko u blizini.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Bravar",
+		"Title1": "Kupite privjesak za ključeve gotovinom",
+		"Title2": "Kupite privjesak za ključeve karticom",
+		"OptionTitle1": "Platite gotovinom",
+		"OptionTitle2": "Platite karticom",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "kn"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Vozilo nije u dometu.",
+		"NotResponsive": "Vozilo ne reagira.",
+		"LowFuel": "Vozilu je ostalo bez goriva.",
+		"EngineStart": "Morate to učiniti sami.",
+		"NoAvailableSpots": "Nema dostupnih mjesta.",
+		"ParkingBlipText": "Parkiranje vozila.",
+		"VehicleOccupied": "Vozilo je zauzeto i ne može izvršiti ovu radnju iz sigurnosnih razloga."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Prekratite vozilo",
+		"MaxAttempts": "Iskoristili ste sve pokušaje prekratke na ovom vozilu.",
+		"RegisterKeyBind": "Prekratite vozilo",
+		"defualtkeybind": "e",
+		"Failed": "Neuspješno prekraćenje vozila.",
+		"ToSoon": "Previše brzo to pokušavate."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Ugasite motor",
+		"StartEngine": "Upalite motor",
+		"UnLockVehicle": "Otključajte vozilo",
+		"LockVehicle": "Zaključajte vozilo",
+		"ToggleRoof": "Prebacite krov",
+		"ForceUnlock": "Prisilno otvorite vozilo",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Upravljajte ključevima vozila",
+		"subtitle": "Ključevi za tablicu",
+		"Description": "Dajte ili uklonite ključeve.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Netko je viđen kako prekraćuje vozilo s tablicom:",
+		"LockpickAlert": "Netko je viđen kako otključava vozilo s tablicom:",
+		"HijackingAlert": "Netko je viđen kako otima vozilo pod prijetnjom oružja s tablicom:"
+	},
+	"Locking": {
+		"Locked": "Zaključali ste vozilo.",
+		"Unlocked": "Otključali ste vozilo.",
+		"MissingKeys": "Nemate ključeve ovog vozila."
+	},
+	"KeyModifications": {
+		"AddKey": "Primili ste ključ.",
+		"RemoveKey": "Uklonili ste ključ.",
+		"GiveKey": "Dajte ključ",
+		"TakeKey": "Uzmite ključ"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Rezervni ključ kupljen.",
+		"Description": "Za broj tablice #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Već to imate.",
+		"InvalidOption": "Nevažeća opcija."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Privjesak za ključeve vozila za vas da upravljate!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Ključ dan.",
+		"RecivedKey": "Ključ primljen.",
+		"NotNearBy": "Nitko u blizini."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Autopilot uključen",
+		"Started": "Autopilot uključen.",
+		"NoTarget": "Morate označiti odredište na GPS-u.",
+		"AutoPilotDisabled": "Autopilot otkazan.",
+		"NotInVehicle": "Morate biti na vozačevom sjedalu da uključite autopilot.",
+		"AutoPilotOverrideOverdrive": "Overdrive uključen",
+		"AutoPilotOverrideDeadly": "Upozorenje: Svi sigurnosni sustavi onemogućeni.",
+		"AutoPilotOverrideDisabled": "Override onemogućen"
+	},
+	"KeyItemMetaData": {
+		"title": "Ključevi vozila za",
+		"subtitle": "Tablica #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Vozilo je na putu s tablicom#",
+		"ParkingSelf": "Vozilo je na putu."
+	},
+	"ExplosiveFobOption": "Već ste upotrijebili eksploziv.",
+	"Accounts": {
+		"ToBrokeToBuy": "Previše ste siromašni da kupite ovo.",
+		"KeyFobModulePurchased": "Kupili ste modul ključa.",
+		"KeyFobPurchased": "Kupili ste ključ.",
+		"KeyRingPurchased": "Kupili ste privjesak za ključeve."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Instaliranje novog sustava paljenja."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Prebacite motor",
+		"On": "Motor upaljen.",
+		"Off": "Motor ugašen."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Morate biti u automobilu da instalirate ovo.",
+		"MustBeOwner": "Morate biti vlasnik vozila da instalirate ovo.",
+		"InstallSuccess": "Uspješno ste instalirali novu bravu.",
+		"InstallFail": "Neuspješno instaliranje nove brave."
+	},
+	"ProximityLocks": {
+		"Enabled": "Brave blizine uključene.",
+		"Disabled": "Brave blizine isključene."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Potrebno uparivanje."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Prisilno otvaranje vozila..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Prebacite bravu vozila"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Prekratite vozilo"
+	},
+	"NoAccount": {
+		"NoAccount": "Nemate račun."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Ne možete kupiti."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Nije moguće dodijeliti ključeve — nema vozila u blizini.",
+		"KeyGranted": "Dan vam je ključ!",
+		"NoPlayerWithID": "Nijedan igrač s tim ID-om nije pronađen."
+	},
+	"FallbackText": {
+		"UnknownModel": "Nepoznati model."
+	}
+}

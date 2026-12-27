@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Μιλήστε με τον κλειδαρά",
+		"Title": "Κλειδαράς",
+		"OptionTitle1": "Αγοράστε αντικατάσταση τηλεχειριστηρίου",
+		"OptionTitle1Description": "Αγοράστε ένα αντικαταστημένο κλειδί για όχημα που κατέχετε.",
+		"OptionTitle2": "Αγοράστε μονάδα τηλεχειριστηρίου",
+		"OptionTitle2Description": "Αγοράστε μια μονάδα για αναβάθμιση τηλεχειριστηρίου.",
+		"OptionTitle3": "Αγοράστε κρίκο κλειδιών",
+		"OptionTitle3Description": "Αγοράστε έναν κρίκο κλειδιών για αποθήκευση πολλαπλών κλειδιών.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Μέθοδος πληρωμής",
+		"cash": "Πληρώστε με μετρητά",
+		"bank": "Πληρώστε με κάρτα",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Προσθήκη κλειδιών στον κρίκο κλειδιών",
+		"Description": "Προσθέστε κλειδιά στον κρίκο κλειδιών.",
+		"submenutitle": "Προσθήκη κλειδιού στον κρίκο κλειδιών με αριθμό πινακίδας#",
+		"submenudescription": "Αυτό θα συνδέσει το τηλεχειριστήριο στον κρίκο κλειδιών.",
+		"notfoundtitle": "Δεν υπάρχουν διαθέσιμα κλειδιά",
+		"notfounddescription": "Δεν υπάρχουν κλειδιά διαθέσιμα στο απογραφικό για σύνδεση.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Συγχώνευση όλων των κλειδιών στον κρίκο κλειδιών",
+		"MergeAllKeysDescription": "Συγχώνευση όλων των κλειδιών από το απογραφικό στον κρίκο κλειδιών."
+	},
+	"LockPick": {
+		"InsideVehicle": "Δεν μπορείτε να ανοίξετε κλειδαριά από μέσα στο όχημα.",
+		"ToFarFromVehicle": "Είστε πολύ μακριά από το όχημα.",
+		"YouAlreadyHaveKeys": "Έχετε ήδη κλειδιά για αυτό το όχημα!",
+		"VehicleAlreadyUnlocked": "Αυτό το όχημα είναι ήδη ξεκλείδωτο.",
+		"Success": "Ανοίξατε επιτυχώς την κλειδαριά του οχήματος.",
+		"VehicleIsHijackImmune": "Αυτό το όχημα δεν μπορεί να αεροπειρατευθεί!",
+		"Fail": "Αποτύχατε να ανοίξετε την κλειδαριά του οχήματος."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Κλειδαράς",
+		"OptionTitle1": "Αγοράστε αντικατάσταση τηλεχειριστηρίου",
+		"OptionTitle1Description": "Αγοράστε ένα αντικαταστημένο κλειδί για όχημα που κατέχετε.",
+		"OptionTitle2": "Αγοράστε μονάδα τηλεχειριστηρίου",
+		"OptionTitle2Description": "Αγοράστε μια μονάδα για αναβάθμιση τηλεχειριστηρίου.",
+		"PurchaseUpgrade": "Αγοράστε αναβάθμιση για αυτό το τηλεχειριστήριο",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Διαχείριση κλειδιών για",
+		"option1": "Δώστε κλειδιά στον πλησιέστερο παίκτη",
+		"option1Description": "Δώστε ένα αντίγραφο του κλειδιού.",
+		"option2": "Αφαίρεση κλειδιού",
+		"option2Description": "Αφαίρεση κλειδιών από τον κρίκο κλειδιών.",
+		"option3": "Χρήση τηλεχειριστηρίου",
+		"option3Description": "Άνοιγμα τηλεχειριστηρίου οχήματος.",
+		"NoPlayers": "Κανένας κοντά.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Κλειδαράς",
+		"Title1": "Αγοράστε κρίκο κλειδιών με μετρητά",
+		"Title2": "Αγοράστε κρίκο κλειδιών με κάρτα",
+		"OptionTitle1": "Πληρώστε με μετρητά",
+		"OptionTitle2": "Πληρώστε με κάρτα",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Το όχημα δεν είναι στο εύρος.",
+		"NotResponsive": "Το όχημα δεν ανταποκρίνεται.",
+		"LowFuel": "Το όχημα έμεινε από καύσιμα.",
+		"EngineStart": "Πρέπει να το κάνετε μόνοι σας.",
+		"NoAvailableSpots": "Δεν υπάρχουν διαθέσιμες θέσεις.",
+		"ParkingBlipText": "Παρκάρισμα οχήματος.",
+		"VehicleOccupied": "Το όχημα είναι κατειλημμένο και δεν μπορεί να εκτελέσει αυτή την ενέργεια για λόγους ασφαλείας."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Βραχυκύκλωμα οχήματος",
+		"MaxAttempts": "Έχετε χρησιμοποιήσει όλες τις προσπάθειες βραχυκυκλώματος σε αυτό το όχημα.",
+		"RegisterKeyBind": "Βραχυκύκλωμα οχήματος",
+		"defualtkeybind": "e",
+		"Failed": "Αποτυχία βραχυκυκλώματος του οχήματος.",
+		"ToSoon": "Προσπαθείτε αυτό πολύ γρήγορα."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Σβήστε τη μηχανή",
+		"StartEngine": "Εκκινήστε τη μηχανή",
+		"UnLockVehicle": "Ξεκλειδώστε το όχημα",
+		"LockVehicle": "Κλειδώστε το όχημα",
+		"ToggleRoof": "Εναλλαγή οροφής",
+		"ForceUnlock": "Αναγκαστικό άνοιγμα οχήματος",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Διαχείριση κλειδιών οχήματος",
+		"subtitle": "Κλειδιά για πινακίδα",
+		"Description": "Δώστε ή αφαιρέστε κλειδιά.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Κάποιος είδε να κάνει βραχυκύκλωμα σε όχημα με πινακίδα:",
+		"LockpickAlert": "Κάποιος είδε να ανοίγει κλειδαριά οχήματος με πινακίδα:",
+		"HijackingAlert": "Κάποιος είδε να αεροπειρατεύει όχημα με όπλο με πινακίδα:"
+	},
+	"Locking": {
+		"Locked": "Κλειδώσατε το όχημα.",
+		"Unlocked": "Ξεκλειδώσατε το όχημα.",
+		"MissingKeys": "Δεν έχετε κλειδιά για αυτό το όχημα."
+	},
+	"KeyModifications": {
+		"AddKey": "Λάβατε το κλειδί.",
+		"RemoveKey": "Αφαιρέσατε το κλειδί.",
+		"GiveKey": "Δώστε κλειδί",
+		"TakeKey": "Πάρτε κλειδί"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Εφεδρικό κλειδί αγοράστηκε.",
+		"Description": "Για αριθμό πινακίδας #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Το έχετε ήδη αυτό.",
+		"InvalidOption": "Μη έγκυρη επιλογή."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Ένας κρίκος κλειδιών οχήματος για εσάς να διαχειριστείτε!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Κλειδί δόθηκε.",
+		"RecivedKey": "Κλειδί ελήφθη.",
+		"NotNearBy": "Κανένας κοντά."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Αυτόματος πιλότος ενεργοποιήθηκε",
+		"Started": "Αυτόματος πιλότος ενεργοποιήθηκε.",
+		"NoTarget": "Πρέπει να σημειώσετε έναν προορισμό στο GPS.",
+		"AutoPilotDisabled": "Αυτόματος πιλότος ακυρώθηκε.",
+		"NotInVehicle": "Πρέπει να είστε στη θέση του οδηγού για να ενεργοποιήσετε τον αυτόματο πιλότο.",
+		"AutoPilotOverrideOverdrive": "Υπερκίνηση ενεργοποιήθηκε",
+		"AutoPilotOverrideDeadly": "Προειδοποίηση: Όλα τα συστήματα ασφαλείας απενεργοποιήθηκαν.",
+		"AutoPilotOverrideDisabled": "Παράκαμψη απενεργοποιήθηκε"
+	},
+	"KeyItemMetaData": {
+		"title": "Κλειδιά οχήματος για",
+		"subtitle": "Πινακίδα #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Το όχημα έρχεται με πινακίδα#",
+		"ParkingSelf": "Το όχημα έρχεται."
+	},
+	"ExplosiveFobOption": "Έχετε ήδη χρησιμοποιήσει το εκρηκτικό.",
+	"Accounts": {
+		"ToBrokeToBuy": "Είστε πολύ φτωχός για να αγοράσετε αυτό.",
+		"KeyFobModulePurchased": "Αγοράσατε μια μονάδα τηλεχειριστηρίου.",
+		"KeyFobPurchased": "Αγοράσατε ένα τηλεχειριστήριο.",
+		"KeyRingPurchased": "Αγοράσατε έναν κρίκο κλειδιών."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Εγκατάσταση νέου συστήματος ανάφλεξης."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Εναλλαγή μηχανής",
+		"On": "Η μηχανή εκκινήθηκε.",
+		"Off": "Η μηχανή έσβησε."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Πρέπει να είστε μέσα σε αυτοκίνητο για να εγκαταστήσετε αυτό.",
+		"MustBeOwner": "Πρέπει να είστε ο ιδιοκτήτης του οχήματος για να εγκαταστήσετε αυτό.",
+		"InstallSuccess": "Εγκαταστήσατε επιτυχώς τη νέα κλειδαριά.",
+		"InstallFail": "Αποτυχία εγκατάστασης της νέας κλειδαριάς."
+	},
+	"ProximityLocks": {
+		"Enabled": "Κλειδαριές εγγύτητας ενεργοποιήθηκαν.",
+		"Disabled": "Κλειδαριές εγγύτητας απενεργοποιήθηκαν."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Χρειάζεται ζεύξη."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Αναγκαστικό άνοιγμα οχήματος..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Εναλλαγή κλειδαριάς οχήματος"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Βραχυκύκλωμα οχήματος"
+	},
+	"NoAccount": {
+		"NoAccount": "Δεν έχετε λογαριασμό."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Δεν μπορείτε να αγοράσετε."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Αδυναμία παροχής κλειδιών — κανένα όχημα κοντά.",
+		"KeyGranted": "Σας δόθηκε ένα κλειδί!",
+		"NoPlayerWithID": "Δεν βρέθηκε παίκτης με αυτό το ID."
+	},
+	"FallbackText": {
+		"UnknownModel": "Άγνωστο μοντέλο."
+	}
+}

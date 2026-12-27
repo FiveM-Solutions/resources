@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Snakk med låsesmed",
+		"Title": "Låsesmed",
+		"OptionTitle1": "Kjøp erstatnings nøkkelring",
+		"OptionTitle1Description": "Kjøp en erstatningsnøkkel for et kjøretøy du eier.",
+		"OptionTitle2": "Kjøp nøkkelring modul",
+		"OptionTitle2Description": "Kjøp en modul for å oppgradere en nøkkelring.",
+		"OptionTitle3": "Kjøp nøkkelknippet",
+		"OptionTitle3Description": "Kjøp et nøkkelknippe for å lagre flere nøkler.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Kjøpsmetode",
+		"cash": "Betal kontant",
+		"bank": "Betal med kort",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "kr"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Legg til nøkler i nøkkelknippe",
+		"Description": "Legg til nøkler til nøkkelknippe.",
+		"submenutitle": "Legg til nøkkel til nøkkelknippe med skiltnummer#",
+		"submenudescription": "Dette vil feste nøkkelringen til nøkkelknippe.",
+		"notfoundtitle": "Ingen nøkler tilgjengelig",
+		"notfounddescription": "Ingen nøkler tilgjengelig i inventar å feste.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Slå sammen alle nøkler i nøkkelknippe",
+		"MergeAllKeysDescription": "Slå sammen alle nøkler fra inventar til nøkkelknippe."
+	},
+	"LockPick": {
+		"InsideVehicle": "Du kan ikke dirke ute fra kjøretøyet.",
+		"ToFarFromVehicle": "Du er for langt fra kjøretøyet.",
+		"YouAlreadyHaveKeys": "Du har allerede nøkler til dette kjøretøyet!",
+		"VehicleAlreadyUnlocked": "Dette kjøretøyet er allerede låst opp.",
+		"Success": "Du har vellykket brutt deg inn i kjøretøyet.",
+		"VehicleIsHijackImmune": "Dette kjøretøyet kan ikke kapres!",
+		"Fail": "Du kunne ikke bryte deg inn i kjøretøyet."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Låsesmed",
+		"OptionTitle1": "Kjøp erstatnings nøkkelring",
+		"OptionTitle1Description": "Kjøp en erstatningsnøkkel for et kjøretøy du eier.",
+		"OptionTitle2": "Kjøp nøkkelring modul",
+		"OptionTitle2Description": "Kjøp en modul for å oppgradere en nøkkelring.",
+		"PurchaseUpgrade": "Kjøp oppgradering for denne fjernkontrollen",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Behandle nøkler for",
+		"option1": "Gi nøkler til nærmeste spiller",
+		"option1Description": "Gi en kopi av nøkkelen.",
+		"option2": "Fjern nøkkel",
+		"option2Description": "Fjern nøkler fra nøkkelknippe.",
+		"option3": "Bruk nøkkelring",
+		"option3Description": "Åpne kjøretøy nøkkelring.",
+		"NoPlayers": "Ingen i nærheten.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Låsesmed",
+		"Title1": "Kjøp nøkkelknippe med kontanter",
+		"Title2": "Kjøp nøkkelknippe med kort",
+		"OptionTitle1": "Betal kontant",
+		"OptionTitle2": "Betal med kort",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "kr"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Kjøretøy ikke innenfor rekkevidde.",
+		"NotResponsive": "Kjøretøyet svarer ikke.",
+		"LowFuel": "Kjøretøyet har ikke drivstoff igjen.",
+		"EngineStart": "Du må gjøre det selv.",
+		"NoAvailableSpots": "Ingen tilgjengelige plasser.",
+		"ParkingBlipText": "Parker kjøretøy.",
+		"VehicleOccupied": "Kjøretøy er opptatt og kan ikke utføre denne handlingen av sikkerhetsgrunner."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Kortslutt kjøretøy",
+		"MaxAttempts": "Du har brukt alle kortslutningsforsøk på dette kjøretøyet.",
+		"RegisterKeyBind": "Kortslutt kjøretøy",
+		"defualtkeybind": "e",
+		"Failed": "Kunne ikke kortslutte kjøretøyet.",
+		"ToSoon": "Du prøver dette for tidlig."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Slå av motor",
+		"StartEngine": "Start motor",
+		"UnLockVehicle": "Lås opp kjøretøy",
+		"LockVehicle": "Lås kjøretøy",
+		"ToggleRoof": "Veksle tak",
+		"ForceUnlock": "Tving opp kjøretøy",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Behandle kjøretøynøkler",
+		"subtitle": "Nøkler for skiltnummer",
+		"Description": "Gi eller fjern nøkler.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Noen ble sett å kortslutte et kjøretøy med skiltnummer:",
+		"LockpickAlert": "Noen ble sett å bryte seg inn i et kjøretøy med skiltnummer:",
+		"HijackingAlert": "Noen ble sett å kape et kjøretøy under våpentrussel med skiltnummer:"
+	},
+	"Locking": {
+		"Locked": "Du har låst kjøretøyet.",
+		"Unlocked": "Du har låst opp kjøretøyet.",
+		"MissingKeys": "Du har ikke nøkler til dette kjøretøyet."
+	},
+	"KeyModifications": {
+		"AddKey": "Du har mottatt nøkkelen.",
+		"RemoveKey": "Du har fjernet nøkkelen.",
+		"GiveKey": "Gi nøkkel",
+		"TakeKey": "Ta nøkkel"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Reservenøkkel kjøpt.",
+		"Description": "For skiltnummer #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Du har allerede dette.",
+		"InvalidOption": "Ugyldig valg."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Et kjøretøynøkkelknippe for deg å håndtere!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Nøkkel gitt.",
+		"RecivedKey": "Nøkkel mottatt.",
+		"NotNearBy": "Ingen i nærheten."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Autopilot aktivert",
+		"Started": "Autopilot aktivert.",
+		"NoTarget": "Du må merke en destinasjon på GPS-en.",
+		"AutoPilotDisabled": "Autopilot kansellert.",
+		"NotInVehicle": "Du må være i førsetet for å aktivere autopilot.",
+		"AutoPilotOverrideOverdrive": "Overdriv aktivert",
+		"AutoPilotOverrideDeadly": "Advarsel: Alle sikkerhetssystemer deaktivert.",
+		"AutoPilotOverrideDisabled": "Overstyring deaktivert"
+	},
+	"KeyItemMetaData": {
+		"title": "Kjøretøynøkler for",
+		"subtitle": "Skiltnummer #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Kjøretøy på vei med skiltnummer#",
+		"ParkingSelf": "Kjøretøy på vei."
+	},
+	"ExplosiveFobOption": "Du har allerede brukt sprengstoffet.",
+	"Accounts": {
+		"ToBrokeToBuy": "Du er for fattig til å kjøpe dette.",
+		"KeyFobModulePurchased": "Du har kjøpt en nøkkelring modul.",
+		"KeyFobPurchased": "Du har kjøpt en nøkkelring.",
+		"KeyRingPurchased": "Du har kjøpt et nøkkelknippe."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Installerer nytt tenningssystem."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Veksle motor",
+		"On": "Motor startet.",
+		"Off": "Motor slått av."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Du må være i en bil for å installere dette.",
+		"MustBeOwner": "Du må være kjøretøyeieren for å installere dette.",
+		"InstallSuccess": "Du har vellykket installert den nye låsen.",
+		"InstallFail": "Kunne ikke installere den nye låsen."
+	},
+	"ProximityLocks": {
+		"Enabled": "Nærhetslåser aktivert.",
+		"Disabled": "Nærhetslåser deaktivert."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Trenger paring."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Tvinger opp kjøretøy..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Veksle kjøretøylås"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Kortslutt kjøretøy"
+	},
+	"NoAccount": {
+		"NoAccount": "Du har ingen konto."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Kan ikke kjøpe."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Kan ikke tildele nøkler — ingen kjøretøy i nærheten.",
+		"KeyGranted": "Du har fått en nøkkel!",
+		"NoPlayerWithID": "Ingen spiller funnet med den ID-en."
+	},
+	"FallbackText": {
+		"UnknownModel": "Ukjent modell."
+	}
+}

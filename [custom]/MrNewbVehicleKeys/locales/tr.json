@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Çilingir ile konuş",
+		"Title": "Çilingir",
+		"OptionTitle1": "Yedek Anahtar Satın Al",
+		"OptionTitle1Description": "Sahip olduğunuz bir araç için yedek anahtar satın alın.",
+		"OptionTitle2": "Anahtar Modülü Satın Al",
+		"OptionTitle2Description": "Bir anahtarı geliştirmek için modül satın alın.",
+		"OptionTitle3": "Anahtar Halka Satın Al",
+		"OptionTitle3Description": "Birden fazla anahtarı saklamak için anahtar halkası satın alın.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Satın Alma Yöntemi",
+		"cash": "Nakit Öde",
+		"bank": "Kart ile Öde",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "₺"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Anahtar Halkasına Anahtar Ekle",
+		"Description": "Anahtar halkasına anahtar ekle.",
+		"submenutitle": "Anahtar Halkasına Plaka# ile Anahtar Ekle",
+		"submenudescription": "Bu, anahtarı anahtar halkasına ekleyecek.",
+		"notfoundtitle": "Kullanılabilir Anahtar Yok",
+		"notfounddescription": "Envanterda eklenecek kullanılabilir anahtar yok.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Tüm Anahtarları Anahtar Halkasında Birleştir",
+		"MergeAllKeysDescription": "Envanterdeki tüm anahtarları anahtar halkasında birleştir."
+	},
+	"LockPick": {
+		"InsideVehicle": "Araç içinden kilit açamazsınız.",
+		"ToFarFromVehicle": "Araçtan çok uzaksınız.",
+		"YouAlreadyHaveKeys": "Bu aracın anahtarları zaten sizde!",
+		"VehicleAlreadyUnlocked": "Bu araç zaten kilidi açık.",
+		"Success": "Aracın kilidini başarıyla açtınız.",
+		"VehicleIsHijackImmune": "Bu araç kaçırılamaz!",
+		"Fail": "Aracın kilidini açmada başarısız oldunuz."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Çilingir",
+		"OptionTitle1": "Yedek Anahtar Satın Al",
+		"OptionTitle1Description": "Sahip olduğunuz bir araç için yedek anahtar satın alın.",
+		"OptionTitle2": "Anahtar Modülü Satın Al",
+		"OptionTitle2Description": "Bir anahtarı geliştirmek için modül satın alın.",
+		"PurchaseUpgrade": "Bu Anahtar için Geliştirme Satın Al",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Anahtarları Yönet",
+		"option1": "En Yakın Oyuncuya Anahtar Ver",
+		"option1Description": "Anahtarın bir kopyasını ver.",
+		"option2": "Anahtarı Kaldır",
+		"option2Description": "Anahtar halkasından anahtarları kaldır.",
+		"option3": "Anahtar Kullan",
+		"option3Description": "Aracın anahtarını aç.",
+		"NoPlayers": "Yakında kimse yok.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Çilingir",
+		"Title1": "Nakit ile Anahtar Halkası Satın Al",
+		"Title2": "Kart ile Anahtar Halkası Satın Al",
+		"OptionTitle1": "Nakit Öde",
+		"OptionTitle2": "Kart ile Öde",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "₺"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Araç menzil dışında.",
+		"NotResponsive": "Araç yanıt vermiyor.",
+		"LowFuel": "Aracın yakıtı bitti.",
+		"EngineStart": "Bunu kendin yapmalısın.",
+		"NoAvailableSpots": "Kullanılabilir yer yok.",
+		"ParkingBlipText": "Araç park ediliyor.",
+		"VehicleOccupied": "Araç dolu ve güvenlik nedenleriyle bu işlemi gerçekleştiremez."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Aracı Kısa Devre Yap",
+		"MaxAttempts": "Bu araç için tüm kısa devre denemelerinizi kullandınız.",
+		"RegisterKeyBind": "Aracı Kısa Devre Yap",
+		"defualtkeybind": "e",
+		"Failed": "Aracı kısa devre yapmada başarısız oldu.",
+		"ToSoon": "Bunu çok hızlı deniyorsun."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Motoru Kapat",
+		"StartEngine": "Motoru Çalıştır",
+		"UnLockVehicle": "Aracın Kilidini Aç",
+		"LockVehicle": "Aracı Kilitle",
+		"ToggleRoof": "Çatıyı Değiştir",
+		"ForceUnlock": "Aracı Zorla Aç",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Araç Anahtarlarını Yönet",
+		"subtitle": "Plaka için Anahtarlar",
+		"Description": "Anahtar ver veya kaldır.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Birisi şu plaka ile aracı kısa devre yaparken görüldü:",
+		"LockpickAlert": "Birisi şu plaka ile aracın kilidini açarken görüldü:",
+		"HijackingAlert": "Birisi şu plaka ile aracı silah zoruyla kaçırırken görüldü:"
+	},
+	"Locking": {
+		"Locked": "Aracı kilitlediniz.",
+		"Unlocked": "Aracın kilidini açtınız.",
+		"MissingKeys": "Bu aracın anahtarları sizde yok."
+	},
+	"KeyModifications": {
+		"AddKey": "Anahtarı aldınız.",
+		"RemoveKey": "Anahtarı kaldırdınız.",
+		"GiveKey": "Anahtar Ver",
+		"TakeKey": "Anahtar Al"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Yedek anahtar satın alındı.",
+		"Description": "Plaka numarası # için",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Buna zaten sahipsiniz.",
+		"InvalidOption": "Geçersiz seçenek."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Yönetebileceğiniz bir araç anahtar halkası!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Anahtar verildi.",
+		"RecivedKey": "Anahtar alındı.",
+		"NotNearBy": "Yakında kimse yok."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Otopilot Etkin",
+		"Started": "Otopilot Etkin.",
+		"NoTarget": "GPS'de bir hedef işaretlemelisiniz.",
+		"AutoPilotDisabled": "Otopilot İptal Edildi.",
+		"NotInVehicle": "Otopilotu etkinleştirmek için sürücü koltuğunda olmalısınız.",
+		"AutoPilotOverrideOverdrive": "Aşırı Hız Etkin",
+		"AutoPilotOverrideDeadly": "Uyarı: Tüm güvenlik sistemleri devre dışı.",
+		"AutoPilotOverrideDisabled": "Geçersiz Kılma Devre Dışı"
+	},
+	"KeyItemMetaData": {
+		"title": "Araç Anahtarları",
+		"subtitle": "Plaka #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Araç plaka# ile yolda",
+		"ParkingSelf": "Araç yolda."
+	},
+	"ExplosiveFobOption": "Patlayıcıyı zaten kullandınız.",
+	"Accounts": {
+		"ToBrokeToBuy": "Bunu satın almak için çok fakirsiniz.",
+		"KeyFobModulePurchased": "Bir anahtar modülü satın aldınız.",
+		"KeyFobPurchased": "Bir anahtar satın aldınız.",
+		"KeyRingPurchased": "Bir anahtar halkası satın aldınız."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Yeni ateşleme sistemi kuruluyor."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Motor Değiştir",
+		"On": "Motor çalıştırıldı.",
+		"Off": "Motor kapatıldı."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Bunu kurmak için bir arabada olmalısınız.",
+		"MustBeOwner": "Bunu kurmak için araç sahibi olmalısınız.",
+		"InstallSuccess": "Yeni kilidi başarıyla kurdunuz.",
+		"InstallFail": "Yeni kilidi kurmada başarısız oldu."
+	},
+	"ProximityLocks": {
+		"Enabled": "Yakınlık kilitleri etkin.",
+		"Disabled": "Yakınlık kilitleri devre dışı."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Eşleştirme gerekiyor."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Araç zorla açılıyor..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Araç Kilidini Değiştir"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Aracı Kısa Devre Yap"
+	},
+	"NoAccount": {
+		"NoAccount": "Hesabınız yok."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Satın alınamıyor."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Anahtar verilemez — yakında araç yok.",
+		"KeyGranted": "Size bir anahtar verildi!",
+		"NoPlayerWithID": "O ID'ye sahip oyuncu bulunamadı."
+	},
+	"FallbackText": {
+		"UnknownModel": "Bilinmeyen model."
+	}
+}

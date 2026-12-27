@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "与锁匠交谈",
+		"Title": "锁匠",
+		"OptionTitle1": "购买替换钥匙扣",
+		"OptionTitle1Description": "为您拥有的车辆购买替换钥匙。",
+		"OptionTitle2": "购买钥匙扣模块",
+		"OptionTitle2Description": "购买模块来升级钥匙扣。",
+		"OptionTitle3": "购买钥匙圈",
+		"OptionTitle3Description": "购买钥匙圈来存储多把钥匙。",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "购买方式",
+		"cash": "现金支付",
+		"bank": "刷卡支付",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "¥"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "向钥匙圈添加钥匙",
+		"Description": "向钥匙圈添加钥匙。",
+		"submenutitle": "向钥匙圈添加车牌号#的钥匙",
+		"submenudescription": "这将把钥匙扣附加到钥匙圈上。",
+		"notfoundtitle": "没有可用的钥匙",
+		"notfounddescription": "库存中没有可用的钥匙可以附加。",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "将所有钥匙合并到钥匙圈中",
+		"MergeAllKeysDescription": "将库存中的所有钥匙合并到钥匙圈中。"
+	},
+	"LockPick": {
+		"InsideVehicle": "您无法从车内撬锁。",
+		"ToFarFromVehicle": "您离车辆太远了。",
+		"YouAlreadyHaveKeys": "您已经有这辆车的钥匙了！",
+		"VehicleAlreadyUnlocked": "这辆车已经解锁了。",
+		"Success": "您成功撬开了车锁。",
+		"VehicleIsHijackImmune": "这辆车无法被劫持！",
+		"Fail": "您撬锁失败了。"
+	},
+	"LockSmithSubMenu": {
+		"Title": "锁匠",
+		"OptionTitle1": "购买替换钥匙扣",
+		"OptionTitle1Description": "为您拥有的车辆购买替换钥匙。",
+		"OptionTitle2": "购买钥匙扣模块",
+		"OptionTitle2Description": "购买模块来升级钥匙扣。",
+		"PurchaseUpgrade": "为这个钥匙扣购买升级",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "管理钥匙",
+		"option1": "将钥匙给最近的玩家",
+		"option1Description": "给出钥匙的副本。",
+		"option2": "移除钥匙",
+		"option2Description": "从钥匙圈中移除钥匙。",
+		"option3": "使用钥匙扣",
+		"option3Description": "打开车辆的钥匙扣。",
+		"NoPlayers": "附近没有人。",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "锁匠",
+		"Title1": "用现金购买钥匙圈",
+		"Title2": "用卡购买钥匙圈",
+		"OptionTitle1": "现金支付",
+		"OptionTitle2": "刷卡支付",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "¥"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "车辆不在范围内。",
+		"NotResponsive": "车辆无响应。",
+		"LowFuel": "车辆燃油耗尽。",
+		"EngineStart": "您必须自己完成。",
+		"NoAvailableSpots": "没有可用位置。",
+		"ParkingBlipText": "停车。",
+		"VehicleOccupied": "车辆被占用，出于安全原因无法执行此操作。"
+	},
+	"HotWire": {
+		"Prompt": "[E] - 短路启动车辆",
+		"MaxAttempts": "您已用完对这辆车的所有短路启动尝试。",
+		"RegisterKeyBind": "短路启动车辆",
+		"defualtkeybind": "e",
+		"Failed": "短路启动车辆失败。",
+		"ToSoon": "您尝试得太快了。"
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "关闭引擎",
+		"StartEngine": "启动引擎",
+		"UnLockVehicle": "解锁车辆",
+		"LockVehicle": "锁定车辆",
+		"ToggleRoof": "切换车顶",
+		"ForceUnlock": "强制打开车辆",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "管理车辆钥匙",
+		"subtitle": "车牌号钥匙",
+		"Description": "给出或移除钥匙。",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "有人被发现在短路启动车牌号为：",
+		"LockpickAlert": "有人被发现在撬锁车牌号为：",
+		"HijackingAlert": "有人被发现在持枪劫持车牌号为："
+	},
+	"Locking": {
+		"Locked": "您已锁定车辆。",
+		"Unlocked": "您已解锁车辆。",
+		"MissingKeys": "您没有这辆车的钥匙。"
+	},
+	"KeyModifications": {
+		"AddKey": "您收到了钥匙。",
+		"RemoveKey": "您移除了钥匙。",
+		"GiveKey": "给出钥匙",
+		"TakeKey": "拿取钥匙"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "备用钥匙已购买。",
+		"Description": "车牌号 #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "您已经拥有了。",
+		"InvalidOption": "无效选项。"
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "一个供您管理的车辆钥匙圈！",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "钥匙已给出。",
+		"RecivedKey": "钥匙已收到。",
+		"NotNearBy": "附近没有人。"
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "自动驾驶已启用",
+		"Started": "自动驾驶已启用。",
+		"NoTarget": "您必须在GPS上标记目的地。",
+		"AutoPilotDisabled": "自动驾驶已取消。",
+		"NotInVehicle": "您必须在驾驶座上才能启用自动驾驶。",
+		"AutoPilotOverrideOverdrive": "超速已启用",
+		"AutoPilotOverrideDeadly": "警告：所有安全系统已禁用。",
+		"AutoPilotOverrideDisabled": "覆盖已禁用"
+	},
+	"KeyItemMetaData": {
+		"title": "车辆钥匙",
+		"subtitle": "车牌 #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "车辆正在路上，车牌号#",
+		"ParkingSelf": "车辆正在路上。"
+	},
+	"ExplosiveFobOption": "您已经使用了炸药。",
+	"Accounts": {
+		"ToBrokeToBuy": "您太穷了买不起。",
+		"KeyFobModulePurchased": "您已购买了钥匙扣模块。",
+		"KeyFobPurchased": "您已购买了钥匙扣。",
+		"KeyRingPurchased": "您已购买了钥匙圈。"
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "正在安装新点火系统。"
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "切换引擎",
+		"On": "引擎已启动。",
+		"Off": "引擎已关闭。"
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "您必须在车内才能安装。",
+		"MustBeOwner": "您必须是车主才能安装。",
+		"InstallSuccess": "您成功安装了新锁。",
+		"InstallFail": "安装新锁失败。"
+	},
+	"ProximityLocks": {
+		"Enabled": "接近锁定已启用。",
+		"Disabled": "接近锁定已禁用。"
+	},
+	"FobPairStatus": {
+		"Unpaired": "需要配对。"
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "正在强制打开车辆..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "切换车辆锁定"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "短路启动车辆"
+	},
+	"NoAccount": {
+		"NoAccount": "您没有账户。"
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "无法购买。"
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "无法授予钥匙 — 附近没有车辆。",
+		"KeyGranted": "您已获得钥匙！",
+		"NoPlayerWithID": "未找到该ID的玩家。"
+	},
+	"FallbackText": {
+		"UnknownModel": "未知型号。"
+	}
+}

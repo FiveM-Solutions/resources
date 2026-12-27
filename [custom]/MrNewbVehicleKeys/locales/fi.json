@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Keskustele lukkojen tekijän kanssa",
+		"Title": "Lukkoseppä",
+		"OptionTitle1": "Osta vaihtoavain",
+		"OptionTitle1Description": "Osta vaihtoavain ajoneuvoon, jonka omistat.",
+		"OptionTitle2": "Osta avainmoduuli",
+		"OptionTitle2Description": "Osta moduuli avainperhon päivittämiseen.",
+		"OptionTitle3": "Osta avainrengas",
+		"OptionTitle3Description": "Osta avainrengas useiden avainten säilyttämiseen.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Ostotapa",
+		"cash": "Maksa käteisellä",
+		"bank": "Maksa kortilla",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Lisää avaimet avainrenkaaseen",
+		"Description": "Lisää avaimet avainrenkaaseen.",
+		"submenutitle": "Lisää avain avainrenkaaseen rekisterikilven kanssa#",
+		"submenudescription": "Tämä kiinnittää avainperhon avainrenkaaseen.",
+		"notfoundtitle": "Ei käytettävissä olevia avaimia",
+		"notfounddescription": "Ei käytettävissä olevia avaimia inventaariossa kiinnitettäväksi.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Yhdistä kaikki avaimet avainrenkaaseen",
+		"MergeAllKeysDescription": "Yhdistä kaikki avaimet inventaariosta avainrenkaaseen."
+	},
+	"LockPick": {
+		"InsideVehicle": "Et voi tunkea lukkoa ajoneuvon sisältä.",
+		"ToFarFromVehicle": "Olet liian kaukana ajoneuvosta.",
+		"YouAlreadyHaveKeys": "Sinulla on jo avaimet tähän ajoneuvoon!",
+		"VehicleAlreadyUnlocked": "Tämä ajoneuvo on jo avattu.",
+		"Success": "Avasit ajoneuvon lukon onnistuneesti.",
+		"VehicleIsHijackImmune": "Tätä ajoneuvoa ei voi kaapata!",
+		"Fail": "Et onnistunut avaamaan ajoneuvon lukkoa."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Lukkoseppä",
+		"OptionTitle1": "Osta vaihtoavain",
+		"OptionTitle1Description": "Osta vaihtoavain ajoneuvoon, jonka omistat.",
+		"OptionTitle2": "Osta avainmoduuli",
+		"OptionTitle2Description": "Osta moduuli avainperhon päivittämiseen.",
+		"PurchaseUpgrade": "Osta päivitys tälle avaimelle",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Hallinnoi avaimia",
+		"option1": "Anna avaimet lähimmälle pelaajalle",
+		"option1Description": "Anna kopio avaimesta.",
+		"option2": "Poista avain",
+		"option2Description": "Poista avaimet avainrenkaasta.",
+		"option3": "Käytä avainperhoa",
+		"option3Description": "Avaa ajoneuvon avainperho.",
+		"NoPlayers": "Ketään ei ole lähettyvillä.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Lukkoseppä",
+		"Title1": "Osta avainrengas käteisellä",
+		"Title2": "Osta avainrengas kortilla",
+		"OptionTitle1": "Maksa käteisellä",
+		"OptionTitle2": "Maksa kortilla",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "€"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Ajoneuvo ei ole kantamassa.",
+		"NotResponsive": "Ajoneuvo ei vastaa.",
+		"LowFuel": "Ajoneuvolta on loppunut polttoaine.",
+		"EngineStart": "Sinun täytyy tehdä se itse.",
+		"NoAvailableSpots": "Ei vapaita paikkoja.",
+		"ParkingBlipText": "Pysäköidään ajoneuvoa.",
+		"VehicleOccupied": "Ajoneuvo on miehitetty eikä voi suorittaa tätä toimintoa turvallisuussyistä."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Kuumenna ajoneuvo",
+		"MaxAttempts": "Olet käyttänyt kaikki kuumennus yritykset tähän ajoneuvoon.",
+		"RegisterKeyBind": "Kuumenna ajoneuvo",
+		"defualtkeybind": "e",
+		"Failed": "Epäonnistui kuumentaa ajoneuvoa.",
+		"ToSoon": "Yrität tätä liian nopeasti."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Sammuta moottori",
+		"StartEngine": "Käynnistä moottori",
+		"UnLockVehicle": "Avaa ajoneuvo",
+		"LockVehicle": "Lukitse ajoneuvo",
+		"ToggleRoof": "Vaihda katto",
+		"ForceUnlock": "Pakota ajoneuvo auki",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Hallinnoi ajoneuvojen avaimia",
+		"subtitle": "Avaimet rekisterikilpeen",
+		"Description": "Anna tai poista avaimia.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Joku nähtiin kuumentamassa ajoneuvoa rekisterikilven kanssa:",
+		"LockpickAlert": "Joku nähtiin tunkemassa ajoneuvon lukkoa rekisterikilven kanssa:",
+		"HijackingAlert": "Joku nähtiin kaappaamassa ajoneuvoa aseella rekisterikilven kanssa:"
+	},
+	"Locking": {
+		"Locked": "Lukitsit ajoneuvon.",
+		"Unlocked": "Avasit ajoneuvon.",
+		"MissingKeys": "Sinulla ei ole avaimia tähän ajoneuvoon."
+	},
+	"KeyModifications": {
+		"AddKey": "Sait avaimen.",
+		"RemoveKey": "Poistit avaimen.",
+		"GiveKey": "Anna avain",
+		"TakeKey": "Ota avain"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Vara-avain ostettu.",
+		"Description": "Rekisterikilpi numerolle #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Sinulla on jo tämä.",
+		"InvalidOption": "Virheellinen vaihtoehto."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Ajoneuvojen avainrengas sinun hallinnoidaksesi!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Avain annettu.",
+		"RecivedKey": "Avain vastaanotettu.",
+		"NotNearBy": "Ketään ei ole lähettyvillä."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Autopilotti käytössä",
+		"Started": "Autopilotti käytössä.",
+		"NoTarget": "Sinun täytyy merkitä kohde GPS:ään.",
+		"AutoPilotDisabled": "Autopilotti peruttu.",
+		"NotInVehicle": "Sinun täytyy olla kuljettajan paikalla autopilotin käyttöönottamiseksi.",
+		"AutoPilotOverrideOverdrive": "Ylivaihde käytössä",
+		"AutoPilotOverrideDeadly": "Varoitus: Kaikki turvajärjestelmät poistettu käytöstä.",
+		"AutoPilotOverrideDisabled": "Override poistettu käytöstä"
+	},
+	"KeyItemMetaData": {
+		"title": "Ajoneuvojen avaimet",
+		"subtitle": "Rekisterikilpi #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Ajoneuvo on matkalla rekisterikilven kanssa#",
+		"ParkingSelf": "Ajoneuvo on matkalla."
+	},
+	"ExplosiveFobOption": "Olet jo käyttänyt räjähteen.",
+	"Accounts": {
+		"ToBrokeToBuy": "Olet liian köyhä ostamaan tämän.",
+		"KeyFobModulePurchased": "Olet ostanut avainperhon moduulin.",
+		"KeyFobPurchased": "Olet ostanut avainperhon.",
+		"KeyRingPurchased": "Olet ostanut avainrenkaan."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Asennetaan uutta sytytysjärjestelmää."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Vaihda moottoria",
+		"On": "Moottori käynnistetty.",
+		"Off": "Moottori sammutettu."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Sinun täytyy olla auton sisällä asentaaksesi tämän.",
+		"MustBeOwner": "Sinun täytyy olla ajoneuvon omistaja asentaaksesi tämän.",
+		"InstallSuccess": "Olet onnistuneesti asentanut uuden lukon.",
+		"InstallFail": "Epäonnistui asentamaan uutta lukkoa."
+	},
+	"ProximityLocks": {
+		"Enabled": "Läheisyyslukot käytössä.",
+		"Disabled": "Läheisyyslukot pois käytöstä."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Tarvitsee parituksen."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Pakotetaan ajoneuvo auki..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Vaihda ajoneuvon lukkoa"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Kuumenna ajoneuvo"
+	},
+	"NoAccount": {
+		"NoAccount": "Sinulla ei ole tiliä."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Ei voi ostaa."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Ei voi myöntää avaimia — ei ajoneuvoa lähettyvillä.",
+		"KeyGranted": "Sinulle on annettu avain!",
+		"NoPlayerWithID": "Ei löytynyt pelaajaa tuolla ID:llä."
+	},
+	"FallbackText": {
+		"UnknownModel": "Tuntematon malli."
+	}
+}

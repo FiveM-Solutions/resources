@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Говорете с ключаря",
+		"Title": "Ключар",
+		"OptionTitle1": "Купете резервен ключ",
+		"OptionTitle1Description": "Купете резервен ключ за превозно средство, което притежавате.",
+		"OptionTitle2": "Купете модул за ключа",
+		"OptionTitle2Description": "Купете модул за подобрение на ключа.",
+		"OptionTitle3": "Купете ключодържач",
+		"OptionTitle3Description": "Купете ключодържач за съхранение на множество ключове.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Начин на плащане",
+		"cash": "Платете в брой",
+		"bank": "Платете с карта",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "лв"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Добавете ключове към ключодържача",
+		"Description": "Добавете ключове към ключодържача.",
+		"submenutitle": "Добавете ключ към ключодържач с номер #",
+		"submenudescription": "Това ще прикрепи ключа към ключодържача.",
+		"notfoundtitle": "Няма налични ключове",
+		"notfounddescription": "Няма налични ключове в инвентара за прикрепяне.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Слейте всички ключове в ключодържача",
+		"MergeAllKeysDescription": "Слейте всички ключове от инвентара в ключодържача."
+	},
+	"LockPick": {
+		"InsideVehicle": "Не можете да отключвате отвътре превозното средство.",
+		"ToFarFromVehicle": "Твърде далеч сте от превозното средство.",
+		"YouAlreadyHaveKeys": "Вече имате ключове за това превозно средство!",
+		"VehicleAlreadyUnlocked": "Това превозно средство вече е отключено.",
+		"Success": "Успешно отключихте превозното средство.",
+		"VehicleIsHijackImmune": "Това превозно средство не може да бъде отвлечено!",
+		"Fail": "Неуспешно отключване на превозното средство."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Ключар",
+		"OptionTitle1": "Купете резервен ключ",
+		"OptionTitle1Description": "Купете резервен ключ за превозно средство, което притежавате.",
+		"OptionTitle2": "Купете модул за ключа",
+		"OptionTitle2Description": "Купете модул за подобрение на ключа.",
+		"PurchaseUpgrade": "Купете подобрение за този ключ",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Управлявайте ключове за",
+		"option1": "Дайте ключове на най-близкия играч",
+		"option1Description": "Дайте копие от ключа.",
+		"option2": "Премахнете ключ",
+		"option2Description": "Премахнете ключове от ключодържача.",
+		"option3": "Използвайте ключа",
+		"option3Description": "Отворете ключа на превозното средство.",
+		"NoPlayers": "Никой наблизо.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Ключар",
+		"Title1": "Купете ключодържач в брой",
+		"Title2": "Купете ключодържач с карта",
+		"OptionTitle1": "Платете в брой",
+		"OptionTitle2": "Платете с карта",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "лв"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Превозното средство не е в обсега.",
+		"NotResponsive": "Превозното средство не отговаря.",
+		"LowFuel": "На превозното средство му е свършило гориво.",
+		"EngineStart": "Трябва да го направите сам.",
+		"NoAvailableSpots": "Няма свободни места.",
+		"ParkingBlipText": "Паркиране на превозното средство.",
+		"VehicleOccupied": "Превозното средство е заето и не може да извърши това действие от съображения за безопасност."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Заведете превозното средство",
+		"MaxAttempts": "Използвахте всички опити за заведение на това превозно средство.",
+		"RegisterKeyBind": "Заведете превозното средство",
+		"defualtkeybind": "e",
+		"Failed": "Неуспешно заведение на превозното средство.",
+		"ToSoon": "Опитвате се твърде бързо."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Изключете двигателя",
+		"StartEngine": "Стартирайте двигателя",
+		"UnLockVehicle": "Отключете превозното средство",
+		"LockVehicle": "Заключете превозното средство",
+		"ToggleRoof": "Превключете покрива",
+		"ForceUnlock": "Принудително отключете превозното средство",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Управление на ключовете за превозни средства",
+		"subtitle": "Ключове за номер",
+		"Description": "Дайте или премахнете ключове.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Някой беше видян да завежда превозно средство с номер:",
+		"LockpickAlert": "Някой беше видян да отключва превозно средство с номер:",
+		"HijackingAlert": "Някой беше видян да отвлича превозно средство с оръжие с номер:"
+	},
+	"Locking": {
+		"Locked": "Заключихте превозното средство.",
+		"Unlocked": "Отключихте превозното средство.",
+		"MissingKeys": "Нямате ключове за това превозно средство."
+	},
+	"KeyModifications": {
+		"AddKey": "Получихте ключа.",
+		"RemoveKey": "Премахнахте ключа.",
+		"GiveKey": "Дайте ключ",
+		"TakeKey": "Вземете ключ"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Резервен ключ закупен.",
+		"Description": "За номер на таблица #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Вече имате това.",
+		"InvalidOption": "Невалидна опция."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Ключодържач за превозни средства за вас да управлявате!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Ключът е даден.",
+		"RecivedKey": "Ключът е получен.",
+		"NotNearBy": "Никой наблизо."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Автопилотът е активиран",
+		"Started": "Автопилотът е активиран.",
+		"NoTarget": "Трябва да отбележите дестинация в GPS-а.",
+		"AutoPilotDisabled": "Автопилотът е отменен.",
+		"NotInVehicle": "Трябва да сте на водачското място за да активирате автопилота.",
+		"AutoPilotOverrideOverdrive": "Активирано превключване",
+		"AutoPilotOverrideDeadly": "Предупреждение: Всички системи за безопасност са деактивирани.",
+		"AutoPilotOverrideDisabled": "Превключването е деактивирано"
+	},
+	"KeyItemMetaData": {
+		"title": "Ключове за превозни средства за",
+		"subtitle": "Номер #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Превозното средство е по пътя с номер #",
+		"ParkingSelf": "Превозното средство е на път."
+	},
+	"ExplosiveFobOption": "Вече сте използвали взривното вещество.",
+	"Accounts": {
+		"ToBrokeToBuy": "Твърде беден сте, за да закупите това.",
+		"KeyFobModulePurchased": "Закупихте модул за ключ.",
+		"KeyFobPurchased": "Закупихте ключ.",
+		"KeyRingPurchased": "Закупихте ключодържач."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Инсталиране на нова система за запалване."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Превключете двигателя",
+		"On": "Двигателят е стартиран.",
+		"Off": "Двигателят е изключен."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Трябва да сте в кола, за да инсталирате това.",
+		"MustBeOwner": "Трябва да сте собственик на превозното средство, за да инсталирате това.",
+		"InstallSuccess": "Успешно инсталирахте новата брава.",
+		"InstallFail": "Неуспешна инсталация на новата брава."
+	},
+	"ProximityLocks": {
+		"Enabled": "Активирани са заключвания по близост.",
+		"Disabled": "Деактивирани са заключвания по близост."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Нужно е сдвояване."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Принудително отключване на превозното средство..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Превключете заключването на превозното средство"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Заведете превозното средство"
+	},
+	"NoAccount": {
+		"NoAccount": "Нямате акаунт."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Не може да закупите."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Не може да предостави ключове — няма превозно средство наблизо.",
+		"KeyGranted": "Даден ви е ключ!",
+		"NoPlayerWithID": "Не е намерен играч с този номер."
+	},
+	"FallbackText": {
+		"UnknownModel": "Неизвестен модел."
+	}
+}

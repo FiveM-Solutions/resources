@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "ताला बनाने वाले से बात करें",
+		"Title": "ताला बनाने वाला",
+		"OptionTitle1": "प्रतिस्थापन कुंजी फोब खरीदें",
+		"OptionTitle1Description": "आपके स्वामित्व वाले वाहन के लिए प्रतिस्थापन कुंजी खरीदें।",
+		"OptionTitle2": "कुंजी फोब मॉड्यूल खरीदें",
+		"OptionTitle2Description": "कुंजी फोब को अपग्रेड करने के लिए एक मॉड्यूल खरीदें।",
+		"OptionTitle3": "चाबी का गुच्छा खरीदें",
+		"OptionTitle3Description": "कई चाबियों को स्टोर करने के लिए चाबी का गुच्छा खरीदें।",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "खरीदारी का तरीका",
+		"cash": "नकद से भुगतान करें",
+		"bank": "कार्ड से भुगतान करें",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "₹"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "चाबी के गुच्छे में चाबियां जोड़ें",
+		"Description": "चाबी के गुच्छे में चाबियां जोड़ें।",
+		"submenutitle": "प्लेट# के साथ चाबी के गुच्छे में चाबी जोड़ें",
+		"submenudescription": "यह कुंजी फोब को चाबी के गुच्छे से जोड़ देगा।",
+		"notfoundtitle": "कोई चाबी उपलब्ध नहीं",
+		"notfounddescription": "जोड़ने के लिए इन्वेंटरी में कोई चाबी उपलब्ध नहीं है।",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "सभी चाबियों को चाबी के गुच्छे में मिलाएं",
+		"MergeAllKeysDescription": "इन्वेंटरी की सभी चाबियों को चाबी के गुच्छे में मिलाएं।"
+	},
+	"LockPick": {
+		"InsideVehicle": "आप वाहन के अंदर से ताला नहीं तोड़ सकते।",
+		"ToFarFromVehicle": "आप वाहन से बहुत दूर हैं।",
+		"YouAlreadyHaveKeys": "आपके पास इस वाहन की चाबियां पहले से हैं!",
+		"VehicleAlreadyUnlocked": "यह वाहन पहले से अनलॉक है।",
+		"Success": "आपने सफलतापूर्वक वाहन का ताला तोड़ दिया।",
+		"VehicleIsHijackImmune": "इस वाहन को अपहृत नहीं किया जा सकता!",
+		"Fail": "आप वाहन का ताला तोड़ने में असफल रहे।"
+	},
+	"LockSmithSubMenu": {
+		"Title": "ताला बनाने वाला",
+		"OptionTitle1": "प्रतिस्थापन कुंजी फोब खरीदें",
+		"OptionTitle1Description": "आपके स्वामित्व वाले वाहन के लिए प्रतिस्थापन कुंजी खरीदें।",
+		"OptionTitle2": "कुंजी फोब मॉड्यूल खरीदें",
+		"OptionTitle2Description": "कुंजी फोब को अपग्रेड करने के लिए एक मॉड्यूल खरीदें।",
+		"PurchaseUpgrade": "इस फोब के लिए अपग्रेड खरीदें",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "के लिए चाबियां प्रबंधित करें",
+		"option1": "निकटतम खिलाड़ी को चाबियां दें",
+		"option1Description": "चाबी की एक प्रति दें।",
+		"option2": "चाबी हटाएं",
+		"option2Description": "चाबी के गुच्छे से चाबियां हटाएं।",
+		"option3": "कुंजी फोब का उपयोग करें",
+		"option3Description": "वाहन का कुंजी फोब खोलें।",
+		"NoPlayers": "आस-पास कोई नहीं।",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "ताला बनाने वाला",
+		"Title1": "नकद के साथ चाबी का गुच्छा खरीदें",
+		"Title2": "कार्ड के साथ चाबी का गुच्छा खरीदें",
+		"OptionTitle1": "नकद से भुगतान करें",
+		"OptionTitle2": "कार्ड से भुगतान करें",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "₹"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "वाहन रेंज में नहीं है।",
+		"NotResponsive": "वाहन प्रतिक्रिया नहीं दे रहा।",
+		"LowFuel": "वाहन में ईंधन समाप्त हो गया है।",
+		"EngineStart": "आपको इसे स्वयं करना होगा।",
+		"NoAvailableSpots": "कोई उपलब्ध स्थान नहीं।",
+		"ParkingBlipText": "वाहन पार्क कर रहे हैं।",
+		"VehicleOccupied": "वाहन में कोई बैठा है और सुरक्षा कारणों से यह कार्य नहीं कर सकता।"
+	},
+	"HotWire": {
+		"Prompt": "[E] - वाहन हॉटवायर करें",
+		"MaxAttempts": "आपने इस वाहन पर सभी हॉटवायर प्रयास उपयोग कर लिए हैं।",
+		"RegisterKeyBind": "वाहन हॉटवायर करें",
+		"defualtkeybind": "e",
+		"Failed": "वाहन हॉटवायर करने में असफल।",
+		"ToSoon": "आप इसे बहुत जल्दी कर रहे हैं।"
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "इंजन बंद करें",
+		"StartEngine": "इंजन चालू करें",
+		"UnLockVehicle": "वाहन अनलॉक करें",
+		"LockVehicle": "वाहन लॉक करें",
+		"ToggleRoof": "छत टॉगल करें",
+		"ForceUnlock": "वाहन जबरन खोलें",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "वाहन चाबियां प्रबंधित करें",
+		"subtitle": "प्लेट के लिए चाबियां",
+		"Description": "चाबियां दें या हटाएं।",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "किसी को प्लेट के साथ वाहन हॉटवायर करते देखा गया:",
+		"LockpickAlert": "किसी को प्लेट के साथ वाहन का ताला तोड़ते देखा गया:",
+		"HijackingAlert": "किसी को प्लेट के साथ वाहन को बंदूक की नोक पर अपहृत करते देखा गया:"
+	},
+	"Locking": {
+		"Locked": "आपने वाहन लॉक कर दिया।",
+		"Unlocked": "आपने वाहन अनलॉक कर दिया।",
+		"MissingKeys": "आपके पास इस वाहन की चाबियां नहीं हैं।"
+	},
+	"KeyModifications": {
+		"AddKey": "आपको चाबी मिल गई।",
+		"RemoveKey": "आपने चाबी हटा दी।",
+		"GiveKey": "चाबी दें",
+		"TakeKey": "चाबी लें"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "स्पेयर चाबी खरीदी गई।",
+		"Description": "प्लेट नंबर # के लिए",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "आपके पास यह पहले से है।",
+		"InvalidOption": "अमान्य विकल्प।"
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "आपके प्रबंधन के लिए एक वाहन चाबी का गुच्छा!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "चाबी दी गई।",
+		"RecivedKey": "चाबी मिली।",
+		"NotNearBy": "आस-पास कोई नहीं।"
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "ऑटो पायलट सक्षम",
+		"Started": "ऑटो पायलट सक्षम।",
+		"NoTarget": "आपको GPS पर एक गंतव्य चिह्नित करना होगा।",
+		"AutoPilotDisabled": "ऑटो पायलट रद्द।",
+		"NotInVehicle": "ऑटो पायलट सक्षम करने के लिए आपको ड्राइवर सीट पर होना चाहिए।",
+		"AutoPilotOverrideOverdrive": "ओवरड्राइव सक्षम",
+		"AutoPilotOverrideDeadly": "चेतावनी: सभी सुरक्षा प्रणालियां अक्षम।",
+		"AutoPilotOverrideDisabled": "ओवरराइड अक्षम"
+	},
+	"KeyItemMetaData": {
+		"title": "के लिए वाहन चाबियां",
+		"subtitle": "प्लेट #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "प्लेट# के साथ वाहन आ रहा है",
+		"ParkingSelf": "वाहन अपने रास्ते पर है।"
+	},
+	"ExplosiveFobOption": "आपने पहले से ही विस्फोटक का उपयोग कर लिया है।",
+	"Accounts": {
+		"ToBrokeToBuy": "यह खरीदने के लिए आप बहुत गरीब हैं।",
+		"KeyFobModulePurchased": "आपने एक कुंजी फोब मॉड्यूल खरीदा है।",
+		"KeyFobPurchased": "आपने एक कुंजी फोब खरीदा है।",
+		"KeyRingPurchased": "आपने एक चाबी का गुच्छा खरीदा है।"
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "नया इग्निशन सिस्टम स्थापित कर रहे हैं।"
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "इंजन टॉगल करें",
+		"On": "इंजन चालू।",
+		"Off": "इंजन बंद।"
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "इसे स्थापित करने के लिए आपको कार के अंदर होना चाहिए।",
+		"MustBeOwner": "इसे स्थापित करने के लिए आपको वाहन का मालिक होना चाहिए।",
+		"InstallSuccess": "आपने सफलतापूर्वक नया ताला स्थापित कर दिया है।",
+		"InstallFail": "नया ताला स्थापित करने में असफल।"
+	},
+	"ProximityLocks": {
+		"Enabled": "निकटता ताले सक्षम।",
+		"Disabled": "निकटता ताले अक्षम।"
+	},
+	"FobPairStatus": {
+		"Unpaired": "युग्मन की आवश्यकता।"
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "वाहन जबरन खोल रहे हैं..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "वाहन लॉक टॉगल करें"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "वाहन हॉटवायर करें"
+	},
+	"NoAccount": {
+		"NoAccount": "आपका कोई खाता नहीं है।"
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "खरीद नहीं सकते।"
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "चाबियां देने में असमर्थ — कोई निकटवर्ती वाहन नहीं।",
+		"KeyGranted": "आपको एक चाबी दी गई है!",
+		"NoPlayerWithID": "उस ID के साथ कोई खिलाड़ी नहीं मिला।"
+	},
+	"FallbackText": {
+		"UnknownModel": "अज्ञात मॉडल।"
+	}
+}

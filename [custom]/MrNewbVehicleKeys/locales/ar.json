@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "تحدث مع صانع الأقفال",
+		"Title": "صانع الأقفال",
+		"OptionTitle1": "شراء جهاز تحكم بديل",
+		"OptionTitle1Description": "شراء مفتاح بديل للمركبة التي تملكها.",
+		"OptionTitle2": "شراء وحدة جهاز التحكم",
+		"OptionTitle2Description": "شراء وحدة لترقية جهاز التحكم.",
+		"OptionTitle3": "شراء حلقة مفاتيح",
+		"OptionTitle3Description": "شراء حلقة مفاتيح لتخزين عدة مفاتيح.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "طريقة الدفع",
+		"cash": "ادفع نقدا",
+		"bank": "ادفع بالبطاقة",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "﷼"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "إضافة المفاتيح إلى حلقة المفاتيح",
+		"Description": "إضافة مفاتيح إلى حلقة المفاتيح.",
+		"submenutitle": "إضافة مفتاح إلى حلقة المفاتيح مع رقم اللوحة#",
+		"submenudescription": "سيتم ربط جهاز التحكم بحلقة المفاتيح.",
+		"notfoundtitle": "لا توجد مفاتيح متاحة",
+		"notfounddescription": "لا توجد مفاتيح متاحة في المخزون للربط.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "دمج جميع المفاتيح في حلقة المفاتيح",
+		"MergeAllKeysDescription": "دمج جميع المفاتيح في المخزون إلى حلقة المفاتيح."
+	},
+	"LockPick": {
+		"InsideVehicle": "لا يمكنك فتح القفل من داخل المركبة.",
+		"ToFarFromVehicle": "أنت بعيد جداً عن المركبة.",
+		"YouAlreadyHaveKeys": "لديك مفاتيح لهذه المركبة بالفعل!",
+		"VehicleAlreadyUnlocked": "هذه المركبة مفتوحة بالفعل.",
+		"Success": "نجحت في فتح قفل المركبة.",
+		"VehicleIsHijackImmune": "لا يمكن خطف هذه المركبة!",
+		"Fail": "فشلت في فتح قفل المركبة."
+	},
+	"LockSmithSubMenu": {
+		"Title": "صانع الأقفال",
+		"OptionTitle1": "شراء جهاز تحكم بديل",
+		"OptionTitle1Description": "شراء مفتاح بديل للمركبة التي تملكها.",
+		"OptionTitle2": "شراء وحدة جهاز التحكم",
+		"OptionTitle2Description": "شراء وحدة لترقية جهاز التحكم.",
+		"PurchaseUpgrade": "شراء ترقية لهذا الجهاز",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "إدارة المفاتيح لـ",
+		"option1": "إعطاء المفاتيح لأقرب لاعب",
+		"option1Description": "إعطاء نسخة من المفتاح.",
+		"option2": "إزالة المفتاح",
+		"option2Description": "إزالة المفاتيح من حلقة المفاتيح.",
+		"option3": "استخدام جهاز التحكم",
+		"option3Description": "فتح جهاز تحكم المركبة.",
+		"NoPlayers": "لا يوجد أحد قريباً.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "صانع الأقفال",
+		"Title1": "شراء حلقة مفاتيح نقداً",
+		"Title2": "شراء حلقة مفاتيح بالبطاقة",
+		"OptionTitle1": "ادفع نقداً",
+		"OptionTitle2": "ادفع بالبطاقة",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "﷼"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "المركبة خارج النطاق.",
+		"NotResponsive": "المركبة لا تستجيب.",
+		"LowFuel": "المركبة نفد وقودها.",
+		"EngineStart": "عليك أن تفعل ذلك بنفسك.",
+		"NoAvailableSpots": "لا توجد أماكن متاحة.",
+		"ParkingBlipText": "ركن المركبة.",
+		"VehicleOccupied": "المركبة مشغولة ولا يمكن تنفيذ هذا الإجراء لأسباب أمنية."
+	},
+	"HotWire": {
+		"Prompt": "[E] - توصيل أسلاك المركبة",
+		"MaxAttempts": "لقد استنفدت جميع محاولات توصيل الأسلاك على هذه المركبة.",
+		"RegisterKeyBind": "توصيل أسلاك المركبة",
+		"defualtkeybind": "e",
+		"Failed": "فشل في توصيل أسلاك المركبة.",
+		"ToSoon": "تحاول هذا بسرعة كبيرة."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "إطفاء المحرك",
+		"StartEngine": "تشغيل المحرك",
+		"UnLockVehicle": "فتح المركبة",
+		"LockVehicle": "قفل المركبة",
+		"ToggleRoof": "تبديل السقف",
+		"ForceUnlock": "فرض فتح المركبة",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "إدارة مفاتيح المركبة",
+		"subtitle": "مفاتيح للوحة",
+		"Description": "إعطاء أو إزالة المفاتيح.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "شوهد شخص يوصل أسلاك مركبة برقم لوحة:",
+		"LockpickAlert": "شوهد شخص يفتح قفل مركبة برقم لوحة:",
+		"HijackingAlert": "شوهد شخص يخطف مركبة بالسلاح برقم لوحة:"
+	},
+	"Locking": {
+		"Locked": "لقد أقفلت المركبة.",
+		"Unlocked": "لقد فتحت المركبة.",
+		"MissingKeys": "ليس لديك مفاتيح لهذه المركبة."
+	},
+	"KeyModifications": {
+		"AddKey": "لقد حصلت على المفتاح.",
+		"RemoveKey": "لقد أزلت المفتاح.",
+		"GiveKey": "إعطاء المفتاح",
+		"TakeKey": "أخذ المفتاح"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "تم شراء مفتاح احتياطي.",
+		"Description": "لرقم اللوحة #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "لديك هذا بالفعل.",
+		"InvalidOption": "خيار غير صالح."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "حلقة مفاتيح مركبة لك لإدارتها!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "تم إعطاء المفتاح.",
+		"RecivedKey": "تم استلام المفتاح.",
+		"NotNearBy": "لا يوجد أحد قريباً."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "تم تفعيل الطيار الآلي",
+		"Started": "تم تفعيل الطيار الآلي.",
+		"NoTarget": "يجب أن تحدد وجهة على نظام التموضع العالمي.",
+		"AutoPilotDisabled": "تم إلغاء الطيار الآلي.",
+		"NotInVehicle": "يجب أن تكون في مقعد السائق لتفعيل الطيار الآلي.",
+		"AutoPilotOverrideOverdrive": "تم تفعيل الإفراط في السرعة",
+		"AutoPilotOverrideDeadly": "تحذير: تم إلغاء جميع أنظمة الأمان.",
+		"AutoPilotOverrideDisabled": "تم إلغاء التجاوز"
+	},
+	"KeyItemMetaData": {
+		"title": "مفاتيح المركبة لـ",
+		"subtitle": "رقم اللوحة #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "المركبة في الطريق برقم لوحة#",
+		"ParkingSelf": "المركبة في طريقها."
+	},
+	"ExplosiveFobOption": "لقد استخدمت المتفجر بالفعل.",
+	"Accounts": {
+		"ToBrokeToBuy": "أنت مفلس جداً لشراء هذا.",
+		"KeyFobModulePurchased": "لقد اشتريت وحدة جهاز تحكم.",
+		"KeyFobPurchased": "لقد اشتريت جهاز تحكم.",
+		"KeyRingPurchased": "لقد اشتريت حلقة مفاتيح."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "تركيب نظام إشعال جديد."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "تبديل المحرك",
+		"On": "تم تشغيل المحرك.",
+		"Off": "تم إطفاء المحرك."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "يجب أن تكون داخل السيارة لتركيب هذا.",
+		"MustBeOwner": "يجب أن تكون مالك المركبة لتركيب هذا.",
+		"InstallSuccess": "لقد نجحت في تركيب القفل الجديد.",
+		"InstallFail": "فشل في تركيب القفل الجديد."
+	},
+	"ProximityLocks": {
+		"Enabled": "تم تفعيل أقفال التقارب.",
+		"Disabled": "تم إلغاء أقفال التقارب."
+	},
+	"FobPairStatus": {
+		"Unpaired": "يحتاج إلى إقران."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "فرض فتح المركبة..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "تبديل قفل المركبة"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "توصيل أسلاك المركبة"
+	},
+	"NoAccount": {
+		"NoAccount": "ليس لديك حساب."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "لا يمكن الشراء."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "غير قادر على منح المفاتيح — لا توجد مركبة قريبة.",
+		"KeyGranted": "لقد حصلت على مفتاح!",
+		"NoPlayerWithID": "لا يوجد لاعب بهذا الرقم."
+	},
+	"FallbackText": {
+		"UnknownModel": "نموذج غير معروف."
+	}
+}

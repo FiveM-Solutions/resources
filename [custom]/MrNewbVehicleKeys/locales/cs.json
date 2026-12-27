@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Promluvte si se zámečníkem",
+		"Title": "Zámečník",
+		"OptionTitle1": "Koupit náhradní klíčenku",
+		"OptionTitle1Description": "Koupit náhradní klíč k vozidlu, které vlastníte.",
+		"OptionTitle2": "Koupit modul klíčenky",
+		"OptionTitle2Description": "Koupit modul pro vylepšení klíčenky.",
+		"OptionTitle3": "Koupit kroužek na klíče",
+		"OptionTitle3Description": "Koupit kroužek na klíče pro uložení více klíčů.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Způsob platby",
+		"cash": "Platit hotově",
+		"bank": "Platit kartou",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "Kč"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Přidat klíče na kroužek",
+		"Description": "Přidat klíče na kroužek klíčů.",
+		"submenutitle": "Přidat klíč na kroužek s SPZ#",
+		"submenudescription": "Toto připojí klíčenku na kroužek klíčů.",
+		"notfoundtitle": "Žádné dostupné klíče",
+		"notfounddescription": "Žádné klíče k dispozici v inventáři pro připojení.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Sloučit všechny klíče do kroužku",
+		"MergeAllKeysDescription": "Sloučit všechny klíče z inventáře do kroužku klíčů."
+	},
+	"LockPick": {
+		"InsideVehicle": "Nemůžete odemykat zevnitř vozidla.",
+		"ToFarFromVehicle": "Jste příliš daleko od vozidla.",
+		"YouAlreadyHaveKeys": "Už máte klíče k tomuto vozidlu!",
+		"VehicleAlreadyUnlocked": "Toto vozidlo je již odemčeno.",
+		"Success": "Úspěšně jste odemkli vozidlo.",
+		"VehicleIsHijackImmune": "Toto vozidlo nemůže být uneseno!",
+		"Fail": "Neúspěch při odemykání vozidla."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Zámečník",
+		"OptionTitle1": "Koupit náhradní klíčenku",
+		"OptionTitle1Description": "Koupit náhradní klíč k vozidlu, které vlastníte.",
+		"OptionTitle2": "Koupit modul klíčenky",
+		"OptionTitle2Description": "Koupit modul pro vylepšení klíčenky.",
+		"PurchaseUpgrade": "Koupit vylepšení pro tuto klíčenku",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Spravovat klíče pro",
+		"option1": "Dát klíče nejbližšímu hráči",
+		"option1Description": "Dát kopii klíče.",
+		"option2": "Odebrat klíč",
+		"option2Description": "Odebrat klíče z kroužku klíčů.",
+		"option3": "Použít klíčenku",
+		"option3Description": "Otevřít klíčenku vozidla.",
+		"NoPlayers": "Nikdo nablízku.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Zámečník",
+		"Title1": "Koupit kroužek klíčů za hotovost",
+		"Title2": "Koupit kroužek klíčů kartou",
+		"OptionTitle1": "Platit hotově",
+		"OptionTitle2": "Platit kartou",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "Kč"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Vozidlo není v dosahu.",
+		"NotResponsive": "Vozidlo nereaguje.",
+		"LowFuel": "Vozidlu došlo palivo.",
+		"EngineStart": "Musíte to udělat sami.",
+		"NoAvailableSpots": "Žádná dostupná místa.",
+		"ParkingBlipText": "Parkování vozidla.",
+		"VehicleOccupied": "Vozidlo je obsazeno a z bezpečnostních důvodů nelze provést tuto akci."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Nastartovat vozidlo",
+		"MaxAttempts": "Použili jste všechny pokusy o nastartování tohoto vozidla.",
+		"RegisterKeyBind": "Nastartovat vozidlo",
+		"defualtkeybind": "e",
+		"Failed": "Nepodařilo se nastartovat vozidlo.",
+		"ToSoon": "Pokoušíte se o to příliš rychle."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Vypnout motor",
+		"StartEngine": "Nastartovat motor",
+		"UnLockVehicle": "Odemknout vozidlo",
+		"LockVehicle": "Zamknout vozidlo",
+		"ToggleRoof": "Přepnout střechu",
+		"ForceUnlock": "Násilně otevřít vozidlo",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Spravovat klíče vozidel",
+		"subtitle": "Klíče pro SPZ",
+		"Description": "Dát nebo odebrat klíče.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Někdo byl viděn při nastartování vozidla se SPZ:",
+		"LockpickAlert": "Někdo byl viděn při odemykání vozidla se SPZ:",
+		"HijackingAlert": "Někdo byl viděn při únose vozidla se zbraní se SPZ:"
+	},
+	"Locking": {
+		"Locked": "Zamkli jste vozidlo.",
+		"Unlocked": "Odemkli jste vozidlo.",
+		"MissingKeys": "Nemáte klíče k tomuto vozidlu."
+	},
+	"KeyModifications": {
+		"AddKey": "Obdrželi jste klíč.",
+		"RemoveKey": "Odebrali jste klíč.",
+		"GiveKey": "Dát klíč",
+		"TakeKey": "Vzít klíč"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Náhradní klíč zakoupen.",
+		"Description": "Pro SPZ číslo #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Už toto máte.",
+		"InvalidOption": "Neplatná možnost."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Kroužek klíčů vozidla k vašemu spravování!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Klíč dán.",
+		"RecivedKey": "Klíč přijat.",
+		"NotNearBy": "Nikdo nablízku."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Autopilot povolen",
+		"Started": "Autopilot povolen.",
+		"NoTarget": "Musíte označit cíl na GPS.",
+		"AutoPilotDisabled": "Autopilot zrušen.",
+		"NotInVehicle": "Musíte být na místě řidiče pro povolení autopilota.",
+		"AutoPilotOverrideOverdrive": "Přepnutí povoleno",
+		"AutoPilotOverrideDeadly": "Varování: Všechny bezpečnostní systémy deaktivovány.",
+		"AutoPilotOverrideDisabled": "Přepnutí zakázáno"
+	},
+	"KeyItemMetaData": {
+		"title": "Klíče vozidla pro",
+		"subtitle": "SPZ #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Vozidlo je na cestě se SPZ#",
+		"ParkingSelf": "Vozidlo je na cestě."
+	},
+	"ExplosiveFobOption": "Už jste použili výbušninu.",
+	"Accounts": {
+		"ToBrokeToBuy": "Jste příliš chudí na zakoupení tohoto.",
+		"KeyFobModulePurchased": "Zakoupili jste modul klíčenky.",
+		"KeyFobPurchased": "Zakoupili jste klíčenku.",
+		"KeyRingPurchased": "Zakoupili jste kroužek klíčů."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Instalace nového zapalovacího systému."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Přepnout motor",
+		"On": "Motor nastartován.",
+		"Off": "Motor vypnut."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Musíte být uvnitř auta pro instalaci tohoto.",
+		"MustBeOwner": "Musíte být vlastník vozidla pro instalaci tohoto.",
+		"InstallSuccess": "Úspěšně jste nainstalovali nový zámek.",
+		"InstallFail": "Nepodařilo se nainstalovat nový zámek."
+	},
+	"ProximityLocks": {
+		"Enabled": "Blízkostní zámky povoleny.",
+		"Disabled": "Blízkostní zámky zakázány."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Potřebuje spárování."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Násilné otevírání vozidla..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Přepnout zámek vozidla"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Nastartovat vozidlo"
+	},
+	"NoAccount": {
+		"NoAccount": "Nemáte účet."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Nelze zakoupit."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Nelze udělit klíče — žádné vozidlo nablízku.",
+		"KeyGranted": "Byl vám dán klíč!",
+		"NoPlayerWithID": "Nebyl nalezen hráč s tímto ID."
+	},
+	"FallbackText": {
+		"UnknownModel": "Neznámý model."
+	}
+}

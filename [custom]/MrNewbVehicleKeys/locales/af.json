@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Praat met Slotmaker",
+		"Title": "Slotmaker",
+		"OptionTitle1": "Koop Vervangingssleutelknoppie",
+		"OptionTitle1Description": "Koop 'n vervangingssleutel vir 'n voertuig wat jy besit.",
+		"OptionTitle2": "Koop Sleutelknoppie Module",
+		"OptionTitle2Description": "Koop 'n module om 'n sleutelknoppie op te gradeer.",
+		"OptionTitle3": "Koop 'n Sleutelring",
+		"OptionTitle3Description": "Koop 'n sleutelring om verskeie sleutels te berg.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Koopmetode",
+		"cash": "Betaal met Kontant",
+		"bank": "Betaal met Kaart",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "R"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Voeg Sleutels by Sleutelring",
+		"Description": "Voeg sleutels by die sleutelring.",
+		"submenutitle": "Voeg Sleutel by Sleutelring met Nommerbord#",
+		"submenudescription": "Dit sal die sleutelknoppie aan die sleutelring heg.",
+		"notfoundtitle": "Geen Sleutels Beskikbaar",
+		"notfounddescription": "Geen sleutels beskikbaar in inventaris om aan te heg nie.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Smelt Alle Sleutels in Sleutelring",
+		"MergeAllKeysDescription": "Smelt alle sleutels in inventaris in die sleutelring."
+	},
+	"LockPick": {
+		"InsideVehicle": "Jy kan nie van binne die voertuig 'n slot oopmaak nie.",
+		"ToFarFromVehicle": "Jy is te ver van die voertuig af.",
+		"YouAlreadyHaveKeys": "Jy het reeds sleutels vir hierdie voertuig!",
+		"VehicleAlreadyUnlocked": "Hierdie voertuig is reeds oopgesluit.",
+		"Success": "Jy het suksesvol die voertuig se slot oopgemaak.",
+		"VehicleIsHijackImmune": "Hierdie voertuig kan nie gekaap word nie!",
+		"Fail": "Jy het gefaal om die voertuig se slot oop te maak."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Slotmaker",
+		"OptionTitle1": "Koop Vervangingssleutelknoppie",
+		"OptionTitle1Description": "Koop 'n vervangingssleutel vir 'n voertuig wat jy besit.",
+		"OptionTitle2": "Koop Sleutelknoppie Module",
+		"OptionTitle2Description": "Koop 'n module om 'n sleutelknoppie op te gradeer.",
+		"PurchaseUpgrade": "Koop Opgradering vir hierdie Knoppie",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Bestuur Sleutels vir",
+		"option1": "Gee Sleutels aan Naaste Speler",
+		"option1Description": "Gee 'n kopie van die sleutel.",
+		"option2": "Verwyder Sleutel",
+		"option2Description": "Verwyder sleutels van sleutelring.",
+		"option3": "Gebruik Sleutelknoppie",
+		"option3Description": "Maak voertuig se sleutelknoppie oop.",
+		"NoPlayers": "Niemand naby nie.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Slotmaker",
+		"Title1": "Koop Sleutelring met Kontant",
+		"Title2": "Koop Sleutelring met Kaart",
+		"OptionTitle1": "Betaal met Kontant",
+		"OptionTitle2": "Betaal met Kaart",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "R"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Voertuig nie in reeks nie.",
+		"NotResponsive": "Voertuig reageer nie.",
+		"LowFuel": "Voertuig is sonder brandstof.",
+		"EngineStart": "Jy moet dit self doen.",
+		"NoAvailableSpots": "Geen beskikbare plekke nie.",
+		"ParkingBlipText": "Parkeer voertuig.",
+		"VehicleOccupied": "Voertuig is besit en kan nie hierdie aksie uitvoer vir veiligheidsredes nie."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Kortdraad Voertuig",
+		"MaxAttempts": "Jy het alle kortdraad pogings op hierdie voertuig gebruik.",
+		"RegisterKeyBind": "Kortdraad Voertuig",
+		"defualtkeybind": "e",
+		"Failed": "Gefaal om die voertuig kort te draad.",
+		"ToSoon": "Jy probeer dit te vinnig."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Skakel Enjin Af",
+		"StartEngine": "Begin Enjin",
+		"UnLockVehicle": "Ontsluit Voertuig",
+		"LockVehicle": "Sluit Voertuig",
+		"ToggleRoof": "Wissel Dak",
+		"ForceUnlock": "Forseer Oop Voertuig",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Bestuur Voertuigsleutels",
+		"subtitle": "Sleutels vir Nommerbord",
+		"Description": "Gee of verwyder sleutels.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Iemand is gesien wat 'n voertuig kortdraad met nommerbord:",
+		"LockpickAlert": "Iemand is gesien wat 'n voertuig se slot oopmaak met nommerbord:",
+		"HijackingAlert": "Iemand is gesien wat 'n voertuig met geweld kaap met nommerbord:"
+	},
+	"Locking": {
+		"Locked": "Jy het die voertuig gesluit.",
+		"Unlocked": "Jy het die voertuig ontsluit.",
+		"MissingKeys": "Jy het nie sleutels vir hierdie voertuig nie."
+	},
+	"KeyModifications": {
+		"AddKey": "Jy het die sleutel ontvang.",
+		"RemoveKey": "Jy het die sleutel verwyder.",
+		"GiveKey": "Gee Sleutel",
+		"TakeKey": "Vat Sleutel"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Reservesleutel gekoop.",
+		"Description": "Vir nommerbordnommer #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Jy het dit reeds.",
+		"InvalidOption": "Ongeldige opsie."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "'n Voertuigsleutelring vir jou om te bestuur!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Sleutel gegee.",
+		"RecivedKey": "Sleutel ontvang.",
+		"NotNearBy": "Niemand naby nie."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "OutoLoods Geaktiveer",
+		"Started": "OutoLoods Geaktiveer.",
+		"NoTarget": "Jy moet 'n bestemming op die GPS merk.",
+		"AutoPilotDisabled": "OutoLoods Gekanselleer.",
+		"NotInVehicle": "Jy moet in die bestuurder se sitplek wees om OutoLoods te aktiveer.",
+		"AutoPilotOverrideOverdrive": "Oordrywing Geaktiveer",
+		"AutoPilotOverrideDeadly": "Waarskuwing: Alle veiligheidsstelsels gedeaktiveer.",
+		"AutoPilotOverrideDisabled": "Oorheersing Gedeaktiveer"
+	},
+	"KeyItemMetaData": {
+		"title": "Voertuigsleutels vir",
+		"subtitle": "Nommerbord #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Voertuig is op pad met nommerbord#",
+		"ParkingSelf": "Voertuig is op sy pad."
+	},
+	"ExplosiveFobOption": "Jy het die plofstof reeds gebruik.",
+	"Accounts": {
+		"ToBrokeToBuy": "Jy is te arm om dit te koop.",
+		"KeyFobModulePurchased": "Jy het 'n sleutelknoppie module gekoop.",
+		"KeyFobPurchased": "Jy het 'n sleutelknoppie gekoop.",
+		"KeyRingPurchased": "Jy het 'n sleutelring gekoop."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Installeer nuwe ontstekingstelsel."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Wissel Enjin",
+		"On": "Enjin gestart.",
+		"Off": "Enjin afgeskakel."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Jy moet binne 'n motor wees om dit te installeer.",
+		"MustBeOwner": "Jy moet die voertuig eienaar wees om dit te installeer.",
+		"InstallSuccess": "Jy het suksesvol die nuwe slot geïnstalleer.",
+		"InstallFail": "Gefaal om die nuwe slot te installeer."
+	},
+	"ProximityLocks": {
+		"Enabled": "Nabyheidslotte geaktiveer.",
+		"Disabled": "Nabyheidslotte gedeaktiveer."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Benodig paarkoppeling."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Forseer voertuig oop..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Wissel Voertuigslot"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Kortdraad Voertuig"
+	},
+	"NoAccount": {
+		"NoAccount": "Jy het nie 'n rekening nie."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Kan nie koop nie."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Kan nie sleutels toeken nie — geen nabygeleë voertuig.",
+		"KeyGranted": "Jy het 'n sleutel gekry!",
+		"NoPlayerWithID": "Geen speler gevind met daardie ID nie."
+	},
+	"FallbackText": {
+		"UnknownModel": "Onbekende model."
+	}
+}

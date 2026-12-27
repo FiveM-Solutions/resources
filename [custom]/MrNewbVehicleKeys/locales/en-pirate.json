@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Speak with the Locksmith, ye scallywag",
+		"Title": "Locksmith o' Keys",
+		"OptionTitle1": "Purchase a Replacement Key Fob, ye landlubber",
+		"OptionTitle1Description": "Purchase a replacement key for a ship ye own, savvy?",
+		"OptionTitle2": "Purchase Key Fob Module, arrr",
+		"OptionTitle2Description": "Purchase a module to upgrade yer key fob, matey.",
+		"OptionTitle3": "Purchase a Key Ring, ye scurvy dog",
+		"OptionTitle3Description": "Purchase a key ring to store multiple keys, arrr.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Purchase Method, ye bilge rat",
+		"cash": "Pay with Gold Coins",
+		"bank": "Pay with Treasure Card",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "☠"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Add Keys to yer Key Ring, matey",
+		"Description": "Add keys to the key ring, savvy?",
+		"submenutitle": "Add Key to Key Ring with Ship Number#",
+		"submenudescription": "This will attach the key fob to yer key ring, arrr.",
+		"notfoundtitle": "No Keys Available, ye scallywag",
+		"notfounddescription": "No keys available in yer chest to attach, matey.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Merge All Keys into Key Ring, arrr",
+		"MergeAllKeysDescription": "Merge all keys in yer chest into the key ring, savvy?"
+	},
+	"LockPick": {
+		"InsideVehicle": "Ye can't lockpick from inside the ship, ye scurvy dog!",
+		"ToFarFromVehicle": "Ye be too far from the vessel, matey.",
+		"YouAlreadyHaveKeys": "Ye already have keys to this fine ship, savvy!",
+		"VehicleAlreadyUnlocked": "This vessel be already unlocked, arrr.",
+		"Success": "Ye successfully lockpicked the ship, ye clever pirate!",
+		"VehicleIsHijackImmune": "This ship cannot be commandeered, ye scallywag!",
+		"Fail": "Ye failed to lockpick the vessel, try again matey."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Locksmith o' the Seven Seas",
+		"OptionTitle1": "Purchase Replacement Key Fob, arrr",
+		"OptionTitle1Description": "Purchase a replacement key for a ship ye own, savvy?",
+		"OptionTitle2": "Purchase Key Fob Module, matey",
+		"OptionTitle2Description": "Purchase a module to upgrade yer key fob, arrr.",
+		"PurchaseUpgrade": "Purchase Upgrade for this Fob, ye scurvy dog",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Manage Keys for, ye landlubber",
+		"option1": "Give Keys to Closest Pirate",
+		"option1Description": "Give a copy of the key, matey.",
+		"option2": "Remove Key from Ring",
+		"option2Description": "Remove keys from yer key ring, arrr.",
+		"option3": "Use Key Fob, savvy",
+		"option3Description": "Open ship's key fob, ye scallywag.",
+		"NoPlayers": "No pirates nearby, arrr.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Locksmith o' the Seven Seas",
+		"Title1": "Purchase Key Ring with Gold",
+		"Title2": "Purchase Key Ring with Treasure Card",
+		"OptionTitle1": "Pay with Gold Coins",
+		"OptionTitle2": "Pay with Treasure Card",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "☠"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Ship not in range, matey.",
+		"NotResponsive": "Ship not responsive, arrr.",
+		"LowFuel": "Ship be out of wind in her sails.",
+		"EngineStart": "Ye have to do it yerself, ye scallywag.",
+		"NoAvailableSpots": "No available anchorage, savvy.",
+		"ParkingBlipText": "Anchoring ship, arrr.",
+		"VehicleOccupied": "Ship be occupied and cannot perform this action for safety o' the crew."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Hotwire Ship, ye scurvy dog",
+		"MaxAttempts": "Ye have used all hotwire attempts on this vessel, matey.",
+		"RegisterKeyBind": "Hotwire Ship",
+		"defualtkeybind": "e",
+		"Failed": "Failed to hotwire the ship, try again savvy.",
+		"ToSoon": "Ye be attempting this too quickly, arrr."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Stop the Engine, matey",
+		"StartEngine": "Start the Engine, arrr",
+		"UnLockVehicle": "Unlock Ship, savvy",
+		"LockVehicle": "Lock Ship, ye scallywag",
+		"ToggleRoof": "Toggle Sails, arrr",
+		"ForceUnlock": "Force Open Ship, matey",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Manage Ship Keys, ye landlubber",
+		"subtitle": "Keys for Ship Number",
+		"Description": "Give or remove keys, savvy?",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Someone was seen hotwiring a ship with number:",
+		"LockpickAlert": "Someone was seen lockpicking a ship with number:",
+		"HijackingAlert": "Someone was seen commandeering a ship at gunpoint with number:"
+	},
+	"Locking": {
+		"Locked": "Ye locked the ship, arrr.",
+		"Unlocked": "Ye unlocked the ship, matey.",
+		"MissingKeys": "Ye do not have keys to this vessel, savvy."
+	},
+	"KeyModifications": {
+		"AddKey": "Ye received the key, arrr.",
+		"RemoveKey": "Ye removed the key, matey.",
+		"GiveKey": "Give Key, savvy",
+		"TakeKey": "Take Key, ye scallywag"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Spare key purchased, arrr.",
+		"Description": "For ship number #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Ye already have this, matey.",
+		"InvalidOption": "Invalid option, ye scurvy dog."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "A ship keyring for ye to manage, savvy!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Key given to me matey, arrr.",
+		"RecivedKey": "Key received from me hearty.",
+		"NotNearBy": "No pirates nearby, savvy."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "AutoPilot Enabled, arrr",
+		"Started": "AutoPilot Enabled, set sail matey.",
+		"NoTarget": "Ye must mark a destination on the map, savvy.",
+		"AutoPilotDisabled": "AutoPilot Cancelled, arrr.",
+		"NotInVehicle": "Ye must be at the ship's wheel to enable AutoPilot, ye scallywag.",
+		"AutoPilotOverrideOverdrive": "Full Speed Ahead Enabled",
+		"AutoPilotOverrideDeadly": "Warning: All safety systems be disabled, matey.",
+		"AutoPilotOverrideDisabled": "Override Disabled, arrr"
+	},
+	"KeyItemMetaData": {
+		"title": "Ship Keys for",
+		"subtitle": "Ship Number #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Ship be on the way with number#",
+		"ParkingSelf": "Ship be sailing this way, matey."
+	},
+	"ExplosiveFobOption": "Ye have already used the gunpowder, arrr.",
+	"Accounts": {
+		"ToBrokeToBuy": "Ye be too broke to purchase this, ye scurvy dog.",
+		"KeyFobModulePurchased": "Ye have purchased a key fob module, savvy.",
+		"KeyFobPurchased": "Ye have purchased a key fob, arrr.",
+		"KeyRingPurchased": "Ye have purchased a key ring, matey."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Installing new sail rigging system, arrr."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Toggle Engine, matey",
+		"On": "Engine started, full speed ahead.",
+		"Off": "Engine shut off, drop anchor."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Ye must be inside the ship to install this, savvy.",
+		"MustBeOwner": "Ye must be the ship owner to install this, ye scallywag.",
+		"InstallSuccess": "Ye have successfully installed the new lock, arrr.",
+		"InstallFail": "Failed to install the new lock, matey."
+	},
+	"ProximityLocks": {
+		"Enabled": "Proximity locks enabled, savvy.",
+		"Disabled": "Proximity locks disabled, arrr."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Needs pairing, ye landlubber."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Forcing open ship, arrr..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Toggle Ship Lock, matey"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Hotwire Ship, ye scurvy dog"
+	},
+	"NoAccount": {
+		"NoAccount": "Ye do not have an account, savvy."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Cannot purchase, arrr."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Unable to grant keys — no nearby ship, matey.",
+		"KeyGranted": "Ye have been given a key, savvy!",
+		"NoPlayerWithID": "No pirate found with that ID, ye scallywag."
+	},
+	"FallbackText": {
+		"UnknownModel": "Unknown ship model, arrr."
+	}
+}

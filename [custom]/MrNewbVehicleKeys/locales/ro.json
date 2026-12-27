@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Vorbește cu Lăcătușul",
+		"Title": "Lăcătuș",
+		"OptionTitle1": "Cumpără Breloc de Rezervă",
+		"OptionTitle1Description": "Cumpără o cheie de rezervă pentru un vehicul pe care îl deții.",
+		"OptionTitle2": "Cumpără Modul Breloc",
+		"OptionTitle2Description": "Cumpără un modul pentru a îmbunătăți un breloc.",
+		"OptionTitle3": "Cumpără un Inel de Chei",
+		"OptionTitle3Description": "Cumpără un inel de chei pentru a depozita mai multe chei.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Metodă de Cumpărare",
+		"cash": "Plătește cu Numerar",
+		"bank": "Plătește cu Cardul",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "lei"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Adaugă Chei la Inelul de Chei",
+		"Description": "Adaugă chei la inelul de chei.",
+		"submenutitle": "Adaugă Cheie la Inelul de Chei cu Numărul#",
+		"submenudescription": "Aceasta va atașa brelocul la inelul de chei.",
+		"notfoundtitle": "Nicio Cheie Disponibilă",
+		"notfounddescription": "Nicio cheie disponibilă în inventar pentru a fi atașată.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Îmbină Toate Cheile în Inelul de Chei",
+		"MergeAllKeysDescription": "Îmbină toate cheile din inventar în inelul de chei."
+	},
+	"LockPick": {
+		"InsideVehicle": "Nu poți sparge yala din interiorul vehiculului.",
+		"ToFarFromVehicle": "Ești prea departe de vehicul.",
+		"YouAlreadyHaveKeys": "Ai deja cheile acestui vehicul!",
+		"VehicleAlreadyUnlocked": "Acest vehicul este deja deblocat.",
+		"Success": "Ai reușit să spargi yala vehiculului.",
+		"VehicleIsHijackImmune": "Acest vehicul nu poate fi furat!",
+		"Fail": "Nu ai reușit să spargi yala vehiculului."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Lăcătuș",
+		"OptionTitle1": "Cumpără Breloc de Rezervă",
+		"OptionTitle1Description": "Cumpără o cheie de rezervă pentru un vehicul pe care îl deții.",
+		"OptionTitle2": "Cumpără Modul Breloc",
+		"OptionTitle2Description": "Cumpără un modul pentru a îmbunătăți un breloc.",
+		"PurchaseUpgrade": "Cumpără Îmbunătățire pentru acest Breloc",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Gestionează Chei pentru",
+		"option1": "Dă Chei Jucătorului cel mai Apropiat",
+		"option1Description": "Dă o copie a cheii.",
+		"option2": "Elimină Cheie",
+		"option2Description": "Elimină chei din inelul de chei.",
+		"option3": "Folosește Brelocul",
+		"option3Description": "Deschide brelocul vehiculului.",
+		"NoPlayers": "Nimeni în apropiere.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Lăcătuș",
+		"Title1": "Cumpără Inel de Chei cu Numerar",
+		"Title2": "Cumpără Inel de Chei cu Cardul",
+		"OptionTitle1": "Plătește cu Numerar",
+		"OptionTitle2": "Plătește cu Cardul",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "lei"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Vehiculul nu este în raza de acțiune.",
+		"NotResponsive": "Vehiculul nu răspunde.",
+		"LowFuel": "Vehiculul nu mai are combustibil.",
+		"EngineStart": "Trebuie să o faci singur.",
+		"NoAvailableSpots": "Niciun loc disponibil.",
+		"ParkingBlipText": "Parcarea vehiculului.",
+		"VehicleOccupied": "Vehiculul este ocupat și nu poate efectua această acțiune din motive de siguranță."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Pornește Vehiculul prin Scurtcircuit",
+		"MaxAttempts": "Ai folosit toate încercările de scurtcircuit pentru acest vehicul.",
+		"RegisterKeyBind": "Pornește Vehiculul prin Scurtcircuit",
+		"defualtkeybind": "e",
+		"Failed": "Nu am reușit să pornesc vehiculul prin scurtcircuit.",
+		"ToSoon": "Încerci acest lucru prea repede."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Oprește Motorul",
+		"StartEngine": "Pornește Motorul",
+		"UnLockVehicle": "Deblochează Vehiculul",
+		"LockVehicle": "Blochează Vehiculul",
+		"ToggleRoof": "Comută Acoperișul",
+		"ForceUnlock": "Forțează Deschiderea Vehiculului",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Gestionează Cheile Vehiculului",
+		"subtitle": "Chei pentru Numărul",
+		"Description": "Dă sau elimină chei.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Cineva a fost văzut pornind prin scurtcircuit un vehicul cu numărul:",
+		"LockpickAlert": "Cineva a fost văzut spargând yala unui vehicul cu numărul:",
+		"HijackingAlert": "Cineva a fost văzut furând un vehicul sub amenințarea armei cu numărul:"
+	},
+	"Locking": {
+		"Locked": "Ai blocat vehiculul.",
+		"Unlocked": "Ai deblocat vehiculul.",
+		"MissingKeys": "Nu ai cheile acestui vehicul."
+	},
+	"KeyModifications": {
+		"AddKey": "Ai primit cheia.",
+		"RemoveKey": "Ai eliminat cheia.",
+		"GiveKey": "Dă Cheie",
+		"TakeKey": "Ia Cheie"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Cheie de rezervă cumpărată.",
+		"Description": "Pentru numărul de înmatriculare #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Ai deja asta.",
+		"InvalidOption": "Opțiune nevalidă."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "Un inel de chei pentru vehicule de gestionat!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Cheie dată.",
+		"RecivedKey": "Cheie primită.",
+		"NotNearBy": "Nimeni în apropiere."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Pilot Automat Activat",
+		"Started": "Pilot Automat Activat.",
+		"NoTarget": "Trebuie să marchezi o destinație pe GPS.",
+		"AutoPilotDisabled": "Pilot Automat Anulat.",
+		"NotInVehicle": "Trebuie să fii în scaunul șoferului pentru a activa Pilotul Automat.",
+		"AutoPilotOverrideOverdrive": "Supraviteză Activată",
+		"AutoPilotOverrideDeadly": "Avertisment: Toate sistemele de siguranță dezactivate.",
+		"AutoPilotOverrideDisabled": "Suprascriere Dezactivată"
+	},
+	"KeyItemMetaData": {
+		"title": "Chei Vehicul pentru",
+		"subtitle": "Numărul #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Vehiculul este în drum cu numărul#",
+		"ParkingSelf": "Vehiculul este în drum."
+	},
+	"ExplosiveFobOption": "Ai folosit deja explozibilul.",
+	"Accounts": {
+		"ToBrokeToBuy": "Ești prea sărac să cumperi asta.",
+		"KeyFobModulePurchased": "Ai cumpărat un modul breloc.",
+		"KeyFobPurchased": "Ai cumpărat un breloc.",
+		"KeyRingPurchased": "Ai cumpărat un inel de chei."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Instalez noul sistem de aprindere."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Comută Motor",
+		"On": "Motor pornit.",
+		"Off": "Motor oprit."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Trebuie să fii în mașină pentru a instala asta.",
+		"MustBeOwner": "Trebuie să fii proprietarul vehiculului pentru a instala asta.",
+		"InstallSuccess": "Ai instalat cu succes noua yală.",
+		"InstallFail": "Nu am reușit să instalez noua yală."
+	},
+	"ProximityLocks": {
+		"Enabled": "Încuietori de proximitate activate.",
+		"Disabled": "Încuietori de proximitate dezactivate."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Necesită împerecherea."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Forțez deschiderea vehiculului..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Comută Încuietoarea Vehiculului"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Pornește Vehiculul prin Scurtcircuit"
+	},
+	"NoAccount": {
+		"NoAccount": "Nu ai un cont."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Nu se poate cumpăra."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Nu se pot acorda chei — niciun vehicul în apropiere.",
+		"KeyGranted": "Ți s-a dat o cheie!",
+		"NoPlayerWithID": "Niciun jucător găsit cu acel ID."
+	},
+	"FallbackText": {
+		"UnknownModel": "Model necunoscut."
+	}
+}

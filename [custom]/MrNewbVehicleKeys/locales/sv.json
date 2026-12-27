@@ -1,0 +1,215 @@
+{
+	"LockSmithMenu": {
+		"Target": "Prata med låssmed",
+		"Title": "Låssmed",
+		"OptionTitle1": "Köp ersättningsnyckel",
+		"OptionTitle1Description": "Köp en ersättningsnyckel för ett fordon du äger.",
+		"OptionTitle2": "Köp nyckelbricksmodul",
+		"OptionTitle2Description": "Köp en modul för att uppgradera en nyckelbricka.",
+		"OptionTitle3": "Köp en nyckelring",
+		"OptionTitle3Description": "Köp en nyckelring för att lagra flera nycklar.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"paytype": "Inköpsmetod",
+		"cash": "Betala med kontanter",
+		"bank": "Betala med kort",
+		"bankicon": "bank",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "kr"
+	},
+	"KeyringItemMenu": {
+		"subtitle": "Lägg till nycklar till nyckelring",
+		"Description": "Lägg till nycklar till nyckelringen.",
+		"submenutitle": "Lägg till nyckel till nyckelring med registreringsnummer#",
+		"submenudescription": "Detta kommer att fästa nyckelbrickan vid nyckelringen.",
+		"notfoundtitle": "Inga nycklar tillgängliga",
+		"notfounddescription": "Inga nycklar tillgängliga i inventariet att fästa.",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"MetgeAllKeysTitle": "Slå samman alla nycklar i nyckelring",
+		"MergeAllKeysDescription": "Slå samman alla nycklar i inventariet till nyckelringen."
+	},
+	"LockPick": {
+		"InsideVehicle": "Du kan inte dyrka låset inifrån fordonet.",
+		"ToFarFromVehicle": "Du är för långt från fordonet.",
+		"YouAlreadyHaveKeys": "Du har redan nycklar till detta fordon!",
+		"VehicleAlreadyUnlocked": "Detta fordon är redan upplåst.",
+		"Success": "Du lyckades dyrka låset på fordonet.",
+		"VehicleIsHijackImmune": "Detta fordon kan inte kapas!",
+		"Fail": "Du misslyckades med att dyrka låset på fordonet."
+	},
+	"LockSmithSubMenu": {
+		"Title": "Låssmed",
+		"OptionTitle1": "Köp ersättningsnyckel",
+		"OptionTitle1Description": "Köp en ersättningsnyckel för ett fordon du äger.",
+		"OptionTitle2": "Köp nyckelbricksmodul",
+		"OptionTitle2Description": "Köp en modul för att uppgradera en nyckelbricka.",
+		"PurchaseUpgrade": "Köp uppgradering för denna nyckelbricka",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"KeyringSubMenu": {
+		"Title": "Hantera nycklar för",
+		"option1": "Ge nycklar till närmaste spelare",
+		"option1Description": "Ge en kopia av nyckeln.",
+		"option2": "Ta bort nyckel",
+		"option2Description": "Ta bort nycklar från nyckelring.",
+		"option3": "Använd nyckelbricka",
+		"option3Description": "Öppna fordonets nyckelbricka.",
+		"NoPlayers": "Ingen i närheten.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"LockSmithKeyRingMenu": {
+		"Title": "Låssmed",
+		"Title1": "Köp nyckelring med kontanter",
+		"Title2": "Köp nyckelring med kort",
+		"OptionTitle1": "Betala med kontanter",
+		"OptionTitle2": "Betala med kort",
+		"icon": "fa-solid fa-key",
+		"color": "orange",
+		"bankicon": "fa-solid fa-building-columns",
+		"cashicon": "fa-solid fa-money-bill-wave",
+		"currencytype": "kr"
+	},
+	"Vehiclestatus": {
+		"VehicleNotInRange": "Fordon inte inom räckvidd.",
+		"NotResponsive": "Fordonet svarar inte.",
+		"LowFuel": "Fordonet har slut på bränsle.",
+		"EngineStart": "Du måste göra det själv.",
+		"NoAvailableSpots": "Inga tillgängliga platser.",
+		"ParkingBlipText": "Parkerar fordon.",
+		"VehicleOccupied": "Fordonet är upptaget och kan inte utföra denna handling av säkerhetsskäl."
+	},
+	"HotWire": {
+		"Prompt": "[E] - Kortslut fordon",
+		"MaxAttempts": "Du har använt alla kortslutningsförsök på detta fordon.",
+		"RegisterKeyBind": "Kortslut fordon",
+		"defualtkeybind": "e",
+		"Failed": "Misslyckades med att kortsluta fordonet.",
+		"ToSoon": "Du försöker detta för snabbt."
+	},
+	"GlobalTargetVehicle": {
+		"TurnOffEngine": "Stäng av motor",
+		"StartEngine": "Starta motor",
+		"UnLockVehicle": "Lås upp fordon",
+		"LockVehicle": "Lås fordon",
+		"ToggleRoof": "Växla tak",
+		"ForceUnlock": "Tvinga upp fordon",
+		"unlockIcon": "fa-solid fa-screwdriver",
+		"color": "orange"
+	},
+	"KeyringMenu": {
+		"Title": "Hantera fordonsnycklar",
+		"subtitle": "Nycklar för registreringsnummer",
+		"Description": "Ge eller ta bort nycklar.",
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"DispatchAlert": {
+		"HotwireAlert": "Någon sågs kortsluta ett fordon med registreringsnummer:",
+		"LockpickAlert": "Någon sågs dyrka låset på ett fordon med registreringsnummer:",
+		"HijackingAlert": "Någon sågs kapa ett fordon under vapenhot med registreringsnummer:"
+	},
+	"Locking": {
+		"Locked": "Du låste fordonet.",
+		"Unlocked": "Du låste upp fordonet.",
+		"MissingKeys": "Du har inte nycklar till detta fordon."
+	},
+	"KeyModifications": {
+		"AddKey": "Du fick nyckeln.",
+		"RemoveKey": "Du tog bort nyckeln.",
+		"GiveKey": "Ge nyckel",
+		"TakeKey": "Ta nyckel"
+	},
+	"LockSmithKeyReplacement": {
+		"SparePurchase": "Reservnyckel köpt.",
+		"Description": "För registreringsnummer #",
+		"icon": "fa-solid fa-truck-pickup",
+		"color": "orange",
+		"AlreadyPurchased": "Du har redan detta.",
+		"InvalidOption": "Ogiltigt alternativ."
+	},
+	"Keyringcommand": {
+		"RegisterKeyBindDesc": "En fordons nyckelring att hantera!",
+		"defualtkeybind": "k"
+	},
+	"GiveNearByKey": {
+		"GaveKey": "Nyckel given.",
+		"RecivedKey": "Nyckel mottagen.",
+		"NotNearBy": "Ingen i närheten."
+	},
+	"AutoPilot": {
+		"AutoPilotEnabled": "Autopilot aktiverad",
+		"Started": "Autopilot aktiverad.",
+		"NoTarget": "Du måste markera en destination på GPS:en.",
+		"AutoPilotDisabled": "Autopilot avbruten.",
+		"NotInVehicle": "Du måste vara i förarsätet för att aktivera autopilot.",
+		"AutoPilotOverrideOverdrive": "Överdrift aktiverad",
+		"AutoPilotOverrideDeadly": "Varning: Alla säkerhetssystem avaktiverade.",
+		"AutoPilotOverrideDisabled": "Åsidosättning avaktiverad"
+	},
+	"KeyItemMetaData": {
+		"title": "Fordonsnycklar för",
+		"subtitle": "Registreringsnummer #"
+	},
+	"LockSmithFobModule": {
+		"icon": "fa-solid fa-key",
+		"color": "orange"
+	},
+	"SummonVehicle": {
+		"VehicleOnWay": "Fordon på väg med registreringsnummer#",
+		"ParkingSelf": "Fordon på väg."
+	},
+	"ExplosiveFobOption": "Du har redan använt sprängämnet.",
+	"Accounts": {
+		"ToBrokeToBuy": "Du är för fattig för att köpa detta.",
+		"KeyFobModulePurchased": "Du har köpt en nyckelbricksmodul.",
+		"KeyFobPurchased": "Du har köpt en nyckelbricka.",
+		"KeyRingPurchased": "Du har köpt en nyckelring."
+	},
+	"IgnitionChangeItem": {
+		"ProgressBarText": "Installerar nytt tändningssystem."
+	},
+	"EngineToggle": {
+		"RegisterKeyBindDesc": "Växla motor",
+		"On": "Motor startad.",
+		"Off": "Motor avstängd."
+	},
+	"LockIdChange": {
+		"MustBeInCarInstall": "Du måste vara i en bil för att installera detta.",
+		"MustBeOwner": "Du måste vara fordonsägaren för att installera detta.",
+		"InstallSuccess": "Du har framgångsrikt installerat det nya låset.",
+		"InstallFail": "Misslyckades med att installera det nya låset."
+	},
+	"ProximityLocks": {
+		"Enabled": "Närhetslås aktiverade.",
+		"Disabled": "Närhetslås avaktiverade."
+	},
+	"FobPairStatus": {
+		"Unpaired": "Behöver parkoppling."
+	},
+	"ForceUnlock": {
+		"ProgressBarText": "Tvingar upp fordon..."
+	},
+	"LockVehicle": {
+		"RegisterKeyBindDesc": "Växla fordonslås"
+	},
+	"Hotwire": {
+		"RegisterKeyBindDesc": "Kortslut fordon"
+	},
+	"NoAccount": {
+		"NoAccount": "Du har inget konto."
+	},
+	"CannotPurchase": {
+		"CannotPurchase": "Kan inte köpa."
+	},
+	"AdminCommands": {
+		"NoVehicleNearby": "Kan inte bevilja nycklar — inget fordon i närheten.",
+		"KeyGranted": "Du har fått en nyckel!",
+		"NoPlayerWithID": "Ingen spelare hittad med det ID:t."
+	},
+	"FallbackText": {
+		"UnknownModel": "Okänd modell."
+	}
+}
